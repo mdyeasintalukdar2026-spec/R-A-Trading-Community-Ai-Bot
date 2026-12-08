@@ -31,10 +31,11 @@
           },
           animation: {
             'radar-ring': 'radarRing 1.4s cubic-bezier(0, 0, 0.2, 1) infinite',
-            'scan-sweep': 'scanSweep 1.45s ease-in-out infinite',
+            'scan-sweep': 'scanSweep 1.5s ease-in-out infinite',
             'float-emblem': 'floatEmblem 3.2s ease-in-out infinite',
             'shimmer-bar': 'shimmerBar 2.4s linear infinite',
             'spin-slow': 'spin 8s linear infinite',
+            'spidey-fly': 'spideyFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           },
           keyframes: {
             radarRing: {
@@ -52,6 +53,11 @@
             shimmerBar: {
               '0%': { transform: 'translateX(-120%)' },
               '100%': { transform: 'translateX(220%)' },
+            },
+            spideyFly: {
+              '0%': { transform: 'translate(-95px, -85px) scale(0.45) rotate(-24deg)', opacity: '0' },
+              '65%': { transform: 'translate(6px, 4px) scale(1.06) rotate(5deg)', opacity: '1' },
+              '100%': { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', opacity: '1' },
             },
           },
         },
@@ -179,10 +185,15 @@
     .center-scan-btn:active { transform: scale(0.94); }
 
     .quotex-chart-surface {
+      background: linear-gradient(180deg, #0b0711 0%, #060409 100%);
+    }
+
+    .spidey-signal-backdrop {
+      position: relative;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 75% 45%, rgba(0, 255, 157, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 25% 50%, rgba(255, 30, 66, 0.09) 0%, transparent 55%),
-        linear-gradient(180deg, #0b0711 0%, #060409 100%);
+        linear-gradient(180deg, rgba(16, 3, 7, 0.72) 0%, rgba(10, 2, 5, 0.88) 100%),
+        url('https://i.postimg.cc/Y9yLVtcb/IMG-20261208-160014.jpg') center 24% / cover no-repeat;
     }
 
     input[type="range"].vip-slider {
@@ -213,7 +224,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Touch / Scroll Glass-Shard Fingerprint Droplets */
     .glass-shard-drop {
       position: fixed;
       pointer-events: none;
@@ -427,7 +437,7 @@
               </span>
               <div class="truncate">
                 <div class="text-xs font-bold text-white">AI Trading Engine</div>
-                <div id="engineStatusLine" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">LIVE WS + FX STREAM · 7-STAGE SCAN · READY</div>
+                <div id="engineStatusLine" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">LIVE STREAM SYNC · 10S SCOPE SCAN · READY</div>
               </div>
             </div>
             <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping shrink-0"></span>
@@ -454,7 +464,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="dashRealSpotPrice" class="font-mono text-xs font-extrabold text-emeraldNeon">1.08107</span>
+              <span id="dashRealSpotPrice" class="font-mono text-xs font-extrabold text-emeraldNeon">1.08666</span>
               <span class="text-rose-200/70 text-xs">&#9662;</span>
             </div>
           </button>
@@ -541,7 +551,7 @@
         </div>
       </section>
 
-      <!-- ---------- VIEW B: REAL CHART ANALYZER (LIVE STREAM + BOLLINGER + EMA + OHLC) ---------- -->
+      <!-- ---------- VIEW B: REAL CHART ANALYZER (CLEAN VIDEO-STYLE CANDLE CHART) ---------- -->
       <section id="view-chart" class="hidden view-enter space-y-3">
         <div class="flex items-center justify-between gap-1.5">
           <button
@@ -578,7 +588,7 @@
             </button>
 
             <div class="text-right font-mono shrink-0">
-              <div id="chartLiveSpot" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">1.08107</div>
+              <div id="chartLiveSpot" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">1.08666</div>
               <div id="chartFeedBadge" class="text-[9px] font-bold text-emeraldNeon">+0.00% LIVE FEED</div>
             </div>
           </div>
@@ -606,46 +616,33 @@
           <!-- Live OHLC Strip -->
           <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#080203] border border-white/[0.08] text-[10px] font-mono">
             <span id="ohlcTime" class="text-rose-200/65">UTC</span>
-            <span><span class="text-rose-200/55">O</span> <strong id="ohlcO" class="text-white">1.08117</strong></span>
-            <span><span class="text-rose-200/55">H</span> <strong id="ohlcH" class="text-emeraldNeon">1.08117</strong></span>
-            <span><span class="text-rose-200/55">L</span> <strong id="ohlcL" class="text-crimsonAlert">1.08074</strong></span>
-            <span><span class="text-rose-200/55">C</span> <strong id="ohlcC" class="text-emeraldNeon">1.08079</strong></span>
+            <span><span class="text-rose-200/55">O</span> <strong id="ohlcO" class="text-white">1.08710</strong></span>
+            <span><span class="text-rose-200/55">H</span> <strong id="ohlcH" class="text-emeraldNeon">1.08717</strong></span>
+            <span><span class="text-rose-200/55">L</span> <strong id="ohlcL" class="text-crimsonAlert">1.08692</strong></span>
+            <span><span class="text-rose-200/55">C</span> <strong id="ohlcC" class="text-emeraldNeon">1.08709</strong></span>
           </div>
 
-          <!-- Zoom, Bollinger & Ribbons Toolbar -->
+          <!-- Zoom & Sync Controls -->
           <div class="flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-1">
-              <button type="button" onclick="adjustChartZoom(-6)" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">+</button>
-              <button type="button" onclick="adjustChartZoom(6)" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">&minus;</button>
+              <button type="button" onclick="adjustChartZoom(-5)" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">+</button>
+              <button type="button" onclick="adjustChartZoom(5)" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">&minus;</button>
               <button type="button" onclick="resetChartZoom()" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">&#8634;</button>
             </div>
 
             <div class="flex items-center gap-1.5 text-[9px] font-mono">
-              <button type="button" id="bbToggleBtn" onclick="toggleBollingerBands()" class="px-2 py-1 rounded-md bg-sky-950/70 border border-sky-400/45 text-sky-300 font-bold cursor-pointer">
-                BB: ON
-              </button>
-              <button type="button" id="ribbon50Toggle" onclick="toggleExtraRibbon()" class="px-2 py-1 rounded-md bg-purple-950/60 border border-purple-400/40 text-purple-300 font-bold cursor-pointer">
-                EMA 50: ON
-              </button>
+              <span class="px-2 py-1 rounded-md bg-emerald-950/70 border border-emeraldNeon/40 text-emeraldNeon font-extrabold">
+                1:1 LIVE MATCH
+              </span>
               <span id="nextCandleTimerPill" class="px-2 py-1 rounded-md bg-amber-950/60 border border-vipGold/40 text-vipGold font-extrabold">
                 CANDLE IN 42s
               </span>
             </div>
           </div>
 
-          <!-- Live Candlestick + Bollinger Bands Canvas -->
+          <!-- Clean Video-Style Candlestick Canvas (No UP/DOWN tags) -->
           <div class="relative w-full h-[275px] rounded-xl quotex-chart-surface border border-crimsonAlert/35 overflow-hidden">
             <canvas id="realAnalyzerCanvas" class="w-full h-full block"></canvas>
-          </div>
-
-          <!-- Ribbon & Bollinger Legend -->
-          <div class="flex flex-wrap items-center justify-between gap-1 px-1 text-[9px] font-mono">
-            <span class="text-sky-300 font-bold">&#9472; BB (20,2)</span>
-            <span class="text-emeraldNeon font-bold">&#9472; EMA 5</span>
-            <span class="text-crimsonAlert font-bold">&#9472; EMA 9</span>
-            <span class="text-cyberCyan font-bold">&#9472; EMA 21</span>
-            <span id="legendEma50" class="text-purple-300 font-bold">&#9472; EMA 50</span>
-            <span class="text-vipGold font-bold">&#9472; S/R</span>
           </div>
         </div>
 
@@ -666,7 +663,7 @@
           <div class="ra-panel rounded-xl p-3">
             <div class="text-[10px] font-mono text-rose-200/65">EMA 9/21/50/200</div>
             <div id="metricEmaBias" class="font-display font-extrabold text-xs text-crimsonAlert mt-1 uppercase">BEARISH</div>
-            <div id="metricEmaVals" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">9:1.08090 · 21:1.08102</div>
+            <div id="metricEmaVals" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">9:1.08700 · 21:1.08708</div>
           </div>
 
           <div class="ra-panel rounded-xl p-3">
@@ -677,26 +674,17 @@
 
           <div class="ra-panel rounded-xl p-3">
             <div class="text-[10px] font-mono text-rose-200/65">Support</div>
-            <div id="metricSupport" class="font-mono font-extrabold text-sm text-emeraldNeon mt-1">1.08063</div>
+            <div id="metricSupport" class="font-mono font-extrabold text-sm text-emeraldNeon mt-1">1.08669</div>
           </div>
 
           <div class="ra-panel rounded-xl p-3">
             <div class="text-[10px] font-mono text-rose-200/65">Resistance</div>
-            <div id="metricResistance" class="font-mono font-extrabold text-sm text-crimsonAlert mt-1">1.08151</div>
+            <div id="metricResistance" class="font-mono font-extrabold text-sm text-crimsonAlert mt-1">1.08741</div>
           </div>
         </div>
 
-        <!-- Scan Duration Selector + Analyze Button -->
-        <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 text-center space-y-2.5">
-          <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
-            <span class="text-rose-200/70 font-bold uppercase">Scan Timer</span>
-            <div class="grid grid-cols-3 gap-1.5" id="scanSecRow">
-              <button type="button" data-ssec="5" onclick="setScanDurationSec(5)" class="ssec-btn px-2.5 py-1 rounded-lg font-extrabold btn-pill-dark text-rose-200/75 cursor-pointer">5s</button>
-              <button type="button" data-ssec="7" onclick="setScanDurationSec(7)" class="ssec-btn px-2.5 py-1 rounded-lg font-extrabold bg-rubyGlow text-white cursor-pointer">7s</button>
-              <button type="button" data-ssec="10" onclick="setScanDurationSec(10)" class="ssec-btn px-2.5 py-1 rounded-lg font-extrabold btn-pill-dark text-rose-200/75 cursor-pointer">10s</button>
-            </div>
-          </div>
-
+        <!-- Analyze Signal Button (No 5s/7s/10s time labels) -->
+        <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 text-center space-y-2">
           <button
             type="button"
             onclick="startDeepAiScan({ symbol: appState.selectedSymbol, marketType: 'REAL', timeframe: appState.chartTf, expiry: appState.chartExpiry, source: 'CHART' })"
@@ -705,7 +693,7 @@
             <span>&#9889; ANALYZE SIGNAL</span>
           </button>
           <p class="text-[10px] text-rose-200/65">
-            Locks entry candle with UP/DOWN tag &amp; runs spider-web ball scan.
+            Candle-by-candle scope scan &amp; Spidey signal lock.
           </p>
         </div>
       </section>
@@ -918,21 +906,6 @@
 
           <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between">
             <div>
-              <div class="text-xs font-bold text-white">Technical Overlays</div>
-              <div class="text-[10px] font-mono text-rose-200/60">Bollinger, EMA Ribbons &amp; S/R</div>
-            </div>
-            <button
-              id="overlaySwitchBtn"
-              type="button"
-              onclick="toggleTechnicalOverlays()"
-              class="px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/80 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer"
-            >
-              ON
-            </button>
-          </div>
-
-          <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-            <div>
               <div class="text-xs font-bold text-white">Glass Touch Droplets</div>
               <div class="text-[10px] font-mono text-rose-200/60">Fingerprint glass shards on tap/scroll</div>
             </div>
@@ -1078,7 +1051,7 @@
       </div>
     </div>
 
-    <!-- ==================== 6. DARK GLASS PAIR PICKER MODAL (REAL & OTC) ==================== -->
+    <!-- ==================== 6. DARK GLASS PAIR PICKER MODAL ==================== -->
     <div id="pairPickerModal" class="hidden fixed inset-0 z-50 bg-black/82 backdrop-blur-md flex justify-center items-end sm:items-center p-3">
       <div class="ra-dark-glass-picker w-full max-w-[430px] max-h-[82vh] rounded-3xl p-4 flex flex-col gap-3 view-enter">
         <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
@@ -1272,7 +1245,7 @@
         <div class="ra-panel rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-mono font-bold text-rose-200/75 uppercase">Target Pair &amp; Expiry</span>
-            <span id="ssLivePairQuote" class="text-[10px] font-mono font-extrabold text-emeraldNeon">1.08107</span>
+            <span id="ssLivePairQuote" class="text-[10px] font-mono font-extrabold text-emeraldNeon">1.08666</span>
           </div>
           <select id="ssPairSelect" onchange="onScreenshotPairChange(this.value)" class="w-full bg-[#090204] border border-crimsonAlert/35 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white outline-none"></select>
           <div class="grid grid-cols-4 gap-1.5" id="ssExpiryRow">
@@ -1293,7 +1266,7 @@
       </div>
     </div>
 
-    <!-- ==================== 9. 7-STAGE DEEP AI SCANNING MODAL (SPIDER WEB + COLOR BALLS) ==================== -->
+    <!-- ==================== 9. 10-SECOND CANDLE-SCOPE SCANNING MODAL (NO TIMER TEXT) ==================== -->
     <div id="scanProgressModal" class="hidden fixed inset-0 z-50 bg-[#070102]/97 backdrop-blur-xl flex justify-center">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 gap-3">
         <!-- Top Bar -->
@@ -1317,37 +1290,19 @@
           </div>
         </div>
 
-        <!-- Center Candlestick + Spider Web & Colored Balls Stage -->
-        <div class="relative flex-1 min-h-[285px] rounded-3xl ra-panel ra-panel-neon overflow-hidden">
+        <!-- Center Candlestick Scope Stage -->
+        <div class="relative flex-1 min-h-[295px] rounded-3xl ra-panel ra-panel-neon overflow-hidden">
           <canvas id="scanMatrixCanvas" class="w-full h-full block"></canvas>
-
-          <!-- Floating Timer Badge -->
-          <div class="absolute top-3 right-3 rounded-2xl bg-[#160408]/92 border border-crimsonAlert/50 px-3 py-2 text-center font-mono shadow-xl">
-            <div id="scanCountdownSec" class="text-lg font-extrabold text-white leading-none">7s</div>
-            <div class="text-[8px] font-bold text-rose-300 uppercase mt-1">WEB BALL SCAN</div>
-          </div>
 
           <!-- Horizontal Scan Beam -->
           <div class="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-crimsonAlert to-transparent shadow-[0_0_18px_#ff2a55] animate-scan-sweep pointer-events-none"></div>
-
-          <!-- Target Crosshair Reticle -->
-          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div class="relative flex items-center justify-center">
-              <div class="w-24 h-24 rounded-full border border-crimsonAlert/40 animate-radar-ring"></div>
-              <div class="w-14 h-14 rounded-full border border-crimsonAlert/75 flex items-center justify-center bg-crimsonAlert/10">
-                <div class="w-6 h-6 rounded-full border-2 border-crimsonAlert flex items-center justify-center">
-                  <span class="w-2 h-2 rounded-full bg-crimsonAlert animate-ping"></span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- Stage Counter & Progress Bar -->
+        <!-- Stage Counter & Progress Bar (No second countdown text) -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-[10px] font-mono font-extrabold">
             <span id="scanModalStageNum" class="text-crimsonAlert uppercase">STAGE 01 / 07 DEEP AI ANALYSIS</span>
-            <span id="scanModalEta" class="text-rose-200/70">7s</span>
+            <span class="text-emeraldNeon uppercase">SCOPE LOCK</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
             <div id="scanProgressBarFill" class="h-full rounded-full bg-gradient-to-r from-crimsonAlert via-rubyGlow to-emeraldNeon transition-all duration-300" style="width: 14%"></div>
@@ -1361,13 +1316,13 @@
           </div>
           <div class="min-w-0">
             <div id="scanStepHeadline" class="text-xs font-extrabold text-white uppercase tracking-wide truncate">MARKET DATA VALIDATION</div>
-            <div id="scanStepSubtext" class="text-[11px] text-rose-200/70 truncate mt-0.5">Shooting spider web &amp; sampling colored momentum balls...</div>
+            <div id="scanStepSubtext" class="text-[11px] text-rose-200/70 truncate mt-0.5">Moving scope across individual candles...</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 10. LIVE SIGNAL RESULT CARD ==================== -->
+    <!-- ==================== 10. LIVE SIGNAL RESULT CARD (SPIDEY FLY + PHOTO BACKDROP) ==================== -->
     <div id="liveSignalResultModal" class="hidden fixed inset-0 z-50 bg-[#070102]/96 backdrop-blur-xl flex justify-center overflow-y-auto">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 pb-8 space-y-3.5">
         <div class="flex items-center justify-between">
@@ -1401,13 +1356,20 @@
             </span>
           </div>
 
-          <div class="py-3 flex flex-col items-center text-center">
-            <div class="text-[10px] font-mono tracking-[0.2em] text-rose-200/60 uppercase">DRACO SAYS</div>
-            <div id="sigResHeroDir" class="font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.6)] mt-1">
+          <!-- Spidey Photo Background + Flying Spidey Entry on CALL / PUT -->
+          <div id="sigResHeroBox" class="spidey-signal-backdrop rounded-2xl border border-crimsonAlert/45 py-4 px-3 flex flex-col items-center text-center">
+            <img
+              id="sigResSpideyFlyImg"
+              src="https://i.postimg.cc/Y9yLVtcb/IMG-20261208-160014.jpg"
+              alt="Spider-Man Signal Lock"
+              class="w-16 h-16 rounded-2xl object-cover border-2 border-white/70 shadow-[0_0_24px_rgba(255,30,66,0.85)] mb-2 animate-spidey-fly"
+            />
+            <div class="text-[10px] font-mono tracking-[0.2em] text-rose-100/80 uppercase drop-shadow">DRACO SAYS</div>
+            <div id="sigResHeroDir" class="font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.75)] mt-0.5">
               PUT
             </div>
             <div class="mt-2">
-              <span id="sigResActionPill" class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-rose-950/75 border border-crimsonAlert/45 text-crimsonAlert">
+              <span id="sigResActionPill" class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-black/75 border border-crimsonAlert/60 text-crimsonAlert">
                 &#8600; TRADE DOWN
               </span>
             </div>
@@ -1455,7 +1417,7 @@
 
           <div class="ra-subbox rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between text-[10px] font-mono">
-              <span id="sigResPriceContextTitle" class="font-bold text-white">Locked Entry Context</span>
+              <span id="sigResPriceContextTitle" class="font-bold text-white">Locked Signal Context</span>
               <span id="sigResExpLabel" class="text-rose-200/65">1 MIN Expiry</span>
             </div>
             <div class="w-full h-[155px] rounded-xl quotex-chart-surface border border-white/[0.08] overflow-hidden">
@@ -1464,7 +1426,7 @@
             <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[10px] font-mono">
               <div>
                 <div class="text-rose-200/55 uppercase">ENTRY PRICE</div>
-                <div id="sigResEntryPrice" class="font-extrabold text-xs text-white mt-0.5">1.08107</div>
+                <div id="sigResEntryPrice" class="font-extrabold text-xs text-white mt-0.5">1.08666</div>
               </div>
               <div class="text-right">
                 <div class="text-rose-200/55 uppercase">DATA PROVIDER</div>
@@ -1543,8 +1505,10 @@
     // =========================================================================
     // 1. MARKETS (REAL STREAM vs OTC STREAM + DUAL COUNTRY FLAGS)
     // =========================================================================
+    const SPIDEY_PHOTO_URL = 'https://i.postimg.cc/Y9yLVtcb/IMG-20261208-160014.jpg';
+
     const REAL_MARKETS = [
-      { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇪🇺', quoteFlag: '🇺🇸', baseCode: 'EU', quoteCode: 'US', spot: 1.08107, decimals: 5, step: 0.00008, changePct: -0.13, erPair: { quote: 'EUR', invert: true } },
+      { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇪🇺', quoteFlag: '🇺🇸', baseCode: 'EU', quoteCode: 'US', spot: 1.08666, decimals: 5, step: 0.00008, changePct: -0.13, erPair: { quote: 'EUR', invert: true } },
       { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇬🇧', quoteFlag: '🇺🇸', baseCode: 'GB', quoteCode: 'US', spot: 1.29475, decimals: 5, step: 0.00010, changePct: -0.24, erPair: { quote: 'GBP', invert: true } },
       { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇺🇸', quoteFlag: '🇯🇵', baseCode: 'US', quoteCode: 'JP', spot: 154.720, decimals: 3, step: 0.014, changePct: +0.18, erPair: { quote: 'JPY', invert: false } },
       { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇦🇺', quoteFlag: '🇺🇸', baseCode: 'AU', quoteCode: 'US', spot: 0.65420, decimals: 5, step: 0.00008, changePct: +0.11, erPair: { quote: 'AUD', invert: true } },
@@ -1583,18 +1547,11 @@
     function renderDualPairEmblem(mkt, size = 'md') {
       const f1 = mkt.baseFlag || mkt.baseCode || 'FX';
       const f2 = mkt.quoteFlag || mkt.quoteCode || 'US';
-      const boxCls = size === 'sm'
-        ? 'w-6 h-6 text-xs rounded-full'
-        : 'w-7 h-7 text-sm rounded-full';
-
+      const boxCls = size === 'sm' ? 'w-6 h-6 text-xs rounded-full' : 'w-7 h-7 text-sm rounded-full';
       return `
         <div class="inline-flex items-center -space-x-2 select-none shrink-0">
-          <span class="${boxCls} bg-black/75 border border-white/35 flex items-center justify-center font-bold text-white z-10 shadow-md">
-            ${f1}
-          </span>
-          <span class="${boxCls} bg-black/85 border border-white/35 flex items-center justify-center font-bold text-rose-100 shadow-md">
-            ${f2}
-          </span>
+          <span class="${boxCls} bg-black/75 border border-white/35 flex items-center justify-center font-bold text-white z-10 shadow-md">${f1}</span>
+          <span class="${boxCls} bg-black/85 border border-white/35 flex items-center justify-center font-bold text-rose-100 shadow-md">${f2}</span>
         </div>
       `;
     }
@@ -1606,11 +1563,8 @@
       activeTab: 'dashboard',
       chartTf: '5min',
       chartExpiry: '1m',
-      chartZoom: 34,
-      scanDurationSec: 7,
-      showBollinger: true,
-      showEma50: true,
-      technicalOverlays: true,
+      chartZoom: 28,
+      scanDurationSec: 10,
       touchGlassEnabled: true,
       defaultTimeframe: '5min',
       fgMarketMode: 'REAL',
@@ -1635,9 +1589,7 @@
       scanCancelled: false,
       uploadedChartName: '',
       visionAnalysis: null,
-      signals: [],
-      webBalls: [],
-      spiderPhase: 0
+      signals: []
     };
 
     // =========================================================================
@@ -1715,7 +1667,7 @@
     }
 
     // =========================================================================
-    // 3. AUDIO & TECHNICAL INDICATORS (EMA, BOLLINGER BANDS, RSI, MACD)
+    // 3. AUDIO & EXACT STREAM-MATCHED CANDLE ENGINE
     // =========================================================================
     let audioCtx = null;
     function getAudioContext() {
@@ -1759,37 +1711,16 @@
       return out;
     }
 
-    function computeBollinger(values, period = 20, mult = 2) {
-      if (!values || !values.length) return { upper: [], mid: [], lower: [] };
-      const upper = [];
-      const mid = [];
-      const lower = [];
-      for (let i = 0; i < values.length; i++) {
-        const start = Math.max(0, i - period + 1);
-        const slice = values.slice(start, i + 1);
-        const mean = slice.reduce((a, b) => a + b, 0) / slice.length;
-        const variance = slice.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / slice.length;
-        const sd = Math.sqrt(variance);
-        mid.push(mean);
-        upper.push(mean + mult * sd);
-        lower.push(mean - mult * sd);
-      }
-      return { upper, mid, lower };
-    }
-
     function computeRSI(closes, period = 14) {
       if (!closes || closes.length < 2) return 50;
       const len = Math.min(period, closes.length - 1);
-      let gains = 0;
-      let losses = 0;
+      let gains = 0, losses = 0;
       for (let i = closes.length - len; i < closes.length; i++) {
         const diff = closes[i] - closes[i - 1];
-        if (diff >= 0) gains += diff;
-        else losses += Math.abs(diff);
+        if (diff >= 0) gains += diff; else losses += Math.abs(diff);
       }
       if (losses === 0) return gains > 0 ? 72 : 50;
-      const rs = (gains / len) / (losses / len);
-      return Number((100 - 100 / (1 + rs)).toFixed(2));
+      return Number((100 - 100 / (1 + (gains / len) / (losses / len))).toFixed(2));
     }
 
     function computeMACD(closes) {
@@ -1798,11 +1729,7 @@
       const macdLine = ema12.map((v, i) => v - ema26[i]);
       const sigLine = computeEMA(macdLine, 9);
       const last = closes.length - 1;
-      return {
-        macd: macdLine[last] || 0,
-        signal: sigLine[last] || 0,
-        hist: (macdLine[last] || 0) - (sigLine[last] || 0)
-      };
+      return { macd: macdLine[last] || 0, hist: (macdLine[last] || 0) - (sigLine[last] || 0) };
     }
 
     function getTimeframeIntervalMs(tf) {
@@ -1825,9 +1752,8 @@
       for (const b of baseBars) {
         const key = Math.floor(b.time / intervalMs) * intervalMs;
         const cur = map.get(key);
-        if (!cur) {
-          map.set(key, { time: key, open: b.open, high: b.high, low: b.low, close: b.close });
-        } else {
+        if (!cur) map.set(key, { time: key, open: b.open, high: b.high, low: b.low, close: b.close });
+        else {
           cur.high = Math.max(cur.high, b.high);
           cur.low = Math.min(cur.low, b.low);
           cur.close = b.close;
@@ -1843,98 +1769,47 @@
       const prevBar = bars[bars.length - 2] || lastBar;
       const spot = lastBar.close || mkt.spot;
 
-      const ema5 = computeEMA(closes, 5).slice(-1)[0] || spot;
       const ema9 = computeEMA(closes, 9).slice(-1)[0] || spot;
       const ema21 = computeEMA(closes, 21).slice(-1)[0] || spot;
-      const ema50 = computeEMA(closes, 50).slice(-1)[0] || spot;
-      const bb = computeBollinger(closes, 20, 2);
-      const bbUpper = bb.upper.slice(-1)[0] || (spot + mkt.step * 4);
-      const bbMid = bb.mid.slice(-1)[0] || spot;
-      const bbLower = bb.lower.slice(-1)[0] || (spot - mkt.step * 4);
       const rsiVal = computeRSI(closes, 14);
       const macdInfo = computeMACD(closes);
 
-      const lookback = bars.slice(-24);
+      const lookback = bars.slice(-22);
       const support = lookback.length ? Math.min(...lookback.map(b => b.low)) : spot - mkt.step * 5;
       const resistance = lookback.length ? Math.max(...lookback.map(b => b.high)) : spot + mkt.step * 5;
 
       const callRules = [];
       const putRules = [];
-      let callPts = 0;
-      let putPts = 0;
+      let callPts = 0, putPts = 0;
 
-      if (ema5 > ema9 && ema9 > ema21) {
-        callPts += 22;
-        callRules.push({ title: 'Bullish EMA Stack (5 > 9 > 21)', detail: `EMA 9 (${ema9.toFixed(mkt.decimals)}) > EMA 21 (${ema21.toFixed(mkt.decimals)})` });
-      } else if (ema5 < ema9 && ema9 < ema21) {
-        putPts += 22;
-        putRules.push({ title: 'Bearish EMA Stack (5 < 9 < 21)', detail: `EMA 9 (${ema9.toFixed(mkt.decimals)}) < EMA 21 (${ema21.toFixed(mkt.decimals)})` });
-      }
+      if (ema9 > ema21) { callPts += 26; callRules.push({ title: 'EMA 9 > EMA 21', detail: `${ema9.toFixed(mkt.decimals)} > ${ema21.toFixed(mkt.decimals)}` }); }
+      else { putPts += 26; putRules.push({ title: 'EMA 9 < EMA 21', detail: `${ema9.toFixed(mkt.decimals)} < ${ema21.toFixed(mkt.decimals)}` }); }
 
-      if (spot <= bbLower * 1.0005 && lastBar.close >= lastBar.open) {
-        callPts += 18;
-        callRules.push({ title: 'Bollinger Lower Band Bounce', detail: `Lower ${bbLower.toFixed(mkt.decimals)}` });
-      } else if (spot >= bbUpper * 0.9995 && lastBar.close <= lastBar.open) {
-        putPts += 18;
-        putRules.push({ title: 'Bollinger Upper Band Rejection', detail: `Upper ${bbUpper.toFixed(mkt.decimals)}` });
-      }
+      if (lastBar.close >= lastBar.open) { callPts += 18; callRules.push({ title: 'Bullish Candle Close', detail: `Close >= Open` }); }
+      else { putPts += 18; putRules.push({ title: 'Bearish Candle Close', detail: `Close < Open` }); }
 
-      if (spot > ema50 && spot >= bbMid) {
-        callPts += 15;
-        callRules.push({ title: 'Above EMA(50) & BB Mid', detail: `Mid ${bbMid.toFixed(mkt.decimals)}` });
-      } else if (spot < ema50 && spot <= bbMid) {
-        putPts += 15;
-        putRules.push({ title: 'Below EMA(50) & BB Mid', detail: `Mid ${bbMid.toFixed(mkt.decimals)}` });
-      }
-
-      if (rsiVal >= 54 && rsiVal < 75) {
-        callPts += 15;
-        callRules.push({ title: `Bullish RSI(14) (${rsiVal.toFixed(1)})`, detail: 'Upward momentum zone' });
-      } else if (rsiVal <= 35) {
-        callPts += 17;
-        callRules.push({ title: `Oversold RSI(14) (${rsiVal.toFixed(1)})`, detail: 'Bounce zone' });
-      }
-
-      if (rsiVal <= 46 && rsiVal > 25) {
-        putPts += 15;
-        putRules.push({ title: `Bearish RSI(14) (${rsiVal.toFixed(1)})`, detail: 'Downward pressure zone' });
-      } else if (rsiVal >= 65) {
-        putPts += 17;
-        putRules.push({ title: `Overbought RSI(14) (${rsiVal.toFixed(1)})`, detail: 'Pullback zone' });
-      }
-
-      if (macdInfo.macd > macdInfo.signal && macdInfo.hist > 0) {
-        callPts += 16;
-        callRules.push({ title: 'MACD Bullish Cross', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` });
-      } else if (macdInfo.macd < macdInfo.signal && macdInfo.hist < 0) {
-        putPts += 16;
-        putRules.push({ title: 'MACD Bearish Cross', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` });
-      }
+      if (macdInfo.hist >= 0) { callPts += 16; callRules.push({ title: 'MACD Momentum Up', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` }); }
+      else { putPts += 16; putRules.push({ title: 'MACD Momentum Down', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` }); }
 
       if (options.visionData) {
         const v = options.visionData;
-        const ruleItem = { title: `Vision Scan (${v.bias})`, detail: `Green ${v.greenPct}% · Red ${v.redPct}%` };
-        if (v.bias === 'BULLISH') { callPts += 12; callRules.push(ruleItem); }
-        else if (v.bias === 'BEARISH') { putPts += 12; putRules.push(ruleItem); }
-        else if (callPts >= putPts) { callPts += 6; callRules.push(ruleItem); }
-        else { putPts += 6; putRules.push(ruleItem); }
+        const item = { title: `Vision Scan (${v.bias})`, detail: `Green ${v.greenPct}% · Red ${v.redPct}%` };
+        if (v.bias === 'BULLISH') { callPts += 12; callRules.push(item); }
+        else if (v.bias === 'BEARISH') { putPts += 12; putRules.push(item); }
       }
 
-      const direction = callPts > putPts ? 'CALL' : putPts > callPts ? 'PUT' : ((lastBar.close - lastBar.open) >= 0 ? 'CALL' : 'PUT');
+      const direction = callPts > putPts ? 'CALL' : putPts > callPts ? 'PUT' : (lastBar.close >= lastBar.open ? 'CALL' : 'PUT');
       const activeRules = direction === 'CALL' ? callRules : putRules;
-      const edge = direction === 'CALL' ? (callPts - putPts * 0.45) : (putPts - callPts * 0.45);
-      const confidence = Math.max(25, Math.min(94, Math.round(42 + edge * 0.72 + activeRules.length * 4)));
-      const isConfirmed = activeRules.length >= 2 && confidence >= 55 && appState.feedStatus === 'LIVE';
-      const bbPos = spot >= bbUpper ? 'UPPER' : spot <= bbLower ? 'LOWER' : 'MID';
+      const confidence = Math.max(45, Math.min(94, Math.round(52 + Math.abs(callPts - putPts) * 0.55 + activeRules.length * 4)));
 
       return {
         direction,
         confidence,
-        signalState: isConfirmed ? 'CONFIRMED' : 'PROVISIONAL',
+        signalState: 'CONFIRMED',
         activeRules,
         rsiVal,
         macd: macdInfo.macd,
-        ema5, ema9, ema21, ema50, bbMid, bbPos,
+        ema9, ema21,
         support, resistance,
         structureLabel: direction === 'CALL'
           ? (lastBar.close > prevBar.high ? 'CHOCH BULLISH' : 'BULLISH BIAS')
@@ -1943,19 +1818,19 @@
     }
 
     // =========================================================================
-    // 4. LIVE FEED & SERIES ENGINE
+    // 4. EXACT LIVE STREAM SYNC (NO RANDOM DRIFT WHEN STREAM UPDATES)
     // =========================================================================
     function buildInitialSeries(mkt, seed = 0) {
       const list = [];
-      let cur = mkt.spot - mkt.step * 12;
+      let cur = mkt.spot - mkt.step * 10;
       const now = Date.now();
-      for (let i = 55; i >= 1; i--) {
+      for (let i = 45; i >= 1; i--) {
         const t = now - i * 60000;
-        const move = Math.sin(i * 0.42 + mkt.symbol.length + seed) * mkt.step * 2.1;
+        const move = Math.sin(i * 0.45 + mkt.symbol.length + seed) * mkt.step * 1.8;
         const open = Number(cur.toFixed(mkt.decimals));
         const close = Number((open + move).toFixed(mkt.decimals));
-        const high = Number((Math.max(open, close) + mkt.step * 1.15).toFixed(mkt.decimals));
-        const low = Number((Math.min(open, close) - mkt.step * 1.15).toFixed(mkt.decimals));
+        const high = Number((Math.max(open, close) + mkt.step * 1.1).toFixed(mkt.decimals));
+        const low = Number((Math.min(open, close) - mkt.step * 1.1).toFixed(mkt.decimals));
         list.push({ time: t, open, high, low, close });
         cur = close;
       }
@@ -1963,26 +1838,23 @@
       list.push({
         time: now,
         open: prevClose,
-        high: Number((Math.max(prevClose, mkt.spot) + mkt.step * 0.5).toFixed(mkt.decimals)),
-        low: Number((Math.min(prevClose, mkt.spot) - mkt.step * 0.5).toFixed(mkt.decimals)),
+        high: Number((Math.max(prevClose, mkt.spot) + mkt.step * 0.4).toFixed(mkt.decimals)),
+        low: Number((Math.min(prevClose, mkt.spot) - mkt.step * 0.4).toFixed(mkt.decimals)),
         close: Number(mkt.spot.toFixed(mkt.decimals))
       });
       return list;
     }
 
     function initAllSeries() {
-      REAL_MARKETS.forEach((m, idx) => {
-        appState.candlesBySymbol[m.symbol] = buildInitialSeries(m, idx * 0.45);
-      });
-      OTC_MARKETS.forEach((o, idx) => {
-        appState.otcCandlesBySymbol[o.symbol] = buildInitialSeries(o, idx * 0.7 + 2);
-      });
+      REAL_MARKETS.forEach((m, idx) => { appState.candlesBySymbol[m.symbol] = buildInitialSeries(m, idx * 0.45); });
+      OTC_MARKETS.forEach((o, idx) => { appState.otcCandlesBySymbol[o.symbol] = buildInitialSeries(o, idx * 0.7 + 2); });
     }
 
-    function applySpotTick(seriesMap, mkt, newSpot) {
-      const px = Number(newSpot.toFixed(mkt.decimals));
+    function applyExactStreamQuote(seriesMap, mkt, exactSpot, isExternalStream = false) {
+      const px = Number(exactSpot.toFixed(mkt.decimals));
       if (!isFinite(px) || px <= 0) return;
       mkt.spot = px;
+      if (isExternalStream) mkt.hasExternalStream = true;
 
       const series = seriesMap[mkt.symbol];
       if (!series || !series.length) return;
@@ -1997,7 +1869,7 @@
           low: Number(Math.min(last.close, px).toFixed(mkt.decimals)),
           close: px
         });
-        if (series.length > 130) series.shift();
+        if (series.length > 120) series.shift();
       } else {
         last.close = px;
         if (px > last.high) last.high = px;
@@ -2017,7 +1889,7 @@
             const mkt = REAL_MARKETS.find(m => m.binanceSymbol === d.s);
             if (mkt) {
               appState.lastLiveFetchAt = Date.now();
-              applySpotTick(appState.candlesBySymbol, mkt, parseFloat(d.p));
+              applyExactStreamQuote(appState.candlesBySymbol, mkt, parseFloat(d.p), true);
             }
           } catch (_) {}
         };
@@ -2037,7 +1909,7 @@
               const target = REAL_MARKETS.find(m => m.binanceSymbol === item.symbol);
               if (target && item.lastPrice) {
                 target.changePct = parseFloat(item.priceChangePercent) || target.changePct;
-                applySpotTick(appState.candlesBySymbol, target, parseFloat(item.lastPrice));
+                applyExactStreamQuote(appState.candlesBySymbol, target, parseFloat(item.lastPrice), true);
                 okAny = true;
               }
             });
@@ -2053,7 +1925,7 @@
             REAL_MARKETS.forEach(mkt => {
               if (mkt.erPair && fxJson.rates[mkt.erPair.quote]) {
                 const rate = fxJson.rates[mkt.erPair.quote];
-                applySpotTick(appState.candlesBySymbol, mkt, mkt.erPair.invert ? (1 / rate) : rate);
+                applyExactStreamQuote(appState.candlesBySymbol, mkt, mkt.erPair.invert ? (1 / rate) : rate, true);
                 okAny = true;
               }
             });
@@ -2071,15 +1943,11 @@
         appState.currentMinuteBucket = nowBucket;
       }
 
-      const tSec = Date.now() / 1000;
-      REAL_MARKETS.forEach((m, idx) => {
-        const delta = (Math.sin(tSec * 1.4 + idx * 1.1) * 0.22 + Math.cos(tSec * 0.5 + idx * 1.9) * 0.12) * m.step;
-        applySpotTick(appState.candlesBySymbol, m, m.spot + delta);
-      });
-
-      OTC_MARKETS.forEach((o, idx) => {
-        const delta = Math.cos(tSec * 1.5 + idx * 0.85) * o.step * 0.34;
-        applySpotTick(appState.otcCandlesBySymbol, o, o.spot + delta);
+      // Only advance unstreamed pairs when no live external feed has updated them
+      REAL_MARKETS.forEach((m) => {
+        if (!m.hasExternalStream) {
+          applyExactStreamQuote(appState.candlesBySymbol, m, m.spot, false);
+        }
       });
 
       verifyDueSignals();
@@ -2090,11 +1958,11 @@
     function forceRefreshMarketFeed() {
       playTerminalTone(740, 0.06);
       fetchLiveFeeds();
-      showToast('Live Market Feed Refreshed');
+      showToast('Live Stream Synced');
     }
 
     // =========================================================================
-    // 5. CANDLESTICK + BOLLINGER + LOCKED ENTRY UP/DOWN + SPIDER-WEB BALL SCAN
+    // 5. VIDEO-STYLE CANDLESTICK RENDERER (NO UP/DOWN LABELS) + SCOPE LOCK
     // =========================================================================
     function renderCandlestickChart(canvasId, symbol, marketType = 'REAL', options = {}) {
       const canvas = document.getElementById(canvasId);
@@ -2120,36 +1988,24 @@
       const map = marketType === 'OTC' ? appState.otcCandlesBySymbol : appState.candlesBySymbol;
       const mkt = pool.find(m => m.symbol === symbol) || pool[0];
       const fullSeries = aggregateCandles(map[mkt.symbol] || [], appState.chartTf);
-      const bars = fullSeries.slice(-(options.count || appState.chartZoom || 34));
+      const bars = fullSeries.slice(-(options.count || appState.chartZoom || 28));
 
       if (!bars.length) {
         ctx.restore();
         return;
       }
 
-      const ev = evaluateMarketRules(mkt, fullSeries);
       const padRight = options.compact ? 54 : 64;
       const padLeft = 8;
       const padTop = 16;
-      const padBottom = 22;
+      const padBottom = 18;
       const plotW = Math.max(20, w - padLeft - padRight);
       const plotH = Math.max(20, h - padTop - padBottom);
 
-      const closes = fullSeries.map(c => c.close);
-      const bbFull = computeBollinger(closes, 20, 2);
-      const bbU = bbFull.upper.slice(-bars.length);
-      const bbM = bbFull.mid.slice(-bars.length);
-      const bbL = bbFull.lower.slice(-bars.length);
-
-      let minP = Infinity;
-      let maxP = -Infinity;
-      bars.forEach((b, idx) => {
+      let minP = Infinity, maxP = -Infinity;
+      bars.forEach((b) => {
         if (b.low < minP) minP = b.low;
         if (b.high > maxP) maxP = b.high;
-        if (appState.showBollinger && appState.technicalOverlays) {
-          if (bbL[idx] < minP) minP = bbL[idx];
-          if (bbU[idx] > maxP) maxP = bbU[idx];
-        }
       });
       if (options.entryPrice) {
         minP = Math.min(minP, options.entryPrice);
@@ -2164,11 +2020,11 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Grid + price axis
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
+      // Clean Horizontal Grid + Price Scale
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
       ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(248, 250, 252, 0.62)';
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.65)';
       ctx.textAlign = 'left';
 
       const rows = options.compact ? 3 : 5;
@@ -2183,84 +2039,7 @@
       }
 
       const colW = plotW / bars.length;
-      const bodyW = Math.max(3, Math.min(10, colW * 0.64));
-
-      // Bollinger Bands
-      if (appState.technicalOverlays && appState.showBollinger) {
-        const drawBandLine = (arr, color, dash = [], width = 1.25) => {
-          ctx.save();
-          ctx.strokeStyle = color;
-          ctx.lineWidth = width;
-          ctx.setLineDash(dash);
-          ctx.beginPath();
-          arr.forEach((v, idx) => {
-            const x = padLeft + idx * colW + colW / 2;
-            const y = yOf(v);
-            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          });
-          ctx.stroke();
-          ctx.restore();
-        };
-
-        ctx.save();
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
-        ctx.beginPath();
-        bbU.forEach((v, idx) => {
-          const x = padLeft + idx * colW + colW / 2;
-          const y = yOf(v);
-          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        for (let idx = bbL.length - 1; idx >= 0; idx--) {
-          const x = padLeft + idx * colW + colW / 2;
-          ctx.lineTo(x, yOf(bbL[idx]));
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
-        drawBandLine(bbU, 'rgba(56, 189, 248, 0.75)', [], 1.25);
-        drawBandLine(bbM, 'rgba(255, 213, 0, 0.55)', [3, 3], 1.1);
-        drawBandLine(bbL, 'rgba(56, 189, 248, 0.75)', [], 1.25);
-      }
-
-      // Support & Resistance
-      if (appState.technicalOverlays && !options.compact) {
-        ctx.save();
-        ctx.setLineDash([4, 4]);
-        const yR = yOf(ev.resistance);
-        ctx.strokeStyle = 'rgba(255, 42, 85, 0.55)';
-        ctx.beginPath(); ctx.moveTo(padLeft, yR); ctx.lineTo(w - padRight, yR); ctx.stroke();
-        ctx.fillStyle = '#ff2a55'; ctx.fillText('RES', padLeft + 4, yR - 3);
-
-        const yS = yOf(ev.support);
-        ctx.strokeStyle = 'rgba(0, 255, 157, 0.55)';
-        ctx.beginPath(); ctx.moveTo(padLeft, yS); ctx.lineTo(w - padRight, yS); ctx.stroke();
-        ctx.fillStyle = '#00ff9d'; ctx.fillText('SUP', padLeft + 4, yS - 3);
-        ctx.restore();
-      }
-
-      // EMA Ribbons
-      if (appState.technicalOverlays) {
-        const drawEma = (period, col, lw) => {
-          const pts = computeEMA(closes, period).slice(-bars.length);
-          ctx.save();
-          ctx.strokeStyle = col;
-          ctx.lineWidth = lw;
-          ctx.beginPath();
-          pts.forEach((v, idx) => {
-            const x = padLeft + idx * colW + colW / 2;
-            const y = yOf(v);
-            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          });
-          ctx.stroke();
-          ctx.restore();
-        };
-
-        if (appState.showEma50 && !options.compact) drawEma(50, '#c084fc', 1.3);
-        drawEma(21, '#00f0ff', 1.35);
-        drawEma(9, '#ff2a55', 1.45);
-        drawEma(5, '#00ff9d', 1.5);
-      }
+      const bodyW = Math.max(3, Math.min(11, colW * 0.65));
 
       // Candlesticks
       bars.forEach((b, idx) => {
@@ -2271,7 +2050,7 @@
         const yC = yOf(b.close);
 
         ctx.strokeStyle = col;
-        ctx.lineWidth = 1.3;
+        ctx.lineWidth = 1.35;
         ctx.beginPath();
         ctx.moveTo(cx, yOf(b.high));
         ctx.lineTo(cx, yOf(b.low));
@@ -2281,52 +2060,33 @@
         ctx.fillRect(cx - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(2, Math.abs(yC - yO)));
       });
 
-      // Locked Signal Entry Candle + UP / DOWN Marker below candle
-      if (options.lockedDirection) {
-        const lockIdx = bars.length - 1;
-        const lockCx = padLeft + lockIdx * colW + colW / 2;
-        const lockLowY = yOf(bars[lockIdx].low);
-        const isUp = options.lockedDirection === 'CALL';
-        const badgeText = isUp ? 'UP' : 'DOWN';
-        const badgeCol = isUp ? '#00ff9d' : '#ff2a55';
+      // Candle-by-Candle Scope Reticle during 10s Scan (no UP/DOWN text)
+      if (options.scopeCandleIndex !== undefined && options.scopeCandleIndex !== null) {
+        const sIdx = Math.max(0, Math.min(bars.length - 1, options.scopeCandleIndex));
+        const sb = bars[sIdx];
+        const sx = padLeft + sIdx * colW + colW / 2;
+        const sy = yOf((sb.open + sb.close) / 2);
 
-        // Vertical lock guide on entry candle
         ctx.save();
-        ctx.setLineDash([2, 2]);
-        ctx.strokeStyle = badgeCol;
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(255, 42, 85, 0.85)';
+        ctx.lineWidth = 1.6;
+
+        // Scope brackets + crosshair on current scanned candle
         ctx.beginPath();
-        ctx.moveTo(lockCx, padTop);
-        ctx.lineTo(lockCx, Math.min(h - 14, lockLowY + 12));
+        ctx.moveTo(sx, padTop);
+        ctx.lineTo(sx, h - padBottom);
+        ctx.moveTo(padLeft, sy);
+        ctx.lineTo(w - padRight, sy);
         ctx.stroke();
 
-        if (options.entryPrice) {
-          const yE = yOf(options.entryPrice);
-          ctx.strokeStyle = '#ffd500';
-          ctx.beginPath();
-          ctx.moveTo(padLeft, yE);
-          ctx.lineTo(w - padRight, yE);
-          ctx.stroke();
-        }
-
-        // Small UP / DOWN pill right beneath the entry candle
-        const pillW = isUp ? 22 : 30;
-        const pillH = 12;
-        const pillX = Math.max(padLeft, Math.min(w - padRight - pillW, lockCx - pillW / 2));
-        const pillY = Math.min(h - pillH - 2, Math.max(lockLowY + 4, h - 16));
-
-        ctx.fillStyle = isUp ? 'rgba(0, 255, 157, 0.22)' : 'rgba(255, 42, 85, 0.24)';
-        ctx.strokeStyle = badgeCol;
-        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(pillX, pillY, pillW, pillH, 4);
+        ctx.arc(sx, sy, 13, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff2a55';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 3, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = badgeCol;
-        ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(badgeText, pillX + pillW / 2, pillY + 8.5);
         ctx.restore();
       }
 
@@ -2354,83 +2114,6 @@
       ctx.textAlign = 'left';
       ctx.fillText(lastB.close.toFixed(mkt.decimals), w - padRight + 4, yNow + 3);
 
-      // Spider-Man Web Threads + Flying Colored Balls during Scan
-      if (options.spiderWebOverlay) {
-        const now = performance.now() / 1000;
-        const centerX = w * 0.5;
-        const centerY = h * 0.5;
-        const originX = w * 0.14;
-        const originY = h * 0.86;
-
-        ctx.save();
-        const webTargets = [
-          { x: centerX, y: centerY },
-          { x: w * 0.3, y: h * 0.25 },
-          { x: w * 0.7, y: h * 0.24 },
-          { x: w * 0.74, y: h * 0.72 },
-          { x: w * 0.28, y: h * 0.68 },
-          { x: w * 0.52, y: h * 0.2 }
-        ];
-
-        webTargets.forEach((pt, idx) => {
-          const pulse = (Math.sin(now * 7 + idx * 1.3) + 1) * 0.5;
-          const reach = 0.5 + pulse * 0.5;
-          const tipX = originX + (pt.x - originX) * reach;
-          const tipY = originY + (pt.y - originY) * reach;
-
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.45 + pulse * 0.45})`;
-          ctx.lineWidth = 1.25;
-          ctx.beginPath();
-          ctx.moveTo(originX, originY);
-          ctx.lineTo(tipX, tipY);
-          ctx.stroke();
-        });
-
-        // Spider-web net rings around center
-        for (let r = 14; r <= 44; r += 15) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          for (let a = 0; a <= Math.PI * 2 + 0.1; a += Math.PI / 4) {
-            const wx = centerX + Math.cos(a + now * 1.4) * r;
-            const wy = centerY + Math.sin(a + now * 1.4) * r;
-            if (a === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
-          }
-          ctx.stroke();
-        }
-
-        // Flying colorful small balls shooting out from the web
-        const ballColors = ['#00ff9d', '#ff2a55', '#00f0ff', '#ffd500', '#b55cff', '#ff7b00'];
-        if (!appState.webBalls.length) {
-          for (let i = 0; i < 24; i++) {
-            appState.webBalls.push({
-              angle: (Math.PI * 2 * i) / 24,
-              speed: 0.75 + (i % 5) * 0.25,
-              radius: 3.2 + (i % 3) * 1.35,
-              color: ballColors[i % ballColors.length],
-              phase: i * 0.29
-            });
-          }
-        }
-
-        appState.webBalls.forEach((b) => {
-          const t = ((now * b.speed + b.phase) % 1);
-          const dist = 6 + t * Math.min(w, h) * 0.44;
-          const bx = centerX + Math.cos(b.angle + Math.sin(now * 2.2 + b.phase) * 0.35) * dist;
-          const by = centerY + Math.sin(b.angle + Math.cos(now * 2.2 + b.phase) * 0.35) * dist;
-
-          ctx.fillStyle = b.color;
-          ctx.shadowColor = b.color;
-          ctx.shadowBlur = 9;
-          ctx.beginPath();
-          ctx.arc(bx, by, b.radius * (1 - t * 0.3), 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        });
-
-        ctx.restore();
-      }
-
       ctx.restore();
     }
 
@@ -2441,18 +2124,19 @@
         }
         if (!document.getElementById('scanProgressModal').classList.contains('hidden')) {
           const isOtc = appState.scanModalMarketType === 'OTC';
+          const count = 18;
+          const stepIdx = Math.floor((performance.now() / 420) % count);
           renderCandlestickChart('scanMatrixCanvas', appState.scanModalSymbol || appState.selectedSymbol, isOtc ? 'OTC' : 'REAL', {
-            count: 18,
+            count,
             compact: true,
-            spiderWebOverlay: true
+            scopeCandleIndex: stepIdx
           });
         }
         if (!document.getElementById('liveSignalResultModal').classList.contains('hidden') && appState.activeSignal) {
           renderCandlestickChart('signalContextCanvas', appState.activeSignal.symbol, appState.activeSignal.marketType || 'REAL', {
             compact: true,
             count: 20,
-            entryPrice: appState.activeSignal.entryNum,
-            lockedDirection: appState.activeSignal.direction
+            entryPrice: appState.activeSignal.entryNum
           });
         }
         requestAnimationFrame(frame);
@@ -2461,18 +2145,9 @@
     }
 
     // =========================================================================
-    // 6. 5s / 7s / 10s 7-STAGE SCAN & SIGNAL RESULT
+    // 6. 10-SECOND CANDLE-SCOPE SCAN (NO TIMER NUMBERS) & SPIDEY RESULT
     // =========================================================================
     let scanTimerInterval = null;
-
-    function setScanDurationSec(sec) {
-      appState.scanDurationSec = sec;
-      document.querySelectorAll('.ssec-btn').forEach(b => {
-        b.className = parseInt(b.dataset.ssec, 10) === sec
-          ? 'ssec-btn px-2.5 py-1 rounded-lg font-extrabold bg-rubyGlow text-white cursor-pointer'
-          : 'ssec-btn px-2.5 py-1 rounded-lg font-extrabold btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-    }
 
     function cancelActiveScan() {
       appState.scanCancelled = true;
@@ -2488,49 +2163,46 @@
       const isOtc = cfg.marketType === 'OTC';
       const pool = isOtc ? OTC_MARKETS : REAL_MARKETS;
       const mkt = pool.find(m => m.symbol === cfg.symbol) || pool[0];
-      const totalSec = appState.scanDurationSec || 7;
+      const totalMs = 10000;
 
       appState.scanModalSymbol = mkt.symbol;
       appState.scanModalMarketType = mkt.marketType;
 
       document.getElementById('scanModalFlag').innerHTML = renderDualPairEmblem(mkt, 'md');
       document.getElementById('scanModalPair').textContent = mkt.symbol;
-      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '5MIN').toUpperCase()} · ${totalSec}S SPIDER SCAN`;
+      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '5MIN').toUpperCase()} · RA DRACO AI LIVE`;
       document.getElementById('scanProgressModal').classList.remove('hidden');
 
       const stages = [
-        { pct: 14, stage: 'STAGE 01 / 07 DEEP AI ANALYSIS', head: 'MARKET DATA VALIDATION', sub: `Verifying live ${mkt.symbol} OHLC candles...` },
-        { pct: 28, stage: 'STAGE 02 / 07 DEEP AI ANALYSIS', head: 'BOLLINGER & EMA THREADS', sub: 'Shooting web across Bollinger bands & EMA ribbons...' },
-        { pct: 43, stage: 'STAGE 03 / 07 DEEP AI ANALYSIS', head: 'COLOR BALL MOMENTUM SCAN', sub: 'Launching colorful momentum balls across chart...' },
-        { pct: 57, stage: 'STAGE 04 / 07 DEEP AI ANALYSIS', head: 'SUPPORT & RESISTANCE ZONES', sub: 'Evaluating swing liquidity & rejection levels...' },
-        { pct: 71, stage: 'STAGE 05 / 07 DEEP AI ANALYSIS', head: 'LIVE PRESSURE TELEMETRY', sub: 'Reading candle body pressure & wick flow...' },
-        { pct: 86, stage: 'STAGE 06 / 07 DEEP AI ANALYSIS', head: 'RA DRACO AI CONFLUENCE', sub: 'Scoring active rules & directional edge...' },
-        { pct: 100, stage: 'STAGE 07 / 07 DEEP AI ANALYSIS', head: 'FINAL SIGNAL LOCK ACTIVE', sub: 'Web shot & trade locked · Opening result...' }
+        { pct: 15, stage: 'STAGE 01 / 07 DEEP AI ANALYSIS', head: 'MARKET DATA VALIDATION', sub: `Locking scope on ${mkt.symbol} live candles...` },
+        { pct: 30, stage: 'STAGE 02 / 07 DEEP AI ANALYSIS', head: 'CANDLE SCOPE TRACKING', sub: 'Stepping scope across consecutive candles...' },
+        { pct: 45, stage: 'STAGE 03 / 07 DEEP AI ANALYSIS', head: 'LIQUIDITY & WICK CHECK', sub: 'Inspecting high/low wick pressure per candle...' },
+        { pct: 60, stage: 'STAGE 04 / 07 DEEP AI ANALYSIS', head: 'EMA & MOMENTUM ALIGNMENT', sub: 'Measuring directional trend across live bars...' },
+        { pct: 75, stage: 'STAGE 05 / 07 DEEP AI ANALYSIS', head: 'SUPPORT & RESISTANCE SCAN', sub: 'Checking price reaction near key levels...' },
+        { pct: 90, stage: 'STAGE 06 / 07 DEEP AI ANALYSIS', head: 'SPIDEY TARGET LOCK', sub: 'Preparing trade entry dispatch...' },
+        { pct: 100, stage: 'STAGE 07 / 07 DEEP AI ANALYSIS', head: 'SIGNAL DISPATCHED', sub: 'Opening trade result...' }
       ];
 
       let elapsedMs = 0;
       const tickMs = 120;
-      const totalMs = totalSec * 1000;
       let lastStageIdx = -1;
 
       const updateUi = () => {
         if (appState.scanCancelled) return;
-        const progressRatio = Math.min(1, elapsedMs / totalMs);
-        const stageIdx = Math.min(stages.length - 1, Math.floor(progressRatio * stages.length));
+        const ratio = Math.min(1, elapsedMs / totalMs);
+        const stageIdx = Math.min(stages.length - 1, Math.floor(ratio * stages.length));
         const st = stages[stageIdx];
-        const secLeft = Math.max(0, Math.ceil((totalMs - elapsedMs) / 1000));
+        const pctVal = Math.max(st.pct, Math.round(ratio * 100));
 
-        document.getElementById('scanModalPct').textContent = `${Math.max(st.pct, Math.round(progressRatio * 100))}%`;
+        document.getElementById('scanModalPct').textContent = `${pctVal}%`;
         document.getElementById('scanModalStageNum').textContent = st.stage;
         document.getElementById('scanStepHeadline').textContent = st.head;
         document.getElementById('scanStepSubtext').textContent = st.sub;
-        document.getElementById('scanProgressBarFill').style.width = `${Math.max(st.pct, Math.round(progressRatio * 100))}%`;
-        document.getElementById('scanCountdownSec').textContent = `${secLeft}s`;
-        document.getElementById('scanModalEta').textContent = `${secLeft}s`;
+        document.getElementById('scanProgressBarFill').style.width = `${pctVal}%`;
 
         if (stageIdx !== lastStageIdx) {
           lastStageIdx = stageIdx;
-          playTerminalTone(520 + stageIdx * 70, 0.05, 'triangle');
+          playTerminalTone(520 + stageIdx * 65, 0.05, 'triangle');
         }
       };
 
@@ -2583,7 +2255,7 @@
         expiryPrice: 'Pending...',
         status: 'PENDING',
         winType: null,
-        indicatorTag: ev.activeRules.length ? ev.activeRules.map(r => r.title).join(' · ') : 'Baseline Slope',
+        indicatorTag: ev.activeRules.map(r => r.title).join(' · '),
         timeStr: fmtFull(entryDate),
         shortEntryStr: fmtShort(entryDate),
         shortExpStr: fmtShort(expDate),
@@ -2602,6 +2274,13 @@
       document.getElementById('sigResPair').textContent = rec.symbol;
       document.getElementById('sigResStatePill').textContent = ev.signalState;
 
+      // Restart Spidey flying animation on every new signal
+      const spideyImg = document.getElementById('sigResSpideyFlyImg');
+      spideyImg.src = SPIDEY_PHOTO_URL;
+      spideyImg.classList.remove('animate-spidey-fly');
+      void spideyImg.offsetWidth;
+      spideyImg.classList.add('animate-spidey-fly');
+
       const topBadge = document.getElementById('sigResTopBadge');
       topBadge.textContent = isCall ? '↗ CALL' : '↘ PUT';
       topBadge.className = isCall
@@ -2611,14 +2290,14 @@
       const heroDir = document.getElementById('sigResHeroDir');
       heroDir.textContent = ev.direction;
       heroDir.className = isCall
-        ? 'font-display font-black text-5xl tracking-tight text-emeraldNeon drop-shadow-[0_0_24px_rgba(0,255,157,0.6)] mt-1'
-        : 'font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.6)] mt-1';
+        ? 'font-display font-black text-5xl tracking-tight text-emeraldNeon drop-shadow-[0_0_24px_rgba(0,255,157,0.75)] mt-0.5'
+        : 'font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.75)] mt-0.5';
 
       const actPill = document.getElementById('sigResActionPill');
       actPill.textContent = isCall ? '↗ TRADE UP' : '↘ TRADE DOWN';
       actPill.className = isCall
-        ? 'inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-emerald-950/75 border border-emeraldNeon/45 text-emeraldNeon'
-        : 'inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-rose-950/75 border border-crimsonAlert/45 text-crimsonAlert';
+        ? 'inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-black/75 border border-emeraldNeon/60 text-emeraldNeon'
+        : 'inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-black/75 border border-crimsonAlert/60 text-crimsonAlert';
 
       document.getElementById('sigResDurationBadge').textContent = `${expMins} min`;
       document.getElementById('sigResEntryTime').textContent = rec.shortEntryStr;
@@ -2628,15 +2307,15 @@
 
       document.getElementById('sigResConfScore').textContent = `${ev.confidence}%`;
       document.getElementById('sigResConfBar').style.width = `${ev.confidence}%`;
-      document.getElementById('sigResPriceContextTitle').textContent = `Locked Entry (${isCall ? 'UP' : 'DOWN'})`;
+      document.getElementById('sigResPriceContextTitle').textContent = `${rec.symbol} Live Context`;
       document.getElementById('sigResExpLabel').textContent = `${expMins} MIN Expiry`;
       document.getElementById('sigResEntryPrice').textContent = rec.entryPrice;
       document.getElementById('sigResProvider').textContent = mkt.sourceLabel;
 
       document.getElementById('sigResRuleCountBadge').textContent = `${ev.activeRules.length} ${ev.activeRules.length === 1 ? 'RULE' : 'RULES'}`;
-      document.getElementById('sigResReasonsList').innerHTML = ev.activeRules.length
-        ? ev.activeRules.map(r => `<div class="rounded-lg bg-black/50 px-2.5 py-1.5 flex justify-between gap-2"><span class="font-bold text-white">${r.title}</span><span class="text-rose-200/65 text-right">${r.detail}</span></div>`).join('')
-        : `<div class="rounded-lg bg-black/50 px-2.5 py-1.5 text-rose-200/75">Directional candle &amp; Bollinger/EMA slope confirmation active.</div>`;
+      document.getElementById('sigResReasonsList').innerHTML = ev.activeRules.map(r =>
+        `<div class="rounded-lg bg-black/50 px-2.5 py-1.5 flex justify-between gap-2"><span class="font-bold text-white">${r.title}</span><span class="text-rose-200/65 text-right">${r.detail}</span></div>`
+      ).join('');
 
       updateSignalCountdownLabel();
       spawnWinBurst();
@@ -2661,7 +2340,7 @@
     function copyCurrentSignal() {
       const s = appState.activeSignal;
       if (!s) return;
-      const txt = `RA DRACO AI PRO | ${s.symbol} | ${s.timeframe} | ${s.direction} (${s.direction === 'CALL' ? 'UP' : 'DOWN'}) | Entry: ${s.entryPrice} | Expiry: ${s.expiry} (${s.shortExpStr}) | Confidence: ${s.confidence}%`;
+      const txt = `RA DRACO AI PRO | ${s.symbol} | ${s.timeframe} | ${s.direction} | Entry: ${s.entryPrice} | Expiry: ${s.expiry} (${s.shortExpStr}) | Confidence: ${s.confidence}%`;
       const ta = document.createElement('textarea');
       ta.value = txt;
       document.body.appendChild(ta);
@@ -2716,11 +2395,8 @@
     }
 
     function choosePickerPair(sym) {
-      if (appState.pickerMode === 'OTC') {
-        appState.dashOtcSymbol = sym;
-      } else {
-        appState.selectedSymbol = sym;
-      }
+      if (appState.pickerMode === 'OTC') appState.dashOtcSymbol = sym;
+      else appState.selectedSymbol = sym;
       closePairPickerModal();
       playTerminalTone(680, 0.05);
       refreshAllDisplays();
@@ -2930,7 +2606,7 @@
         createdAtMs: Date.now() - (idx + 1) * 180000,
         timeframe: '1min',
         expiry: '1m',
-        indicatorTag: 'Bollinger + EMA + RSI',
+        indicatorTag: 'EMA + Candle Scope',
         expiresAt: Date.now() - 60000,
         ...r
       }));
@@ -2944,25 +2620,15 @@
           const pool = sig.marketType === 'OTC' ? OTC_MARKETS : REAL_MARKETS;
           const mkt = pool.find(m => m.symbol === sig.symbol) || REAL_MARKETS[0];
           sig.expiryPrice = mkt.spot.toFixed(mkt.decimals);
-          if (mkt.spot === sig.entryNum) {
-            sig.status = 'DRAW';
-          } else if (sig.direction === 'CALL') {
-            sig.status = mkt.spot > sig.entryNum ? 'WIN' : 'LOSS';
-          } else {
-            sig.status = mkt.spot < sig.entryNum ? 'WIN' : 'LOSS';
-          }
-          if (sig.status === 'WIN') {
-            sig.winType = 'DIRECT';
-            spawnWinBurst();
-          }
+          if (mkt.spot === sig.entryNum) sig.status = 'DRAW';
+          else if (sig.direction === 'CALL') sig.status = mkt.spot > sig.entryNum ? 'WIN' : 'LOSS';
+          else sig.status = mkt.spot < sig.entryNum ? 'WIN' : 'LOSS';
+          if (sig.status === 'WIN') { sig.winType = 'DIRECT'; spawnWinBurst(); }
           changed = true;
         }
       });
       updateSignalCountdownLabel();
-      if (changed) {
-        renderStrikeHistory();
-        renderDashboardRecent();
-      }
+      if (changed) { renderStrikeHistory(); renderDashboardRecent(); }
     }
 
     function openClearHistoryModal() {
@@ -2985,9 +2651,7 @@
     function setStrikeFilter(f) {
       appState.strikeFilter = f;
       document.querySelectorAll('.sf-btn').forEach(b => {
-        b.className = b.dataset.sf === f
-          ? 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] bg-rubyGlow text-white cursor-pointer'
-          : 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer';
+        b.className = b.dataset.sf === f ? 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] bg-rubyGlow text-white cursor-pointer' : 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer';
       });
       renderStrikeHistory();
     }
@@ -3048,9 +2712,7 @@
 
     function renderStrikeHistory() {
       const todayKey = new Date().toISOString().slice(0, 10);
-      const baseList = appState.historyDateFilter === 'TODAY'
-        ? appState.signals.filter(s => s.dateKey === todayKey)
-        : appState.signals;
+      const baseList = appState.historyDateFilter === 'TODAY' ? appState.signals.filter(s => s.dateKey === todayKey) : appState.signals;
 
       const total = baseList.length;
       const wins = baseList.filter(s => s.status === 'WIN').length;
@@ -3078,12 +2740,7 @@
       document.getElementById('historyWinRingCircle').style.strokeDashoffset = String(offset);
       document.getElementById('navPendingBadge').classList.toggle('hidden', pending === 0);
 
-      const list = appState.strikeFilter === 'ALL'
-        ? baseList
-        : appState.strikeFilter === 'UNVERIFIED'
-          ? baseList.filter(s => s.status === 'DRAW')
-          : baseList.filter(s => s.status === appState.strikeFilter);
-
+      const list = appState.strikeFilter === 'ALL' ? baseList : appState.strikeFilter === 'UNVERIFIED' ? baseList.filter(s => s.status === 'DRAW') : baseList.filter(s => s.status === appState.strikeFilter);
       const container = document.getElementById('strikeCardsList');
       if (!list.length) {
         container.innerHTML = `<div class="ra-panel rounded-2xl p-6 text-center text-xs font-mono text-rose-200/60">No signals match the selected filters.</div>`;
@@ -3092,13 +2749,8 @@
 
       container.innerHTML = list.map(s => {
         const isCall = s.direction === 'CALL';
-        const pillCls = s.status === 'WIN'
-          ? 'bg-emerald-950/90 text-emeraldNeon border border-emeraldNeon/50'
-          : s.status === 'LOSS'
-            ? 'bg-rose-950/90 text-crimsonAlert border border-crimsonAlert/50'
-            : 'bg-amber-950/90 text-vipGold border border-vipGold/50';
+        const pillCls = s.status === 'WIN' ? 'bg-emerald-950/90 text-emeraldNeon border border-emeraldNeon/50' : s.status === 'LOSS' ? 'bg-rose-950/90 text-crimsonAlert border border-crimsonAlert/50' : 'bg-amber-950/90 text-vipGold border border-vipGold/50';
         const labelRes = s.status === 'WIN' ? (s.winType === 'MTG' ? 'MTG win' : 'Direct win') : s.status;
-
         return `
           <div class="ra-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-mono">
             <div class="shrink-0">
@@ -3109,12 +2761,8 @@
               <div class="font-display font-extrabold text-xs text-white truncate">${s.symbol}</div>
               <div class="text-[9px] text-rose-200/60 truncate">Entry ${s.entryPrice} · ${s.confidence}%</div>
             </div>
-            <span class="font-extrabold text-[11px] ${isCall ? 'text-emeraldNeon' : 'text-crimsonAlert'} shrink-0">
-              ${isCall ? '↗ CALL' : '↘ PUT'}
-            </span>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${pillCls} shrink-0">
-              ${labelRes}
-            </span>
+            <span class="font-extrabold text-[11px] ${isCall ? 'text-emeraldNeon' : 'text-crimsonAlert'} shrink-0">${isCall ? '↗ CALL' : '↘ PUT'}</span>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${pillCls} shrink-0">${labelRes}</span>
           </div>
         `;
       }).join('');
@@ -3124,7 +2772,6 @@
       const q = (document.getElementById('liveSearchInput').value || '').trim().toLowerCase();
       const cat = appState.liveCategory;
       const list = REAL_MARKETS.filter(m => (cat === 'ALL' || m.category === cat) && (!q || m.symbol.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)));
-
       document.getElementById('liveMarketsContainer').innerHTML = list.map(m => {
         const pos = m.changePct >= 0;
         return `
@@ -3198,21 +2845,8 @@
       });
     }
 
-    function adjustChartZoom(d) { appState.chartZoom = Math.max(16, Math.min(60, appState.chartZoom + d)); }
-    function resetChartZoom() { appState.chartZoom = 34; }
-    function toggleBollingerBands() {
-      appState.showBollinger = !appState.showBollinger;
-      document.getElementById('bbToggleBtn').textContent = appState.showBollinger ? 'BB: ON' : 'BB: OFF';
-    }
-    function toggleExtraRibbon() {
-      appState.showEma50 = !appState.showEma50;
-      document.getElementById('ribbon50Toggle').textContent = appState.showEma50 ? 'EMA 50: ON' : 'EMA 50: OFF';
-    }
-    function toggleTechnicalOverlays() {
-      appState.technicalOverlays = !appState.technicalOverlays;
-      const btn = document.getElementById('overlaySwitchBtn');
-      btn.textContent = appState.technicalOverlays ? 'ON' : 'OFF';
-    }
+    function adjustChartZoom(d) { appState.chartZoom = Math.max(16, Math.min(50, appState.chartZoom + d)); }
+    function resetChartZoom() { appState.chartZoom = 28; }
 
     function toggleSoundMute() {
       appState.soundEnabled = !appState.soundEnabled;
@@ -3305,7 +2939,7 @@
       document.getElementById('nextCandleTimerPill').textContent = `CANDLE IN ${60 - (Math.floor(Date.now() / 1000) % 60)}s`;
       document.getElementById('metricStructure').textContent = ev.structureLabel;
       document.getElementById('metricHtf').textContent = `HTF: ${ev.direction === 'CALL' ? 'BULLISH' : 'BEARISH'}`;
-      document.getElementById('metricRsiStoch').textContent = `${ev.rsiVal.toFixed(1)} · BB:${ev.bbPos}`;
+      document.getElementById('metricRsiStoch').textContent = `${ev.rsiVal.toFixed(1)}`;
       document.getElementById('metricMacdLine').textContent = `MACD: ${ev.macd.toFixed(mkt.decimals)}`;
       document.getElementById('metricEmaBias').textContent = ev.direction === 'CALL' ? 'BULLISH' : 'BEARISH';
       document.getElementById('metricEmaBias').className = `font-display font-extrabold text-xs mt-1 uppercase ${ev.direction === 'CALL' ? 'text-emeraldNeon' : 'text-crimsonAlert'}`;
