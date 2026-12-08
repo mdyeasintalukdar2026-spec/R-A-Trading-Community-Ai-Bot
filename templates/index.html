@@ -30,22 +30,12 @@
             violetGlow: '#b55cff',
           },
           animation: {
-            'radar-ring': 'radarRing 1.4s cubic-bezier(0, 0, 0.2, 1) infinite',
-            'scan-sweep': 'scanSweep 1.5s ease-in-out infinite',
             'float-emblem': 'floatEmblem 3.2s ease-in-out infinite',
-            'shimmer-bar': 'shimmerBar 2.4s linear infinite',
+            'shimmer-bar': 'shimmerBar 2.2s linear infinite',
             'spin-slow': 'spin 8s linear infinite',
             'spidey-fly': 'spideyFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           },
           keyframes: {
-            radarRing: {
-              '0%': { transform: 'scale(0.85)', opacity: '0.95' },
-              '80%, 100%': { transform: 'scale(2.35)', opacity: '0' },
-            },
-            scanSweep: {
-              '0%, 100%': { top: '6%' },
-              '50%': { top: '92%' },
-            },
             floatEmblem: {
               '0%, 100%': { transform: 'translateY(0px)' },
               '50%': { transform: 'translateY(-6px)' },
@@ -82,45 +72,45 @@
 
     .desktop-aura {
       background:
-        radial-gradient(circle at 12% 12%, rgba(255, 30, 66, 0.38) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(181, 92, 255, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 50% 42%, rgba(0, 240, 255, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 12% 12%, rgba(255, 30, 66, 0.48) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(181, 92, 255, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 50% 42%, rgba(0, 240, 255, 0.18) 0%, transparent 55%),
         #050102;
     }
 
     .terminal-shell {
       position: relative;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.42) 0%, rgba(28, 4, 11, 0.98) 38%, #070102 100%);
+        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.52) 0%, rgba(34, 4, 14, 0.98) 40%, #070102 100%);
       box-shadow:
-        0 0 100px rgba(0, 0, 0, 0.98),
-        0 0 0 1px rgba(255, 42, 85, 0.42);
+        0 0 110px rgba(0, 0, 0, 0.98),
+        0 0 0 1px rgba(255, 42, 85, 0.52);
     }
 
     .ra-panel {
       position: relative;
-      background: linear-gradient(165deg, rgba(66, 9, 21, 0.94) 0%, rgba(18, 2, 7, 0.98) 100%);
-      border: 1px solid rgba(255, 78, 112, 0.35);
+      background: linear-gradient(165deg, rgba(78, 10, 25, 0.95) 0%, rgba(18, 2, 7, 0.99) 100%);
+      border: 1px solid rgba(255, 86, 120, 0.42);
       box-shadow:
         0 14px 34px -8px rgba(0, 0, 0, 0.92),
-        inset 0 1px 0 0 rgba(255, 195, 208, 0.22);
+        inset 0 1px 0 0 rgba(255, 195, 208, 0.25);
       backdrop-filter: blur(18px);
     }
 
     .ra-panel-neon {
-      border-color: rgba(255, 42, 85, 0.68);
+      border-color: rgba(255, 42, 85, 0.78);
       box-shadow:
-        0 14px 40px -8px rgba(0, 0, 0, 0.96),
-        0 0 32px rgba(255, 30, 66, 0.34),
-        inset 0 1px 0 0 rgba(255, 210, 220, 0.28);
+        0 14px 42px -8px rgba(0, 0, 0, 0.96),
+        0 0 36px rgba(255, 30, 66, 0.42),
+        inset 0 1px 0 0 rgba(255, 210, 220, 0.32);
     }
 
     .ra-glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(36, 6, 14, 0.82) 45%, rgba(11, 2, 5, 0.94) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(42, 7, 17, 0.85) 45%, rgba(11, 2, 5, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow:
         0 10px 26px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
       backdrop-filter: blur(20px);
     }
 
@@ -133,7 +123,7 @@
 
     .ra-subbox {
       background: rgba(10, 2, 4, 0.92);
-      border: 1px solid rgba(255, 75, 108, 0.3);
+      border: 1px solid rgba(255, 75, 108, 0.34);
       box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.75);
     }
 
@@ -141,11 +131,11 @@
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, #ff1e42 0%, #e0072b 52%, #ff3b63 100%);
-      border: 1px solid rgba(255, 175, 190, 0.7);
+      border: 1px solid rgba(255, 175, 190, 0.75);
       box-shadow:
-        0 6px 32px rgba(255, 30, 66, 0.72),
-        0 0 24px rgba(255, 30, 66, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        0 6px 34px rgba(255, 30, 66, 0.78),
+        0 0 26px rgba(255, 30, 66, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: all 0.18s ease;
     }
     .btn-vip-red::after {
@@ -153,7 +143,7 @@
       position: absolute;
       inset: 0;
       width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
       transform: skewX(-22deg);
       animation: shimmerBar 2.5s ease-in-out infinite;
       pointer-events: none;
@@ -163,12 +153,12 @@
 
     .btn-pill-dark {
       background: rgba(20, 4, 9, 0.94);
-      border: 1px solid rgba(255, 80, 112, 0.32);
+      border: 1px solid rgba(255, 80, 112, 0.35);
       transition: all 0.16s ease;
     }
     .btn-pill-dark:hover {
       background: rgba(54, 9, 19, 0.98);
-      border-color: rgba(255, 105, 135, 0.6);
+      border-color: rgba(255, 105, 135, 0.65);
     }
     .btn-pill-dark:active { transform: scale(0.96); }
 
@@ -176,8 +166,8 @@
       background: radial-gradient(circle at 35% 30%, #ff5277 0%, #e0072b 62%, #7c0416 100%);
       border: 2px solid rgba(255, 195, 208, 0.85);
       box-shadow:
-        0 0 32px rgba(255, 30, 66, 0.9),
-        0 0 58px rgba(255, 30, 66, 0.35),
+        0 0 34px rgba(255, 30, 66, 0.95),
+        0 0 60px rgba(255, 30, 66, 0.42),
         inset 0 1px 4px rgba(255, 255, 255, 0.5);
       transition: transform 0.18s ease;
     }
@@ -185,7 +175,12 @@
     .center-scan-btn:active { transform: scale(0.94); }
 
     .quotex-chart-surface {
-      background: linear-gradient(180deg, #0b0711 0%, #060409 100%);
+      background: linear-gradient(180deg, #0b0712 0%, #06030a 100%);
+    }
+
+    .pulse-scan-stage {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 30, 66, 0.22) 0%, rgba(12, 4, 18, 0.96) 62%, #050209 100%);
     }
 
     .spidey-signal-backdrop {
@@ -224,40 +219,49 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .glass-shard-drop {
+    /* High-craft Click-Only Touch Animation */
+    .tap-halo-outer {
       position: fixed;
+      width: 46px;
+      height: 46px;
+      margin-left: -23px;
+      margin-top: -23px;
+      border-radius: 9999px;
+      border: 2px solid #00f0ff;
+      box-shadow:
+        0 0 18px #00f0ff,
+        0 0 32px rgba(255, 30, 66, 0.75),
+        inset 0 0 12px rgba(0, 255, 157, 0.65);
       pointer-events: none;
       z-index: 95;
-      clip-path: polygon(50% 0%, 100% 42%, 72% 100%, 18% 88%, 0% 35%);
-      animation: glassDropFall var(--dur, 0.85s) cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+      animation: tapHaloExpand 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes glassDropFall {
-      0% {
-        transform: translate(0, 0) rotate(0deg) scale(1.15);
-        opacity: 0.98;
-      }
-      100% {
-        transform: translate(var(--dx), var(--dy)) rotate(var(--rot, 140deg)) scale(0.25);
-        opacity: 0;
-      }
+    @keyframes tapHaloExpand {
+      0% { transform: scale(0.2); opacity: 1; }
+      60% { border-color: #ffd500; opacity: 0.9; }
+      100% { transform: scale(1.55); opacity: 0; }
     }
 
-    .fp-ripple-ring {
+    .tap-spark-ray {
       position: fixed;
-      width: 34px;
-      height: 34px;
-      margin-left: -17px;
-      margin-top: -17px;
+      width: 4px;
+      height: 14px;
+      margin-left: -2px;
+      margin-top: -7px;
       border-radius: 9999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.45), inset 0 0 8px rgba(255, 255, 255, 0.35);
       pointer-events: none;
-      z-index: 94;
-      animation: fpRingExpand 0.55s ease-out forwards;
+      z-index: 96;
+      animation: tapSparkShoot 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes fpRingExpand {
-      0% { transform: scale(0.35); opacity: 0.95; }
-      100% { transform: scale(1.9); opacity: 0; }
+    @keyframes tapSparkShoot {
+      0% {
+        transform: rotate(var(--ang)) translateY(0px) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: rotate(var(--ang)) translateY(var(--dist)) scale(0.15);
+        opacity: 0;
+      }
     }
 
     .burst-dot {
@@ -289,21 +293,21 @@
         <div class="flex items-center justify-between">
           <div class="inline-flex items-center gap-2 text-[11px] font-mono text-emeraldNeon">
             <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping"></span>
-            <span>RA DRACO AI PRO ENGINE</span>
+            <span>RA DRACO AI PRO</span>
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16271f] border border-emeraldNeon/45 text-emeraldNeon text-[11px] font-bold tracking-wide">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            APP INSTALLED
+            VIP ACTIVE
           </span>
         </div>
 
         <div class="my-auto py-5 flex flex-col items-center">
           <div class="relative mb-4 animate-float-emblem flex items-center justify-center">
-            <div class="absolute -inset-3.5 rounded-full border border-dashed border-rubyGlow/55 animate-spin-slow"></div>
-            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-rubyGlow via-crimsonAlert to-violetGlow opacity-45 blur-xl animate-pulse"></div>
-            <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-b from-[#33060f] via-[#140206] to-[#080102] border border-rubyGlow/70 flex flex-col items-center justify-center overflow-hidden shadow-2xl">
+            <div class="absolute -inset-3.5 rounded-full border border-dashed border-rubyGlow/65 animate-spin-slow"></div>
+            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-rubyGlow via-cyberCyan to-violetGlow opacity-50 blur-xl animate-pulse"></div>
+            <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-b from-[#33060f] via-[#140206] to-[#080102] border border-rubyGlow/75 flex flex-col items-center justify-center overflow-hidden shadow-2xl">
               <span class="font-display font-black text-2xl tracking-tight text-white">RA</span>
-              <span class="text-[8px] font-mono font-bold tracking-[0.2em] text-rose-300 uppercase">DRACO AI</span>
+              <span class="text-[8px] font-mono font-bold tracking-[0.2em] text-cyberCyan uppercase">DRACO AI</span>
             </div>
           </div>
 
@@ -322,8 +326,8 @@
                 </svg>
                 <span class="text-[11px] font-extrabold tracking-[0.14em] uppercase">License Verification</span>
               </div>
-              <span class="text-[10px] font-mono text-rose-200/70 bg-black/45 px-2.5 py-1 rounded-lg border border-white/10">
-                Encrypted Session
+              <span class="text-[10px] font-mono text-cyberCyan bg-black/50 px-2.5 py-1 rounded-lg border border-cyberCyan/25">
+                VIP SESSION
               </span>
             </div>
 
@@ -370,9 +374,9 @@
     </section>
 
     <!-- ==================== 2. TOP TERMINAL HEADER ==================== -->
-    <header class="sticky top-0 z-30 bg-[#0b0204]/92 backdrop-blur-xl border-b border-rubyGlow/30 px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <header class="sticky top-0 z-30 bg-[#0b0204]/92 backdrop-blur-xl border-b border-rubyGlow/35 px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rubyGlow via-crimsonAlert to-rubyDark flex items-center justify-center font-display font-black text-xs text-white shadow-[0_0_16px_rgba(255,30,66,0.75)] shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rubyGlow via-crimsonAlert to-rubyDark flex items-center justify-center font-display font-black text-xs text-white shadow-[0_0_18px_rgba(255,30,66,0.85)] shrink-0">
           RA
         </div>
         <span class="font-display font-extrabold text-xs sm:text-sm tracking-tight text-white uppercase truncate">
@@ -396,9 +400,9 @@
           </svg>
         </button>
 
-        <span id="topFeedStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#13261e] border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-extrabold tracking-wider uppercase">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          <span id="topFeedStatusText">APP INSTALLED</span>
+        <span id="topFeedStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#13261e] border border-emeraldNeon/50 text-emeraldNeon text-[10px] font-extrabold tracking-wider uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon animate-ping"></span>
+          <span id="topFeedStatusText">LIVE</span>
         </span>
       </div>
     </header>
@@ -410,7 +414,7 @@
       <section id="view-dashboard" class="view-enter space-y-3.5">
         <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3">
           <div class="flex items-start gap-3">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#3d0712] to-[#130206] border border-rubyGlow/65 flex flex-col items-center justify-center shrink-0">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#3d0712] to-[#130206] border border-rubyGlow/70 flex flex-col items-center justify-center shrink-0">
               <span class="font-display font-black text-sm text-white leading-none">RA</span>
               <span class="text-[7px] font-mono font-bold text-cyberCyan mt-0.5">DRACO</span>
             </div>
@@ -426,7 +430,7 @@
             <span class="text-rose-200/75 font-medium">Member Access</span>
             <span class="font-mono font-extrabold text-emeraldNeon tracking-wide flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse"></span>
-              ACTIVE · VIP ACCESS
+              VIP ACTIVE
             </span>
           </div>
 
@@ -437,7 +441,7 @@
               </span>
               <div class="truncate">
                 <div class="text-xs font-bold text-white">AI Trading Engine</div>
-                <div id="engineStatusLine" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">LIVE STREAM SYNC · 10S SCOPE SCAN · READY</div>
+                <div id="engineStatusLine" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">PULSE ENGINE + OHLC BB · READY</div>
               </div>
             </div>
             <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping shrink-0"></span>
@@ -448,13 +452,13 @@
         <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">REAL MARKET SIGNAL GENERATOR</span>
-            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-mono text-rose-200/80 font-bold">SPOT ONLY</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-mono text-cyberCyan font-bold">SPOT LIVE</span>
           </div>
 
           <button
             type="button"
             onclick="openPairPickerModal('REAL')"
-            class="ra-glass-card w-full rounded-xl px-3.5 py-3 flex items-center justify-between gap-2 hover:border-cyberCyan/60 transition cursor-pointer text-left"
+            class="ra-glass-card w-full rounded-xl px-3.5 py-3 flex items-center justify-between gap-2 hover:border-cyberCyan/65 transition cursor-pointer text-left"
           >
             <div class="flex items-center gap-2.5 min-w-0">
               <div id="dashRealFlag" class="shrink-0"></div>
@@ -491,7 +495,7 @@
         <div class="ra-panel rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">OTC MARKET SIGNAL</span>
-            <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-vipGold/45 text-[10px] font-mono text-vipGold font-extrabold">OTC · 1 MIN</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-vipGold/50 text-[10px] font-mono text-vipGold font-extrabold">OTC · 1 MIN</span>
           </div>
 
           <button
@@ -551,7 +555,7 @@
         </div>
       </section>
 
-      <!-- ---------- VIEW B: REAL CHART ANALYZER (CLEAN VIDEO-STYLE CANDLE CHART) ---------- -->
+      <!-- ---------- VIEW B: REAL CHART ANALYZER (OHLC + BOLLINGER BANDS) ---------- -->
       <section id="view-chart" class="hidden view-enter space-y-3">
         <div class="flex items-center justify-between gap-1.5">
           <button
@@ -563,7 +567,7 @@
             <span>Dashboard</span>
           </button>
 
-          <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">REAL CHART ANALYZER</span>
+          <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">OHLC + BOLLINGER CHART</span>
 
           <button
             type="button"
@@ -622,7 +626,7 @@
             <span><span class="text-rose-200/55">C</span> <strong id="ohlcC" class="text-emeraldNeon">1.08709</strong></span>
           </div>
 
-          <!-- Zoom & Sync Controls -->
+          <!-- Zoom & BB Sync Controls -->
           <div class="flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-1">
               <button type="button" onclick="adjustChartZoom(-5)" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">+</button>
@@ -631,8 +635,8 @@
             </div>
 
             <div class="flex items-center gap-1.5 text-[9px] font-mono">
-              <span class="px-2 py-1 rounded-md bg-emerald-950/70 border border-emeraldNeon/40 text-emeraldNeon font-extrabold">
-                1:1 LIVE MATCH
+              <span class="px-2 py-1 rounded-md bg-cyan-950/70 border border-cyberCyan/45 text-cyberCyan font-extrabold">
+                OHLC + BB (20,2)
               </span>
               <span id="nextCandleTimerPill" class="px-2 py-1 rounded-md bg-amber-950/60 border border-vipGold/40 text-vipGold font-extrabold">
                 CANDLE IN 42s
@@ -640,8 +644,8 @@
             </div>
           </div>
 
-          <!-- Clean Video-Style Candlestick Canvas (No UP/DOWN tags) -->
-          <div class="relative w-full h-[275px] rounded-xl quotex-chart-surface border border-crimsonAlert/35 overflow-hidden">
+          <!-- OHLC + Bollinger Bands Candlestick Canvas -->
+          <div class="relative w-full h-[275px] rounded-xl quotex-chart-surface border border-crimsonAlert/40 overflow-hidden">
             <canvas id="realAnalyzerCanvas" class="w-full h-full block"></canvas>
           </div>
         </div>
@@ -656,20 +660,20 @@
 
           <div class="ra-panel rounded-xl p-3">
             <div class="text-[10px] font-mono text-rose-200/65">RSI(14) / Bollinger</div>
-            <div id="metricRsiStoch" class="font-mono font-extrabold text-xs text-white mt-1">40.18 · MID</div>
+            <div id="metricRsiStoch" class="font-mono font-extrabold text-xs text-white mt-1">40.2 · MID</div>
             <div id="metricMacdLine" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">MACD: -0.00003</div>
           </div>
 
           <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">EMA 9/21/50/200</div>
+            <div class="text-[10px] font-mono text-rose-200/65">EMA 9 / 21</div>
             <div id="metricEmaBias" class="font-display font-extrabold text-xs text-crimsonAlert mt-1 uppercase">BEARISH</div>
             <div id="metricEmaVals" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">9:1.08700 · 21:1.08708</div>
           </div>
 
           <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">Pattern / Feed</div>
-            <div id="metricPattern" class="font-display font-extrabold text-xs text-white mt-1 truncate">Bearish Momentum</div>
-            <div id="metricFeedOrigin" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">Live Stream · OHLC</div>
+            <div class="text-[10px] font-mono text-rose-200/65">Signal / Feed</div>
+            <div id="metricPattern" class="font-display font-extrabold text-xs text-white mt-1 truncate">PUT · 78%</div>
+            <div id="metricFeedOrigin" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">Live FX + Tick Stream</div>
           </div>
 
           <div class="ra-panel rounded-xl p-3">
@@ -683,7 +687,6 @@
           </div>
         </div>
 
-        <!-- Analyze Signal Button (No 5s/7s/10s time labels) -->
         <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 text-center space-y-2">
           <button
             type="button"
@@ -693,7 +696,7 @@
             <span>&#9889; ANALYZE SIGNAL</span>
           </button>
           <p class="text-[10px] text-rose-200/65">
-            Candle-by-candle scope scan &amp; Spidey signal lock.
+            Live pulse scan &amp; Spidey trade lock.
           </p>
         </div>
       </section>
@@ -871,7 +874,7 @@
       <section id="view-tools" class="hidden view-enter space-y-3.5">
         <div>
           <h2 class="font-display font-extrabold text-xl tracking-tight text-white uppercase">TRADING TOOLS</h2>
-          <p class="text-[11px] text-rose-200/65">Watchlist, indicators, profile &amp; license settings</p>
+          <p class="text-[11px] text-rose-200/65">Watchlist, indicators, click FX &amp; license settings</p>
         </div>
 
         <div class="ra-panel rounded-2xl p-4 space-y-3">
@@ -906,8 +909,8 @@
 
           <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between">
             <div>
-              <div class="text-xs font-bold text-white">Glass Touch Droplets</div>
-              <div class="text-[10px] font-mono text-rose-200/60">Fingerprint glass shards on tap/scroll</div>
+              <div class="text-xs font-bold text-white">Click Pulse Animation</div>
+              <div class="text-[10px] font-mono text-rose-200/60">Triggers strictly on click/tap point</div>
             </div>
             <button
               id="touchGlassSwitchBtn"
@@ -968,7 +971,7 @@
     </main>
 
     <!-- ==================== 4. BOTTOM NAVIGATION BAR ==================== -->
-    <nav class="fixed bottom-0 z-30 w-full max-w-[460px] bg-[#0b0204]/95 backdrop-blur-xl border-t border-crimsonAlert/25 px-2 pt-1.5 pb-2 grid grid-cols-5 items-center">
+    <nav class="fixed bottom-0 z-30 w-full max-w-[460px] bg-[#0b0204]/95 backdrop-blur-xl border-t border-crimsonAlert/30 px-2 pt-1.5 pb-2 grid grid-cols-5 items-center">
       <button type="button" data-nav="dashboard" onclick="switchMainTab('dashboard')" class="nav-tab-btn flex flex-col items-center gap-0.5 py-1 text-white transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
         <span class="text-[10px] font-bold">Dashboard</span>
@@ -1046,7 +1049,7 @@
           onclick="closeToolsMenuModal(); openChartAnalyzer();"
           class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
         >
-          <span>&#128200; OPEN REAL CHART ANALYZER</span>
+          <span>&#128200; OPEN OHLC + BOLLINGER CHART</span>
         </button>
       </div>
     </div>
@@ -1082,7 +1085,7 @@
         <div class="space-y-3.5">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
             <div>
-              <div class="text-[9px] font-mono font-bold tracking-widest text-cyberCyan uppercase">RULE-BASED BATCH SCHEDULER · 1m – 24h</div>
+              <div class="text-[9px] font-mono font-bold tracking-widest text-cyberCyan uppercase">BATCH SCHEDULER · 1m – 24h</div>
               <h3 class="font-display font-extrabold text-lg text-white uppercase">FUTURE SIGNAL GENERATOR</h3>
             </div>
             <button type="button" onclick="closeFutureGeneratorModal()" class="btn-pill-dark px-3 py-1.5 rounded-xl text-xs font-mono font-bold text-rose-100 cursor-pointer">
@@ -1181,7 +1184,7 @@
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 gap-3">
         <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div>
-            <div class="text-[9px] font-mono font-extrabold text-cyberCyan uppercase">PIXEL + CANDLE VISION SCANNER</div>
+            <div class="text-[9px] font-mono font-extrabold text-cyberCyan uppercase">VISION SCANNER</div>
             <h3 class="font-display font-extrabold text-base text-white uppercase">AI CHART ANALYZER</h3>
           </div>
           <button type="button" onclick="closeScreenshotModal()" class="w-8 h-8 rounded-xl btn-pill-dark flex items-center justify-center text-white text-xs cursor-pointer">
@@ -1210,7 +1213,7 @@
             <div id="screenshotEmptyState" class="py-4 flex flex-col items-center justify-center text-center gap-1">
               <div class="text-xl text-cyberCyan">&#128202;</div>
               <div class="text-xs font-display font-extrabold text-white">Tap to Upload Chart Screenshot</div>
-              <div class="text-[10px] font-mono text-rose-200/60">Analyzes green/red candle dominance &amp; live indicators</div>
+              <div class="text-[10px] font-mono text-rose-200/60">Analyzes candle dominance &amp; live indicators</div>
             </div>
 
             <div id="screenshotPreviewBox" class="hidden space-y-2">
@@ -1266,63 +1269,56 @@
       </div>
     </div>
 
-    <!-- ==================== 9. 10-SECOND CANDLE-SCOPE SCANNING MODAL (NO TIMER TEXT) ==================== -->
-    <div id="scanProgressModal" class="hidden fixed inset-0 z-50 bg-[#070102]/97 backdrop-blur-xl flex justify-center">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 gap-3">
-        <!-- Top Bar -->
+    <!-- ==================== 9. HIGH-COLOR PULSE SCANNING MODAL (VIDEO_1 STYLE) ==================== -->
+    <div id="scanProgressModal" class="hidden fixed inset-0 z-50 bg-[#050209]/98 backdrop-blur-xl flex justify-center">
+      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 gap-3.5">
+        <!-- Top Header -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="scanModalFlag" class="shrink-0"></div>
             <div class="min-w-0">
-              <div id="scanModalPair" class="font-display font-extrabold text-base text-white truncate">EUR/USD</div>
-              <div id="scanModalSub" class="text-[10px] font-mono text-rose-200/65 truncate">5MIN · RA DRACO AI LIVE</div>
+              <div class="flex items-center gap-2">
+                <span id="scanModalPair" class="font-display font-extrabold text-base text-white truncate">USD/BDT (OTC)</span>
+                <span id="scanMarketBadge" class="px-2 py-0.5 rounded bg-cyberCyan/20 border border-cyberCyan/60 font-mono font-extrabold text-[9px] text-cyberCyan uppercase">OTC</span>
+              </div>
+              <div id="scanModalSub" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">PULSE ENGINE · LIVE</div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 shrink-0">
-            <div class="text-right font-mono">
-              <div id="scanModalPct" class="font-display font-black text-xl text-white leading-none">14%</div>
-              <span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-crimsonAlert/20 border border-crimsonAlert/45 text-[8px] font-extrabold text-crimsonAlert uppercase">LIVE</span>
+          <button type="button" onclick="cancelActiveScan()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer shrink-0">
+            &#10005;
+          </button>
+        </div>
+
+        <!-- High-Color ECG Pulse Waveform Stage (No Chart Shown) -->
+        <div class="relative flex-1 min-h-[260px] rounded-3xl pulse-scan-stage border border-cyberCyan/45 shadow-[0_0_40px_rgba(0,240,255,0.2),0_0_55px_rgba(255,30,66,0.28)] overflow-hidden flex flex-col justify-between p-3.5">
+          <canvas id="scanPulseCanvas" class="w-full h-[185px] block my-auto"></canvas>
+
+          <!-- Video-Style Status Label + Percentage + Progress Bar -->
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span id="scanStepHeadline" class="font-extrabold text-white tracking-wide">Connecting feed</span>
+              <span id="scanModalPct" class="font-extrabold text-emeraldNeon text-sm">10%</span>
             </div>
-            <button type="button" onclick="cancelActiveScan()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-              &#10005;
-            </button>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div
+                id="scanProgressBarFill"
+                class="h-full rounded-full bg-gradient-to-r from-emeraldNeon via-vipGold to-rubyGlow shadow-[0_0_16px_#00ff9d] transition-all duration-150"
+                style="width: 10%"
+              ></div>
+            </div>
           </div>
         </div>
 
-        <!-- Center Candlestick Scope Stage -->
-        <div class="relative flex-1 min-h-[295px] rounded-3xl ra-panel ra-panel-neon overflow-hidden">
-          <canvas id="scanMatrixCanvas" class="w-full h-full block"></canvas>
-
-          <!-- Horizontal Scan Beam -->
-          <div class="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-crimsonAlert to-transparent shadow-[0_0_18px_#ff2a55] animate-scan-sweep pointer-events-none"></div>
-        </div>
-
-        <!-- Stage Counter & Progress Bar (No second countdown text) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-[10px] font-mono font-extrabold">
-            <span id="scanModalStageNum" class="text-crimsonAlert uppercase">STAGE 01 / 07 DEEP AI ANALYSIS</span>
-            <span class="text-emeraldNeon uppercase">SCOPE LOCK</span>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div id="scanProgressBarFill" class="h-full rounded-full bg-gradient-to-r from-crimsonAlert via-rubyGlow to-emeraldNeon transition-all duration-300" style="width: 14%"></div>
-          </div>
-        </div>
-
-        <!-- Active Stage Box -->
-        <div class="ra-panel rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-crimsonAlert/15 border border-crimsonAlert/40 flex items-center justify-center text-crimsonAlert shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="2"/></svg>
-          </div>
-          <div class="min-w-0">
-            <div id="scanStepHeadline" class="text-xs font-extrabold text-white uppercase tracking-wide truncate">MARKET DATA VALIDATION</div>
-            <div id="scanStepSubtext" class="text-[11px] text-rose-200/70 truncate mt-0.5">Moving scope across individual candles...</div>
-          </div>
+        <!-- Bottom Engine Status Card -->
+        <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs font-mono">
+          <span id="scanStepSubtext" class="text-rose-100/85 truncate">Syncing live market stream...</span>
+          <span class="text-vipGold font-extrabold shrink-0">DRACO PULSE</span>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 10. LIVE SIGNAL RESULT CARD (SPIDEY FLY + PHOTO BACKDROP) ==================== -->
+    <!-- ==================== 10. LIVE SIGNAL RESULT CARD (OHLC + BOLLINGER BANDS + SPIDEY FLY) ==================== -->
     <div id="liveSignalResultModal" class="hidden fixed inset-0 z-50 bg-[#070102]/96 backdrop-blur-xl flex justify-center overflow-y-auto">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 pb-8 space-y-3.5">
         <div class="flex items-center justify-between">
@@ -1357,15 +1353,15 @@
           </div>
 
           <!-- Spidey Photo Background + Flying Spidey Entry on CALL / PUT -->
-          <div id="sigResHeroBox" class="spidey-signal-backdrop rounded-2xl border border-crimsonAlert/45 py-4 px-3 flex flex-col items-center text-center">
+          <div id="sigResHeroBox" class="spidey-signal-backdrop rounded-2xl border border-crimsonAlert/50 py-4 px-3 flex flex-col items-center text-center">
             <img
               id="sigResSpideyFlyImg"
               src="https://i.postimg.cc/Y9yLVtcb/IMG-20261208-160014.jpg"
               alt="Spider-Man Signal Lock"
-              class="w-16 h-16 rounded-2xl object-cover border-2 border-white/70 shadow-[0_0_24px_rgba(255,30,66,0.85)] mb-2 animate-spidey-fly"
+              class="w-16 h-16 rounded-2xl object-cover border-2 border-white/75 shadow-[0_0_26px_rgba(255,30,66,0.9)] mb-2 animate-spidey-fly"
             />
             <div class="text-[10px] font-mono tracking-[0.2em] text-rose-100/80 uppercase drop-shadow">DRACO SAYS</div>
-            <div id="sigResHeroDir" class="font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.75)] mt-0.5">
+            <div id="sigResHeroDir" class="font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.8)] mt-0.5">
               PUT
             </div>
             <div class="mt-2">
@@ -1415,12 +1411,13 @@
             </div>
           </div>
 
+          <!-- OHLC + Bollinger Bands Chart Matched to Real Market -->
           <div class="ra-subbox rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between text-[10px] font-mono">
-              <span id="sigResPriceContextTitle" class="font-bold text-white">Locked Signal Context</span>
-              <span id="sigResExpLabel" class="text-rose-200/65">1 MIN Expiry</span>
+              <span id="sigResPriceContextTitle" class="font-bold text-white">OHLC + Bollinger Bands</span>
+              <span class="text-cyberCyan font-bold">BB (20,2)</span>
             </div>
-            <div class="w-full h-[155px] rounded-xl quotex-chart-surface border border-white/[0.08] overflow-hidden">
+            <div class="w-full h-[170px] rounded-xl quotex-chart-surface border border-cyberCyan/25 overflow-hidden">
               <canvas id="signalContextCanvas" class="w-full h-full block"></canvas>
             </div>
             <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[10px] font-mono">
@@ -1564,7 +1561,6 @@
       chartTf: '5min',
       chartExpiry: '1m',
       chartZoom: 28,
-      scanDurationSec: 10,
       touchGlassEnabled: true,
       defaultTimeframe: '5min',
       fgMarketMode: 'REAL',
@@ -1582,8 +1578,6 @@
       soundVolume: 1.0,
       candlesBySymbol: {},
       otcCandlesBySymbol: {},
-      lastLiveFetchAt: Date.now(),
-      feedStatus: 'LIVE',
       currentMinuteBucket: Math.floor(Date.now() / 60000),
       activeSignal: null,
       scanCancelled: false,
@@ -1593,67 +1587,44 @@
     };
 
     // =========================================================================
-    // 2. FINGERPRINT / GLASS-SHARD DROPLETS ON TOUCH & SCROLL
+    // 2. CLICK-ONLY HIGH-CRAFT TOUCH ANIMATION (NO SCROLL OR RANDOM SPOTS)
     // =========================================================================
-    let lastGlassEmitMs = 0;
-    function spawnGlassDroplets(x, y, intensity = 7) {
+    function spawnClickPulseAnimation(x, y) {
       if (!appState.touchGlassEnabled) return;
-      const now = performance.now();
-      if (now - lastGlassEmitMs < 45) return;
-      lastGlassEmitMs = now;
+      if (typeof x !== 'number' || typeof y !== 'number' || (x === 0 && y === 0)) return;
 
-      const ring = document.createElement('span');
-      ring.className = 'fp-ripple-ring';
-      ring.style.left = `${x}px`;
-      ring.style.top = `${y}px`;
-      document.body.appendChild(ring);
-      setTimeout(() => ring.remove(), 580);
+      const halo = document.createElement('span');
+      halo.className = 'tap-halo-outer';
+      halo.style.left = `${x}px`;
+      halo.style.top = `${y}px`;
+      document.body.appendChild(halo);
+      setTimeout(() => halo.remove(), 620);
 
-      const shardColors = [
-        'rgba(255, 255, 255, 0.78)',
-        'rgba(0, 240, 255, 0.72)',
-        'rgba(255, 42, 85, 0.75)',
-        'rgba(0, 255, 157, 0.68)',
-        'rgba(255, 213, 0, 0.72)'
-      ];
-
-      for (let i = 0; i < intensity; i++) {
-        const shard = document.createElement('span');
-        shard.className = 'glass-shard-drop';
-        const angle = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
-        const speed = 26 + Math.random() * 58;
-        const dx = Math.cos(angle) * speed;
-        const dy = Math.sin(angle) * speed * 0.55 + 38 + Math.random() * 42;
-        const sz = 6 + Math.random() * 7;
-        const rot = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 140);
-        const dur = (0.65 + Math.random() * 0.45).toFixed(2) + 's';
-
-        shard.style.left = `${x}px`;
-        shard.style.top = `${y}px`;
-        shard.style.width = `${sz}px`;
-        shard.style.height = `${sz * 1.25}px`;
-        shard.style.background = `linear-gradient(135deg, ${shardColors[i % shardColors.length]}, rgba(255,255,255,0.12))`;
-        shard.style.boxShadow = `0 0 8px ${shardColors[i % shardColors.length]}`;
-        shard.style.setProperty('--dx', `${dx.toFixed(1)}px`);
-        shard.style.setProperty('--dy', `${dy.toFixed(1)}px`);
-        shard.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
-        shard.style.setProperty('--dur', dur);
-
-        document.body.appendChild(shard);
-        setTimeout(() => shard.remove(), 1150);
+      const rayColors = ['#00f0ff', '#ff1e42', '#00ff9d', '#ffd500', '#b55cff'];
+      const rays = 8;
+      for (let i = 0; i < rays; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'tap-spark-ray';
+        const deg = (360 / rays) * i + 22;
+        const dist = -(24 + (i % 3) * 8);
+        const col = rayColors[i % rayColors.length];
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.background = `linear-gradient(180deg, ${col}, transparent)`;
+        spark.style.boxShadow = `0 0 10px ${col}`;
+        spark.style.setProperty('--ang', `${deg}deg`);
+        spark.style.setProperty('--dist', `${dist}px`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 660);
       }
     }
 
-    function bindTouchGlassListeners() {
-      document.addEventListener('pointerdown', (e) => {
-        spawnGlassDroplets(e.clientX, e.clientY, 8);
-      }, { passive: true });
-
-      document.addEventListener('scroll', () => {
-        const x = window.innerWidth * (0.25 + Math.random() * 0.5);
-        const y = window.innerHeight * (0.35 + Math.random() * 0.35);
-        spawnGlassDroplets(x, y, 5);
-      }, { passive: true });
+    function bindClickOnlyAnimation() {
+      // Strictly 'click' event so scroll/touchmove/phantom touches never trigger
+      document.addEventListener('click', (e) => {
+        if (e.isTrusted === false) return;
+        spawnClickPulseAnimation(e.clientX, e.clientY);
+      });
     }
 
     function toggleTouchGlassEffect() {
@@ -1663,11 +1634,11 @@
       btn.className = appState.touchGlassEnabled
         ? 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/80 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer'
         : 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-rose-950/80 border border-crimsonAlert/50 text-crimsonAlert cursor-pointer';
-      showToast(appState.touchGlassEnabled ? 'Glass Touch Droplets ON' : 'Glass Touch Droplets OFF');
+      showToast(appState.touchGlassEnabled ? 'Click Pulse ON' : 'Click Pulse OFF');
     }
 
     // =========================================================================
-    // 3. AUDIO & EXACT STREAM-MATCHED CANDLE ENGINE
+    // 3. AUDIO & INDICATORS (EMA, RSI, MACD, BOLLINGER BANDS)
     // =========================================================================
     let audioCtx = null;
     function getAudioContext() {
@@ -1709,6 +1680,23 @@
         out.push(values[i] * k + out[i - 1] * (1 - k));
       }
       return out;
+    }
+
+    function computeBollingerBands(closes, period = 20, mult = 2) {
+      const upper = [];
+      const mid = [];
+      const lower = [];
+      for (let i = 0; i < closes.length; i++) {
+        const start = Math.max(0, i - period + 1);
+        const slice = closes.slice(start, i + 1);
+        const mean = slice.reduce((a, b) => a + b, 0) / slice.length;
+        const variance = slice.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / slice.length;
+        const sd = Math.sqrt(variance);
+        mid.push(mean);
+        upper.push(mean + mult * sd);
+        lower.push(mean - mult * sd);
+      }
+      return { upper, mid, lower };
     }
 
     function computeRSI(closes, period = 14) {
@@ -1773,6 +1761,10 @@
       const ema21 = computeEMA(closes, 21).slice(-1)[0] || spot;
       const rsiVal = computeRSI(closes, 14);
       const macdInfo = computeMACD(closes);
+      const bb = computeBollingerBands(closes, 20, 2);
+      const bbUp = bb.upper.slice(-1)[0] || spot;
+      const bbMid = bb.mid.slice(-1)[0] || spot;
+      const bbLo = bb.lower.slice(-1)[0] || spot;
 
       const lookback = bars.slice(-22);
       const support = lookback.length ? Math.min(...lookback.map(b => b.low)) : spot - mkt.step * 5;
@@ -1785,8 +1777,8 @@
       if (ema9 > ema21) { callPts += 26; callRules.push({ title: 'EMA 9 > EMA 21', detail: `${ema9.toFixed(mkt.decimals)} > ${ema21.toFixed(mkt.decimals)}` }); }
       else { putPts += 26; putRules.push({ title: 'EMA 9 < EMA 21', detail: `${ema9.toFixed(mkt.decimals)} < ${ema21.toFixed(mkt.decimals)}` }); }
 
-      if (lastBar.close >= lastBar.open) { callPts += 18; callRules.push({ title: 'Bullish Candle Close', detail: `Close >= Open` }); }
-      else { putPts += 18; putRules.push({ title: 'Bearish Candle Close', detail: `Close < Open` }); }
+      if (spot >= bbMid) { callPts += 18; callRules.push({ title: 'Bollinger Mid/Upper', detail: `Mid ${bbMid.toFixed(mkt.decimals)}` }); }
+      else { putPts += 18; putRules.push({ title: 'Bollinger Mid/Lower', detail: `Mid ${bbMid.toFixed(mkt.decimals)}` }); }
 
       if (macdInfo.hist >= 0) { callPts += 16; callRules.push({ title: 'MACD Momentum Up', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` }); }
       else { putPts += 16; putRules.push({ title: 'MACD Momentum Down', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` }); }
@@ -1802,12 +1794,15 @@
       const activeRules = direction === 'CALL' ? callRules : putRules;
       const confidence = Math.max(45, Math.min(94, Math.round(52 + Math.abs(callPts - putPts) * 0.55 + activeRules.length * 4)));
 
+      const bbZone = spot >= bbUp * 0.999 ? 'UPPER' : spot <= bbLo * 1.001 ? 'LOWER' : (spot >= bbMid ? 'MID+' : 'MID-');
+
       return {
         direction,
         confidence,
         signalState: 'CONFIRMED',
         activeRules,
         rsiVal,
+        bbZone,
         macd: macdInfo.macd,
         ema9, ema21,
         support, resistance,
@@ -1818,7 +1813,7 @@
     }
 
     // =========================================================================
-    // 4. EXACT LIVE STREAM SYNC (NO RANDOM DRIFT WHEN STREAM UPDATES)
+    // 4. EXACT STREAM-MATCHED CANDLE ENGINE
     // =========================================================================
     function buildInitialSeries(mkt, seed = 0) {
       const list = [];
@@ -1887,17 +1882,13 @@
             const d = JSON.parse(evt.data)?.data;
             if (!d?.s || !d?.p) return;
             const mkt = REAL_MARKETS.find(m => m.binanceSymbol === d.s);
-            if (mkt) {
-              appState.lastLiveFetchAt = Date.now();
-              applyExactStreamQuote(appState.candlesBySymbol, mkt, parseFloat(d.p), true);
-            }
+            if (mkt) applyExactStreamQuote(appState.candlesBySymbol, mkt, parseFloat(d.p), true);
           } catch (_) {}
         };
       } catch (_) {}
     }
 
     async function fetchLiveFeeds() {
-      let okAny = false;
       try {
         const cryptoList = REAL_MARKETS.filter(m => m.binanceSymbol);
         if (cryptoList.length) {
@@ -1910,7 +1901,6 @@
               if (target && item.lastPrice) {
                 target.changePct = parseFloat(item.priceChangePercent) || target.changePct;
                 applyExactStreamQuote(appState.candlesBySymbol, target, parseFloat(item.lastPrice), true);
-                okAny = true;
               }
             });
           }
@@ -1926,14 +1916,12 @@
               if (mkt.erPair && fxJson.rates[mkt.erPair.quote]) {
                 const rate = fxJson.rates[mkt.erPair.quote];
                 applyExactStreamQuote(appState.candlesBySymbol, mkt, mkt.erPair.invert ? (1 / rate) : rate, true);
-                okAny = true;
               }
             });
           }
         }
       } catch (_) {}
 
-      if (okAny) appState.lastLiveFetchAt = Date.now();
       refreshAllDisplays();
     }
 
@@ -1943,7 +1931,6 @@
         appState.currentMinuteBucket = nowBucket;
       }
 
-      // Only advance unstreamed pairs when no live external feed has updated them
       REAL_MARKETS.forEach((m) => {
         if (!m.hasExternalStream) {
           applyExactStreamQuote(appState.candlesBySymbol, m, m.spot, false);
@@ -1962,9 +1949,9 @@
     }
 
     // =========================================================================
-    // 5. VIDEO-STYLE CANDLESTICK RENDERER (NO UP/DOWN LABELS) + SCOPE LOCK
+    // 5. OHLC + BOLLINGER BANDS RENDERER & HIGH-COLOR PULSE WAVEFORM
     // =========================================================================
-    function renderCandlestickChart(canvasId, symbol, marketType = 'REAL', options = {}) {
+    function renderOhlcBollingerChart(canvasId, symbol, marketType = 'REAL', options = {}) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -1988,7 +1975,15 @@
       const map = marketType === 'OTC' ? appState.otcCandlesBySymbol : appState.candlesBySymbol;
       const mkt = pool.find(m => m.symbol === symbol) || pool[0];
       const fullSeries = aggregateCandles(map[mkt.symbol] || [], appState.chartTf);
-      const bars = fullSeries.slice(-(options.count || appState.chartZoom || 28));
+      const allCloses = fullSeries.map(b => b.close);
+      const bbFull = computeBollingerBands(allCloses, 20, 2);
+
+      const count = options.count || appState.chartZoom || 28;
+      const startIdx = Math.max(0, fullSeries.length - count);
+      const bars = fullSeries.slice(startIdx);
+      const bbUp = bbFull.upper.slice(startIdx);
+      const bbMid = bbFull.mid.slice(startIdx);
+      const bbLo = bbFull.lower.slice(startIdx);
 
       if (!bars.length) {
         ctx.restore();
@@ -2003,9 +1998,11 @@
       const plotH = Math.max(20, h - padTop - padBottom);
 
       let minP = Infinity, maxP = -Infinity;
-      bars.forEach((b) => {
+      bars.forEach((b, idx) => {
         if (b.low < minP) minP = b.low;
         if (b.high > maxP) maxP = b.high;
+        if (bbLo[idx] !== undefined && bbLo[idx] < minP) minP = bbLo[idx];
+        if (bbUp[idx] !== undefined && bbUp[idx] > maxP) maxP = bbUp[idx];
       });
       if (options.entryPrice) {
         minP = Math.min(minP, options.entryPrice);
@@ -2013,18 +2010,18 @@
       }
 
       const sp = (maxP - minP) || (mkt.step * 4);
-      minP -= sp * 0.08;
-      maxP += sp * 0.08;
+      minP -= sp * 0.07;
+      maxP += sp * 0.07;
       const totalSp = maxP - minP;
       const yOf = (p) => padTop + ((maxP - p) / totalSp) * plotH;
 
       ctx.clearRect(0, 0, w, h);
 
-      // Clean Horizontal Grid + Price Scale
+      // Grid & Right Price Scale
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
       ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(248, 250, 252, 0.65)';
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.68)';
       ctx.textAlign = 'left';
 
       const rows = options.compact ? 3 : 5;
@@ -2039,11 +2036,61 @@
       }
 
       const colW = plotW / bars.length;
-      const bodyW = Math.max(3, Math.min(11, colW * 0.65));
+      const xOf = (idx) => padLeft + idx * colW + colW / 2;
 
-      // Candlesticks
+      // Bollinger Bands Shaded Channel
+      ctx.save();
+      ctx.beginPath();
+      bars.forEach((_, idx) => {
+        const x = xOf(idx);
+        const y = yOf(bbUp[idx]);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      for (let idx = bars.length - 1; idx >= 0; idx--) {
+        ctx.lineTo(xOf(idx), yOf(bbLo[idx]));
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(0, 240, 255, 0.10)';
+      ctx.fill();
+
+      // Upper Band (Cyan)
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.85)';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      bars.forEach((_, idx) => {
+        const x = xOf(idx), y = yOf(bbUp[idx]);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Middle Band (Gold Dashed)
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = 'rgba(255, 213, 0, 0.85)';
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      bars.forEach((_, idx) => {
+        const x = xOf(idx), y = yOf(bbMid[idx]);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Lower Band (Violet / Magenta)
+      ctx.strokeStyle = 'rgba(181, 92, 255, 0.85)';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      bars.forEach((_, idx) => {
+        const x = xOf(idx), y = yOf(bbLo[idx]);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      // OHLC Candlesticks (Open/Close body + High/Low wick + subtle Open tick)
+      const bodyW = Math.max(3, Math.min(11, colW * 0.65));
       bars.forEach((b, idx) => {
-        const cx = padLeft + idx * colW + colW / 2;
+        const cx = xOf(idx);
         const bull = b.close >= b.open;
         const col = bull ? '#00ff9d' : '#ff2a55';
         const yO = yOf(b.open);
@@ -2060,37 +2107,7 @@
         ctx.fillRect(cx - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(2, Math.abs(yC - yO)));
       });
 
-      // Candle-by-Candle Scope Reticle during 10s Scan (no UP/DOWN text)
-      if (options.scopeCandleIndex !== undefined && options.scopeCandleIndex !== null) {
-        const sIdx = Math.max(0, Math.min(bars.length - 1, options.scopeCandleIndex));
-        const sb = bars[sIdx];
-        const sx = padLeft + sIdx * colW + colW / 2;
-        const sy = yOf((sb.open + sb.close) / 2);
-
-        ctx.save();
-        ctx.strokeStyle = 'rgba(255, 42, 85, 0.85)';
-        ctx.lineWidth = 1.6;
-
-        // Scope brackets + crosshair on current scanned candle
-        ctx.beginPath();
-        ctx.moveTo(sx, padTop);
-        ctx.lineTo(sx, h - padBottom);
-        ctx.moveTo(padLeft, sy);
-        ctx.lineTo(w - padRight, sy);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(sx, sy, 13, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.fillStyle = '#ff2a55';
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Live Price Tag on Right Axis
+      // Current Live Price Line & Badge
       const lastB = bars[bars.length - 1];
       const yNow = yOf(lastB.close);
       const tagCol = lastB.close >= lastB.open ? '#00ff9d' : '#ff2a55';
@@ -2117,25 +2134,106 @@
       ctx.restore();
     }
 
+    function renderHighColorPulseWave(canvasId, progressRatio) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const tw = Math.round(rect.width * dpr);
+      const th = Math.round(rect.height * dpr);
+      if (canvas.width !== tw || canvas.height !== th) {
+        canvas.width = tw;
+        canvas.height = th;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const midY = h * 0.52;
+      const t = performance.now() * 0.0065;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle horizontal baseline
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(8, midY);
+      ctx.lineTo(w - 8, midY);
+      ctx.stroke();
+
+      // ECG / Heartbeat Pulse Function
+      function pulseOffset(x) {
+        const phase = ((x / Math.max(120, w)) * 3.2 - t) % 1;
+        const p = phase < 0 ? phase + 1 : phase;
+        const amp = Math.min(h * 0.42, 68);
+        if (p > 0.14 && p < 0.22) return -amp * 0.22 * Math.sin(((p - 0.14) / 0.08) * Math.PI);
+        if (p >= 0.22 && p < 0.27) return amp * 0.28 * ((p - 0.22) / 0.05);
+        if (p >= 0.27 && p < 0.34) return -amp * 1.05 * Math.sin(((p - 0.27) / 0.07) * Math.PI);
+        if (p >= 0.34 && p < 0.40) return amp * 0.45 * Math.sin(((p - 0.34) / 0.06) * Math.PI);
+        if (p >= 0.48 && p < 0.58) return -amp * 0.34 * Math.sin(((p - 0.48) / 0.10) * Math.PI);
+        return Math.sin(x * 0.04 + t * 2) * 1.5;
+      }
+
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, '#00f0ff');
+      grad.addColorStop(0.32, '#00ff9d');
+      grad.addColorStop(0.65, '#ffd500');
+      grad.addColorStop(1, '#ff1e42');
+
+      ctx.save();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = '#00ff9d';
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      for (let x = 10; x <= w - 14; x += 2) {
+        const y = midY + pulseOffset(x);
+        if (x === 10) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Glowing Leading Pulse Node on Right
+      const headX = w - 22;
+      const headY = midY + pulseOffset(headX);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 255, 157, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(headX, headY, 11 + Math.sin(t * 2.5) * 3, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#00ff9d';
+      ctx.shadowColor = '#00ff9d';
+      ctx.shadowBlur = 20;
+      ctx.beginPath();
+      ctx.arc(headX, headY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
     function startCanvasLoop() {
       function frame() {
         if (appState.activeTab === 'chart') {
-          renderCandlestickChart('realAnalyzerCanvas', appState.selectedSymbol, 'REAL', { count: appState.chartZoom });
+          renderOhlcBollingerChart('realAnalyzerCanvas', appState.selectedSymbol, 'REAL', { count: appState.chartZoom });
         }
         if (!document.getElementById('scanProgressModal').classList.contains('hidden')) {
-          const isOtc = appState.scanModalMarketType === 'OTC';
-          const count = 18;
-          const stepIdx = Math.floor((performance.now() / 420) % count);
-          renderCandlestickChart('scanMatrixCanvas', appState.scanModalSymbol || appState.selectedSymbol, isOtc ? 'OTC' : 'REAL', {
-            count,
-            compact: true,
-            scopeCandleIndex: stepIdx
-          });
+          renderHighColorPulseWave('scanPulseCanvas', appState.currentScanRatio || 0.2);
         }
         if (!document.getElementById('liveSignalResultModal').classList.contains('hidden') && appState.activeSignal) {
-          renderCandlestickChart('signalContextCanvas', appState.activeSignal.symbol, appState.activeSignal.marketType || 'REAL', {
+          renderOhlcBollingerChart('signalContextCanvas', appState.activeSignal.symbol, appState.activeSignal.marketType || 'REAL', {
             compact: true,
-            count: 20,
+            count: 22,
             entryPrice: appState.activeSignal.entryNum
           });
         }
@@ -2145,7 +2243,7 @@
     }
 
     // =========================================================================
-    // 6. 10-SECOND CANDLE-SCOPE SCAN (NO TIMER NUMBERS) & SPIDEY RESULT
+    // 6. PULSE SCANNING (VIDEO_1 STYLE) & SPIDEY SIGNAL RESULT
     // =========================================================================
     let scanTimerInterval = null;
 
@@ -2163,46 +2261,49 @@
       const isOtc = cfg.marketType === 'OTC';
       const pool = isOtc ? OTC_MARKETS : REAL_MARKETS;
       const mkt = pool.find(m => m.symbol === cfg.symbol) || pool[0];
-      const totalMs = 10000;
+      const totalMs = 7500;
 
       appState.scanModalSymbol = mkt.symbol;
       appState.scanModalMarketType = mkt.marketType;
+      appState.currentScanRatio = 0.08;
 
       document.getElementById('scanModalFlag').innerHTML = renderDualPairEmblem(mkt, 'md');
       document.getElementById('scanModalPair').textContent = mkt.symbol;
-      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '5MIN').toUpperCase()} · RA DRACO AI LIVE`;
+      const mBadge = document.getElementById('scanMarketBadge');
+      mBadge.textContent = isOtc ? 'OTC' : 'REAL';
+      mBadge.className = isOtc
+        ? 'px-2 py-0.5 rounded bg-amber-950/90 border border-vipGold/70 font-mono font-extrabold text-[9px] text-vipGold uppercase'
+        : 'px-2 py-0.5 rounded bg-emerald-950/90 border border-emeraldNeon/70 font-mono font-extrabold text-[9px] text-emeraldNeon uppercase';
+      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '1MIN').toUpperCase()} · ${mkt.sourceLabel}`;
       document.getElementById('scanProgressModal').classList.remove('hidden');
 
-      const stages = [
-        { pct: 15, stage: 'STAGE 01 / 07 DEEP AI ANALYSIS', head: 'MARKET DATA VALIDATION', sub: `Locking scope on ${mkt.symbol} live candles...` },
-        { pct: 30, stage: 'STAGE 02 / 07 DEEP AI ANALYSIS', head: 'CANDLE SCOPE TRACKING', sub: 'Stepping scope across consecutive candles...' },
-        { pct: 45, stage: 'STAGE 03 / 07 DEEP AI ANALYSIS', head: 'LIQUIDITY & WICK CHECK', sub: 'Inspecting high/low wick pressure per candle...' },
-        { pct: 60, stage: 'STAGE 04 / 07 DEEP AI ANALYSIS', head: 'EMA & MOMENTUM ALIGNMENT', sub: 'Measuring directional trend across live bars...' },
-        { pct: 75, stage: 'STAGE 05 / 07 DEEP AI ANALYSIS', head: 'SUPPORT & RESISTANCE SCAN', sub: 'Checking price reaction near key levels...' },
-        { pct: 90, stage: 'STAGE 06 / 07 DEEP AI ANALYSIS', head: 'SPIDEY TARGET LOCK', sub: 'Preparing trade entry dispatch...' },
-        { pct: 100, stage: 'STAGE 07 / 07 DEEP AI ANALYSIS', head: 'SIGNAL DISPATCHED', sub: 'Opening trade result...' }
+      const steps = [
+        { max: 0.25, label: 'Connecting feed', sub: `Linking ${mkt.symbol} live stream...` },
+        { max: 0.55, label: 'Reading live pressure', sub: 'Measuring buyer & seller wave impulse...' },
+        { max: 0.82, label: 'Timing the entry', sub: 'Calculating optimal candle entry window...' },
+        { max: 1.01, label: 'Signal ready', sub: 'Locking trade direction...' }
       ];
 
       let elapsedMs = 0;
-      const tickMs = 120;
-      let lastStageIdx = -1;
+      const tickMs = 90;
+      let lastStepIdx = -1;
 
       const updateUi = () => {
         if (appState.scanCancelled) return;
         const ratio = Math.min(1, elapsedMs / totalMs);
-        const stageIdx = Math.min(stages.length - 1, Math.floor(ratio * stages.length));
-        const st = stages[stageIdx];
-        const pctVal = Math.max(st.pct, Math.round(ratio * 100));
+        appState.currentScanRatio = ratio;
+        const pct = Math.min(100, Math.max(8, Math.round(ratio * 100)));
+        const stIdx = Math.min(steps.length - 1, steps.findIndex(s => ratio <= s.max));
+        const st = steps[stIdx >= 0 ? stIdx : steps.length - 1];
 
-        document.getElementById('scanModalPct').textContent = `${pctVal}%`;
-        document.getElementById('scanModalStageNum').textContent = st.stage;
-        document.getElementById('scanStepHeadline').textContent = st.head;
+        document.getElementById('scanStepHeadline').textContent = st.label;
+        document.getElementById('scanModalPct').textContent = `${pct}%`;
+        document.getElementById('scanProgressBarFill').style.width = `${pct}%`;
         document.getElementById('scanStepSubtext').textContent = st.sub;
-        document.getElementById('scanProgressBarFill').style.width = `${pctVal}%`;
 
-        if (stageIdx !== lastStageIdx) {
-          lastStageIdx = stageIdx;
-          playTerminalTone(520 + stageIdx * 65, 0.05, 'triangle');
+        if (stIdx !== lastStepIdx) {
+          lastStepIdx = stIdx;
+          playTerminalTone(560 + stIdx * 85, 0.05, 'triangle');
         }
       };
 
@@ -2274,7 +2375,6 @@
       document.getElementById('sigResPair').textContent = rec.symbol;
       document.getElementById('sigResStatePill').textContent = ev.signalState;
 
-      // Restart Spidey flying animation on every new signal
       const spideyImg = document.getElementById('sigResSpideyFlyImg');
       spideyImg.src = SPIDEY_PHOTO_URL;
       spideyImg.classList.remove('animate-spidey-fly');
@@ -2290,8 +2390,8 @@
       const heroDir = document.getElementById('sigResHeroDir');
       heroDir.textContent = ev.direction;
       heroDir.className = isCall
-        ? 'font-display font-black text-5xl tracking-tight text-emeraldNeon drop-shadow-[0_0_24px_rgba(0,255,157,0.75)] mt-0.5'
-        : 'font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.75)] mt-0.5';
+        ? 'font-display font-black text-5xl tracking-tight text-emeraldNeon drop-shadow-[0_0_24px_rgba(0,255,157,0.8)] mt-0.5'
+        : 'font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.8)] mt-0.5';
 
       const actPill = document.getElementById('sigResActionPill');
       actPill.textContent = isCall ? '↗ TRADE UP' : '↘ TRADE DOWN';
@@ -2307,8 +2407,7 @@
 
       document.getElementById('sigResConfScore').textContent = `${ev.confidence}%`;
       document.getElementById('sigResConfBar').style.width = `${ev.confidence}%`;
-      document.getElementById('sigResPriceContextTitle').textContent = `${rec.symbol} Live Context`;
-      document.getElementById('sigResExpLabel').textContent = `${expMins} MIN Expiry`;
+      document.getElementById('sigResPriceContextTitle').textContent = `${rec.symbol} · OHLC + BB`;
       document.getElementById('sigResEntryPrice').textContent = rec.entryPrice;
       document.getElementById('sigResProvider').textContent = mkt.sourceLabel;
 
@@ -2319,8 +2418,7 @@
 
       updateSignalCountdownLabel();
       spawnWinBurst();
-      spawnGlassDroplets(window.innerWidth * 0.5, window.innerHeight * 0.35, 14);
-      playTerminalTone(isCall ? 860 : 520, 0.12, 'triangle');
+      playTerminalTone(isCall ? 880 : 520, 0.12, 'triangle');
       document.getElementById('liveSignalResultModal').classList.remove('hidden');
     }
 
@@ -2330,7 +2428,7 @@
       const rem = Math.max(0, Math.ceil((sig.expiresAt - Date.now()) / 1000));
       const mm = String(Math.floor(rem / 60)).padStart(2, '0');
       const ss = String(rem % 60).padStart(2, '0');
-      document.getElementById('sigResEntryCountdown').textContent = rem > 0 ? `Entry in ${mm}:${ss}` : `Status: ${sig.status}`;
+      document.getElementById('sigResEntryCountdown').textContent = rem > 0 ? `entry in ${mm}:${ss}` : `Status: ${sig.status}`;
     }
 
     function closeSignalResultModal() {
@@ -2606,7 +2704,7 @@
         createdAtMs: Date.now() - (idx + 1) * 180000,
         timeframe: '1min',
         expiry: '1m',
-        indicatorTag: 'EMA + Candle Scope',
+        indicatorTag: 'OHLC + BB',
         expiresAt: Date.now() - 60000,
         ...r
       }));
@@ -2879,9 +2977,8 @@
         document.getElementById('verifySpinner').classList.add('hidden');
         document.getElementById('activateBtnLabel').textContent = 'ACTIVATE / VERIFY';
         playTerminalTone(880, 0.1, 'triangle');
-        spawnGlassDroplets(window.innerWidth * 0.5, window.innerHeight * 0.45, 16);
         showToast('RA Draco AI Pro Unlocked');
-      }, 450);
+      }, 420);
     }
     function lockTerminalScreen() { document.getElementById('lockScreen').classList.remove('hidden'); }
 
@@ -2939,7 +3036,7 @@
       document.getElementById('nextCandleTimerPill').textContent = `CANDLE IN ${60 - (Math.floor(Date.now() / 1000) % 60)}s`;
       document.getElementById('metricStructure').textContent = ev.structureLabel;
       document.getElementById('metricHtf').textContent = `HTF: ${ev.direction === 'CALL' ? 'BULLISH' : 'BEARISH'}`;
-      document.getElementById('metricRsiStoch').textContent = `${ev.rsiVal.toFixed(1)}`;
+      document.getElementById('metricRsiStoch').textContent = `${ev.rsiVal.toFixed(1)} · ${ev.bbZone}`;
       document.getElementById('metricMacdLine').textContent = `MACD: ${ev.macd.toFixed(mkt.decimals)}`;
       document.getElementById('metricEmaBias').textContent = ev.direction === 'CALL' ? 'BULLISH' : 'BEARISH';
       document.getElementById('metricEmaBias').className = `font-display font-extrabold text-xs mt-1 uppercase ${ev.direction === 'CALL' ? 'text-emeraldNeon' : 'text-crimsonAlert'}`;
@@ -2978,7 +3075,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      bindTouchGlassListeners();
+      bindClickOnlyAnimation();
       initAllSeries();
       seedSampleHistory();
       document.getElementById('ssPairSelect').innerHTML = REAL_MARKETS.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
