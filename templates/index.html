@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RA DRACO AI PRO — Quotex Real-Market &amp; OTC Signal Terminal</title>
+  <title>RA DRACO AI PRO — Real Market &amp; OTC Signal Terminal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +30,8 @@
             violetGlow: '#b55cff',
           },
           animation: {
-            'radar-ring': 'radarRing 1.5s cubic-bezier(0, 0, 0.2, 1) infinite',
-            'scan-sweep': 'scanSweep 1.5s ease-in-out infinite',
+            'radar-ring': 'radarRing 1.4s cubic-bezier(0, 0, 0.2, 1) infinite',
+            'scan-sweep': 'scanSweep 1.45s ease-in-out infinite',
             'float-emblem': 'floatEmblem 3.2s ease-in-out infinite',
             'shimmer-bar': 'shimmerBar 2.4s linear infinite',
             'spin-slow': 'spin 8s linear infinite',
@@ -76,8 +76,8 @@
 
     .desktop-aura {
       background:
-        radial-gradient(circle at 12% 12%, rgba(255, 30, 66, 0.36) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(181, 92, 255, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 12% 12%, rgba(255, 30, 66, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(181, 92, 255, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 50% 42%, rgba(0, 240, 255, 0.12) 0%, transparent 55%),
         #050102;
     }
@@ -85,42 +85,49 @@
     .terminal-shell {
       position: relative;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.38) 0%, rgba(28, 4, 11, 0.98) 38%, #070102 100%);
+        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.42) 0%, rgba(28, 4, 11, 0.98) 38%, #070102 100%);
       box-shadow:
         0 0 100px rgba(0, 0, 0, 0.98),
-        0 0 0 1px rgba(255, 42, 85, 0.38);
+        0 0 0 1px rgba(255, 42, 85, 0.42);
     }
 
     .ra-panel {
       position: relative;
-      background: linear-gradient(165deg, rgba(62, 9, 20, 0.92) 0%, rgba(18, 2, 7, 0.97) 100%);
-      border: 1px solid rgba(255, 72, 105, 0.32);
+      background: linear-gradient(165deg, rgba(66, 9, 21, 0.94) 0%, rgba(18, 2, 7, 0.98) 100%);
+      border: 1px solid rgba(255, 78, 112, 0.35);
       box-shadow:
-        0 14px 34px -8px rgba(0, 0, 0, 0.9),
-        inset 0 1px 0 0 rgba(255, 190, 205, 0.2);
-      backdrop-filter: blur(16px);
-    }
-
-    .ra-panel-neon {
-      border-color: rgba(255, 42, 85, 0.62);
-      box-shadow:
-        0 14px 40px -8px rgba(0, 0, 0, 0.95),
-        0 0 30px rgba(255, 30, 66, 0.3),
-        inset 0 1px 0 0 rgba(255, 205, 215, 0.26);
-    }
-
-    .ra-glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(36, 6, 14, 0.78) 45%, rgba(11, 2, 5, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        0 14px 34px -8px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 0 rgba(255, 195, 208, 0.22);
       backdrop-filter: blur(18px);
     }
 
+    .ra-panel-neon {
+      border-color: rgba(255, 42, 85, 0.68);
+      box-shadow:
+        0 14px 40px -8px rgba(0, 0, 0, 0.96),
+        0 0 32px rgba(255, 30, 66, 0.34),
+        inset 0 1px 0 0 rgba(255, 210, 220, 0.28);
+    }
+
+    .ra-glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(36, 6, 14, 0.82) 45%, rgba(11, 2, 5, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(20px);
+    }
+
+    .ra-dark-glass-picker {
+      background: linear-gradient(175deg, rgba(16, 19, 32, 0.96) 0%, rgba(7, 8, 15, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(24px);
+    }
+
     .ra-subbox {
-      background: rgba(10, 2, 4, 0.9);
-      border: 1px solid rgba(255, 75, 108, 0.28);
+      background: rgba(10, 2, 4, 0.92);
+      border: 1px solid rgba(255, 75, 108, 0.3);
       box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.75);
     }
 
@@ -128,11 +135,11 @@
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, #ff1e42 0%, #e0072b 52%, #ff3b63 100%);
-      border: 1px solid rgba(255, 175, 190, 0.65);
+      border: 1px solid rgba(255, 175, 190, 0.7);
       box-shadow:
-        0 6px 30px rgba(255, 30, 66, 0.65),
-        0 0 22px rgba(255, 30, 66, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        0 6px 32px rgba(255, 30, 66, 0.72),
+        0 0 24px rgba(255, 30, 66, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
       transition: all 0.18s ease;
     }
     .btn-vip-red::after {
@@ -140,31 +147,31 @@
       position: absolute;
       inset: 0;
       width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
       transform: skewX(-22deg);
-      animation: shimmerBar 2.6s ease-in-out infinite;
+      animation: shimmerBar 2.5s ease-in-out infinite;
       pointer-events: none;
     }
-    .btn-vip-red:hover { filter: brightness(1.14); }
+    .btn-vip-red:hover { filter: brightness(1.15); }
     .btn-vip-red:active { transform: scale(0.97); }
 
     .btn-pill-dark {
       background: rgba(20, 4, 9, 0.94);
-      border: 1px solid rgba(255, 80, 112, 0.3);
+      border: 1px solid rgba(255, 80, 112, 0.32);
       transition: all 0.16s ease;
     }
     .btn-pill-dark:hover {
       background: rgba(54, 9, 19, 0.98);
-      border-color: rgba(255, 105, 135, 0.58);
+      border-color: rgba(255, 105, 135, 0.6);
     }
     .btn-pill-dark:active { transform: scale(0.96); }
 
     .center-scan-btn {
       background: radial-gradient(circle at 35% 30%, #ff5277 0%, #e0072b 62%, #7c0416 100%);
-      border: 2px solid rgba(255, 195, 208, 0.82);
+      border: 2px solid rgba(255, 195, 208, 0.85);
       box-shadow:
-        0 0 30px rgba(255, 30, 66, 0.88),
-        0 0 56px rgba(255, 30, 66, 0.32),
+        0 0 32px rgba(255, 30, 66, 0.9),
+        0 0 58px rgba(255, 30, 66, 0.35),
         inset 0 1px 4px rgba(255, 255, 255, 0.5);
       transition: transform 0.18s ease;
     }
@@ -173,8 +180,8 @@
 
     .quotex-chart-surface {
       background:
-        radial-gradient(circle at 75% 45%, rgba(0, 255, 157, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 25% 50%, rgba(255, 30, 66, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 75% 45%, rgba(0, 255, 157, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 25% 50%, rgba(255, 30, 66, 0.09) 0%, transparent 55%),
         linear-gradient(180deg, #0b0711 0%, #060409 100%);
     }
 
@@ -204,6 +211,43 @@
     @keyframes viewFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Touch / Scroll Glass-Shard Fingerprint Droplets */
+    .glass-shard-drop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 95;
+      clip-path: polygon(50% 0%, 100% 42%, 72% 100%, 18% 88%, 0% 35%);
+      animation: glassDropFall var(--dur, 0.85s) cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+    @keyframes glassDropFall {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1.15);
+        opacity: 0.98;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) rotate(var(--rot, 140deg)) scale(0.25);
+        opacity: 0;
+      }
+    }
+
+    .fp-ripple-ring {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.45), inset 0 0 8px rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      z-index: 94;
+      animation: fpRingExpand 0.55s ease-out forwards;
+    }
+    @keyframes fpRingExpand {
+      0% { transform: scale(0.35); opacity: 0.95; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
 
     .burst-dot {
@@ -497,7 +541,7 @@
         </div>
       </section>
 
-      <!-- ---------- VIEW B: REAL CHART ANALYZER (QUOTEX + BOLLINGER + EMA + OHLC) ---------- -->
+      <!-- ---------- VIEW B: REAL CHART ANALYZER (LIVE STREAM + BOLLINGER + EMA + OHLC) ---------- -->
       <section id="view-chart" class="hidden view-enter space-y-3">
         <div class="flex items-center justify-between gap-1.5">
           <button
@@ -589,7 +633,7 @@
             </div>
           </div>
 
-          <!-- Quotex Candlestick + Bollinger Bands Canvas -->
+          <!-- Live Candlestick + Bollinger Bands Canvas -->
           <div class="relative w-full h-[275px] rounded-xl quotex-chart-surface border border-crimsonAlert/35 overflow-hidden">
             <canvas id="realAnalyzerCanvas" class="w-full h-full block"></canvas>
           </div>
@@ -642,7 +686,17 @@
           </div>
         </div>
 
+        <!-- Scan Duration Selector + Analyze Button -->
         <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 text-center space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+            <span class="text-rose-200/70 font-bold uppercase">Scan Timer</span>
+            <div class="grid grid-cols-3 gap-1.5" id="scanSecRow">
+              <button type="button" data-ssec="5" onclick="setScanDurationSec(5)" class="ssec-btn px-2.5 py-1 rounded-lg font-extrabold btn-pill-dark text-rose-200/75 cursor-pointer">5s</button>
+              <button type="button" data-ssec="7" onclick="setScanDurationSec(7)" class="ssec-btn px-2.5 py-1 rounded-lg font-extrabold bg-rubyGlow text-white cursor-pointer">7s</button>
+              <button type="button" data-ssec="10" onclick="setScanDurationSec(10)" class="ssec-btn px-2.5 py-1 rounded-lg font-extrabold btn-pill-dark text-rose-200/75 cursor-pointer">10s</button>
+            </div>
+          </div>
+
           <button
             type="button"
             onclick="startDeepAiScan({ symbol: appState.selectedSymbol, marketType: 'REAL', timeframe: appState.chartTf, expiry: appState.chartExpiry, source: 'CHART' })"
@@ -651,7 +705,7 @@
             <span>&#9889; ANALYZE SIGNAL</span>
           </button>
           <p class="text-[10px] text-rose-200/65">
-            Runs 7-stage web-ball AI scan on live OHLC candles &amp; Bollinger bands.
+            Locks entry candle with UP/DOWN tag &amp; runs spider-web ball scan.
           </p>
         </div>
       </section>
@@ -876,6 +930,21 @@
               ON
             </button>
           </div>
+
+          <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-white">Glass Touch Droplets</div>
+              <div class="text-[10px] font-mono text-rose-200/60">Fingerprint glass shards on tap/scroll</div>
+            </div>
+            <button
+              id="touchGlassSwitchBtn"
+              type="button"
+              onclick="toggleTouchGlassEffect()"
+              class="px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/80 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer"
+            >
+              ON
+            </button>
+          </div>
         </div>
 
         <div class="ra-panel rounded-2xl p-4 space-y-3">
@@ -964,7 +1033,7 @@
     </nav>
 
     <!-- ==================== 5. TOOLS MENU MODAL ==================== -->
-    <div id="toolsMenuModal" class="hidden fixed inset-0 z-50 bg-[#070102]/92 backdrop-blur-lg flex justify-center items-center p-4">
+    <div id="toolsMenuModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex justify-center items-center p-4">
       <div class="ra-panel ra-panel-neon w-full max-w-[420px] rounded-3xl p-4 space-y-3.5 view-enter">
         <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
           <span class="font-display font-extrabold text-xs tracking-widest text-rose-200/80 uppercase">TOOLS MENU</span>
@@ -1009,9 +1078,9 @@
       </div>
     </div>
 
-    <!-- ==================== 6. GLASS PAIR PICKER MODAL (REAL & OTC) ==================== -->
-    <div id="pairPickerModal" class="hidden fixed inset-0 z-50 bg-[#070102]/92 backdrop-blur-xl flex justify-center items-end sm:items-center p-3">
-      <div class="ra-glass-card ra-panel-neon w-full max-w-[430px] max-h-[82vh] rounded-3xl p-4 flex flex-col gap-3 view-enter">
+    <!-- ==================== 6. DARK GLASS PAIR PICKER MODAL (REAL & OTC) ==================== -->
+    <div id="pairPickerModal" class="hidden fixed inset-0 z-50 bg-black/82 backdrop-blur-md flex justify-center items-end sm:items-center p-3">
+      <div class="ra-dark-glass-picker w-full max-w-[430px] max-h-[82vh] rounded-3xl p-4 flex flex-col gap-3 view-enter">
         <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
           <div>
             <div id="pickerSubtitle" class="text-[9px] font-mono font-bold text-cyberCyan uppercase">SELECT REAL MARKET PAIR</div>
@@ -1027,7 +1096,7 @@
           type="text"
           oninput="renderPairPickerList()"
           placeholder="Search pair (EUR/USD, USD/BDT, BTC/USD)..."
-          class="w-full bg-black/55 border border-white/15 focus:border-cyberCyan rounded-xl px-3 py-2 text-xs font-mono text-white placeholder-rose-200/40 outline-none"
+          class="w-full bg-black/65 border border-white/15 focus:border-cyberCyan rounded-xl px-3 py-2 text-xs font-mono text-white placeholder-rose-200/40 outline-none"
         />
 
         <div id="pairPickerList" class="overflow-y-auto space-y-2 pr-0.5 flex-1"></div>
@@ -1063,7 +1132,8 @@
               </button>
             </div>
 
-            <div class="ra-glass-card rounded-xl px-3 py-2">
+            <div class="ra-dark-glass-picker rounded-xl px-3 py-2 flex items-center gap-2.5">
+              <div id="fgSelectedPairFlag" class="shrink-0"></div>
               <select id="fgMarketListSelect" onchange="onFgPairChange(this.value)" class="w-full bg-transparent font-display font-extrabold text-xs sm:text-sm text-white outline-none cursor-pointer"></select>
             </div>
           </div>
@@ -1218,7 +1288,7 @@
           onclick="runScreenshotScan()"
           class="btn-vip-red w-full py-3.5 rounded-2xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase cursor-pointer"
         >
-          &#9678; RUN 7-STAGE AI SCAN
+          &#9678; RUN AI SCAN
         </button>
       </div>
     </div>
@@ -1248,13 +1318,13 @@
         </div>
 
         <!-- Center Candlestick + Spider Web & Colored Balls Stage -->
-        <div class="relative flex-1 min-h-[280px] rounded-3xl ra-panel ra-panel-neon overflow-hidden">
+        <div class="relative flex-1 min-h-[285px] rounded-3xl ra-panel ra-panel-neon overflow-hidden">
           <canvas id="scanMatrixCanvas" class="w-full h-full block"></canvas>
 
-          <!-- Floating Deep Analysis Badge -->
-          <div class="absolute top-3 right-3 rounded-2xl bg-[#160408]/90 border border-crimsonAlert/45 px-3 py-2 text-center font-mono shadow-xl">
+          <!-- Floating Timer Badge -->
+          <div class="absolute top-3 right-3 rounded-2xl bg-[#160408]/92 border border-crimsonAlert/50 px-3 py-2 text-center font-mono shadow-xl">
             <div id="scanCountdownSec" class="text-lg font-extrabold text-white leading-none">7s</div>
-            <div class="text-[8px] font-bold text-rose-300 uppercase mt-1">SPIDER AI SCAN</div>
+            <div class="text-[8px] font-bold text-rose-300 uppercase mt-1">WEB BALL SCAN</div>
           </div>
 
           <!-- Horizontal Scan Beam -->
@@ -1385,10 +1455,10 @@
 
           <div class="ra-subbox rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between text-[10px] font-mono">
-              <span class="font-bold text-white">Price context</span>
+              <span id="sigResPriceContextTitle" class="font-bold text-white">Locked Entry Context</span>
               <span id="sigResExpLabel" class="text-rose-200/65">1 MIN Expiry</span>
             </div>
-            <div class="w-full h-[145px] rounded-xl quotex-chart-surface border border-white/[0.08] overflow-hidden">
+            <div class="w-full h-[155px] rounded-xl quotex-chart-surface border border-white/[0.08] overflow-hidden">
               <canvas id="signalContextCanvas" class="w-full h-full block"></canvas>
             </div>
             <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[10px] font-mono">
@@ -1471,56 +1541,59 @@
 
   <script>
     // =========================================================================
-    // 1. MARKETS (REAL STREAM vs OTC STREAM)
+    // 1. MARKETS (REAL STREAM vs OTC STREAM + DUAL COUNTRY FLAGS)
     // =========================================================================
     const REAL_MARKETS = [
-      { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseCode: 'EU', quoteCode: 'US', spot: 1.08107, decimals: 5, step: 0.00008, changePct: -0.13, erPair: { quote: 'EUR', invert: true } },
-      { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseCode: 'GB', quoteCode: 'US', spot: 1.29475, decimals: 5, step: 0.00010, changePct: -0.24, erPair: { quote: 'GBP', invert: true } },
-      { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseCode: 'US', quoteCode: 'JP', spot: 154.720, decimals: 3, step: 0.014, changePct: +0.18, erPair: { quote: 'JPY', invert: false } },
-      { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseCode: 'AU', quoteCode: 'US', spot: 0.65420, decimals: 5, step: 0.00008, changePct: +0.11, erPair: { quote: 'AUD', invert: true } },
-      { symbol: 'AUD/CAD', name: 'Australian Dollar / Canadian Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseCode: 'AU', quoteCode: 'CA', spot: 0.90845, decimals: 5, step: 0.00009, changePct: +0.06 },
-      { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseCode: 'US', quoteCode: 'CA', spot: 1.38910, decimals: 5, step: 0.00009, changePct: -0.09, erPair: { quote: 'CAD', invert: false } },
-      { symbol: 'EUR/JPY', name: 'Euro / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseCode: 'EU', quoteCode: 'JP', spot: 167.260, decimals: 3, step: 0.016, changePct: +0.07 },
-      { symbol: 'GBP/JPY', name: 'British Pound / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseCode: 'GB', quoteCode: 'JP', spot: 200.320, decimals: 3, step: 0.018, changePct: -0.15 },
-      { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseCode: 'EU', quoteCode: 'GB', spot: 0.83495, decimals: 5, step: 0.00006, changePct: +0.08 },
-      { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseCode: 'US', quoteCode: 'CH', spot: 0.88125, decimals: 5, step: 0.00008, changePct: +0.06, erPair: { quote: 'CHF', invert: false } },
-      { symbol: 'XAU/USD', name: 'Gold Spot / US Dollar', category: 'METALS', marketType: 'REAL', sourceLabel: 'Live Metals Stream', baseCode: 'AU', quoteCode: 'US', spot: 2742.65, decimals: 2, step: 0.42, changePct: +0.64 },
-      { symbol: 'XAG/USD', name: 'Silver Spot / US Dollar', category: 'METALS', marketType: 'REAL', sourceLabel: 'Live Metals Stream', baseCode: 'AG', quoteCode: 'US', spot: 32.845, decimals: 3, step: 0.018, changePct: +0.48 },
-      { symbol: 'BTC/USD', name: 'Bitcoin / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseCode: 'BTC', quoteCode: 'US', spot: 94280.50, decimals: 2, step: 16.5, changePct: +1.85, binanceSymbol: 'BTCUSDT' },
-      { symbol: 'ETH/USD', name: 'Ethereum / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseCode: 'ETH', quoteCode: 'US', spot: 3348.20, decimals: 2, step: 1.85, changePct: +1.12, binanceSymbol: 'ETHUSDT' },
-      { symbol: 'SOL/USD', name: 'Solana / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseCode: 'SOL', quoteCode: 'US', spot: 214.65, decimals: 2, step: 0.24, changePct: +2.45, binanceSymbol: 'SOLUSDT' },
-      { symbol: 'XRP/USD', name: 'Ripple / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseCode: 'XRP', quoteCode: 'US', spot: 1.4825, decimals: 4, step: 0.0018, changePct: +3.18, binanceSymbol: 'XRPUSDT' }
+      { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇪🇺', quoteFlag: '🇺🇸', baseCode: 'EU', quoteCode: 'US', spot: 1.08107, decimals: 5, step: 0.00008, changePct: -0.13, erPair: { quote: 'EUR', invert: true } },
+      { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇬🇧', quoteFlag: '🇺🇸', baseCode: 'GB', quoteCode: 'US', spot: 1.29475, decimals: 5, step: 0.00010, changePct: -0.24, erPair: { quote: 'GBP', invert: true } },
+      { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇺🇸', quoteFlag: '🇯🇵', baseCode: 'US', quoteCode: 'JP', spot: 154.720, decimals: 3, step: 0.014, changePct: +0.18, erPair: { quote: 'JPY', invert: false } },
+      { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇦🇺', quoteFlag: '🇺🇸', baseCode: 'AU', quoteCode: 'US', spot: 0.65420, decimals: 5, step: 0.00008, changePct: +0.11, erPair: { quote: 'AUD', invert: true } },
+      { symbol: 'AUD/CAD', name: 'Australian Dollar / Canadian Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇦🇺', quoteFlag: '🇨🇦', baseCode: 'AU', quoteCode: 'CA', spot: 0.90845, decimals: 5, step: 0.00009, changePct: +0.06 },
+      { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇺🇸', quoteFlag: '🇨🇦', baseCode: 'US', quoteCode: 'CA', spot: 1.38910, decimals: 5, step: 0.00009, changePct: -0.09, erPair: { quote: 'CAD', invert: false } },
+      { symbol: 'EUR/JPY', name: 'Euro / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseFlag: '🇪🇺', quoteFlag: '🇯🇵', baseCode: 'EU', quoteCode: 'JP', spot: 167.260, decimals: 3, step: 0.016, changePct: +0.07 },
+      { symbol: 'GBP/JPY', name: 'British Pound / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseFlag: '🇬🇧', quoteFlag: '🇯🇵', baseCode: 'GB', quoteCode: 'JP', spot: 200.320, decimals: 3, step: 0.018, changePct: -0.15 },
+      { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseFlag: '🇪🇺', quoteFlag: '🇬🇧', baseCode: 'EU', quoteCode: 'GB', spot: 0.83495, decimals: 5, step: 0.00006, changePct: +0.08 },
+      { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇺🇸', quoteFlag: '🇨🇭', baseCode: 'US', quoteCode: 'CH', spot: 0.88125, decimals: 5, step: 0.00008, changePct: +0.06, erPair: { quote: 'CHF', invert: false } },
+      { symbol: 'XAU/USD', name: 'Gold Spot / US Dollar', category: 'METALS', marketType: 'REAL', sourceLabel: 'Live Metals Stream', baseFlag: '🏅', quoteFlag: '🇺🇸', baseCode: 'AU', quoteCode: 'US', spot: 2742.65, decimals: 2, step: 0.42, changePct: +0.64 },
+      { symbol: 'XAG/USD', name: 'Silver Spot / US Dollar', category: 'METALS', marketType: 'REAL', sourceLabel: 'Live Metals Stream', baseFlag: '🥈', quoteFlag: '🇺🇸', baseCode: 'AG', quoteCode: 'US', spot: 32.845, decimals: 3, step: 0.018, changePct: +0.48 },
+      { symbol: 'BTC/USD', name: 'Bitcoin / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: '₿', quoteFlag: '🇺🇸', baseCode: 'BTC', quoteCode: 'US', spot: 94280.50, decimals: 2, step: 16.5, changePct: +1.85, binanceSymbol: 'BTCUSDT' },
+      { symbol: 'ETH/USD', name: 'Ethereum / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: 'Ξ', quoteFlag: '🇺🇸', baseCode: 'ETH', quoteCode: 'US', spot: 3348.20, decimals: 2, step: 1.85, changePct: +1.12, binanceSymbol: 'ETHUSDT' },
+      { symbol: 'SOL/USD', name: 'Solana / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: '◎', quoteFlag: '🇺🇸', baseCode: 'SOL', quoteCode: 'US', spot: 214.65, decimals: 2, step: 0.24, changePct: +2.45, binanceSymbol: 'SOLUSDT' },
+      { symbol: 'XRP/USD', name: 'Ripple / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: '✕', quoteFlag: '🇺🇸', baseCode: 'XRP', quoteCode: 'US', spot: 1.4825, decimals: 4, step: 0.0018, changePct: +3.18, binanceSymbol: 'XRPUSDT' }
     ];
 
     const OTC_MARKETS = [
-      { symbol: 'USD/BDT (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'US', quoteCode: 'BD', spot: 119.65, decimals: 2, step: 0.04, changePct: +0.19 },
-      { symbol: 'EUR/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'EU', quoteCode: 'US', spot: 1.08245, decimals: 5, step: 0.00010, changePct: +0.12 },
-      { symbol: 'GBP/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'GB', quoteCode: 'US', spot: 1.29610, decimals: 5, step: 0.00011, changePct: -0.08 },
-      { symbol: 'USD/JPY (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'US', quoteCode: 'JP', spot: 154.940, decimals: 3, step: 0.016, changePct: +0.24 },
-      { symbol: 'USD/BRL (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'US', quoteCode: 'BR', spot: 5.7840, decimals: 4, step: 0.0015, changePct: -0.14 },
-      { symbol: 'USD/INR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'US', quoteCode: 'IN', spot: 84.425, decimals: 3, step: 0.008, changePct: +0.09 },
-      { symbol: 'USD/PKR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'US', quoteCode: 'PK', spot: 278.15, decimals: 2, step: 0.06, changePct: +0.15 },
-      { symbol: 'AUD/CAD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'AU', quoteCode: 'CA', spot: 0.90845, decimals: 5, step: 0.00009, changePct: +0.06 },
-      { symbol: 'XAU/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'AU', quoteCode: 'US', spot: 2748.90, decimals: 2, step: 0.50, changePct: +0.52 },
-      { symbol: 'BTC/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseCode: 'BTC', quoteCode: 'US', spot: 94510.00, decimals: 2, step: 18.0, changePct: +1.40 }
+      { symbol: 'USD/BDT (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇧🇩', baseCode: 'US', quoteCode: 'BD', spot: 119.65, decimals: 2, step: 0.04, changePct: +0.19 },
+      { symbol: 'EUR/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇪🇺', quoteFlag: '🇺🇸', baseCode: 'EU', quoteCode: 'US', spot: 1.08245, decimals: 5, step: 0.00010, changePct: +0.12 },
+      { symbol: 'GBP/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇬🇧', quoteFlag: '🇺🇸', baseCode: 'GB', quoteCode: 'US', spot: 1.29610, decimals: 5, step: 0.00011, changePct: -0.08 },
+      { symbol: 'USD/JPY (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇯🇵', baseCode: 'US', quoteCode: 'JP', spot: 154.940, decimals: 3, step: 0.016, changePct: +0.24 },
+      { symbol: 'USD/BRL (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇧🇷', baseCode: 'US', quoteCode: 'BR', spot: 5.7840, decimals: 4, step: 0.0015, changePct: -0.14 },
+      { symbol: 'USD/INR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇮🇳', baseCode: 'US', quoteCode: 'IN', spot: 84.425, decimals: 3, step: 0.008, changePct: +0.09 },
+      { symbol: 'USD/PKR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇵🇰', baseCode: 'US', quoteCode: 'PK', spot: 278.15, decimals: 2, step: 0.06, changePct: +0.15 },
+      { symbol: 'USD/PHP (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇵🇭', baseCode: 'US', quoteCode: 'PH', spot: 58.62, decimals: 2, step: 0.03, changePct: -0.05 },
+      { symbol: 'USD/TRY (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇹🇷', baseCode: 'US', quoteCode: 'TR', spot: 34.78, decimals: 2, step: 0.04, changePct: +0.18 },
+      { symbol: 'USD/ZAR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇿🇦', baseCode: 'US', quoteCode: 'ZA', spot: 17.92, decimals: 2, step: 0.03, changePct: -0.11 },
+      { symbol: 'AUD/CAD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇦🇺', quoteFlag: '🇨🇦', baseCode: 'AU', quoteCode: 'CA', spot: 0.90845, decimals: 5, step: 0.00009, changePct: +0.06 },
+      { symbol: 'XAU/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🏅', quoteFlag: '🇺🇸', baseCode: 'AU', quoteCode: 'US', spot: 2748.90, decimals: 2, step: 0.50, changePct: +0.52 },
+      { symbol: 'BTC/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '₿', quoteFlag: '🇺🇸', baseCode: 'BTC', quoteCode: 'US', spot: 94510.00, decimals: 2, step: 18.0, changePct: +1.40 }
     ];
 
     const FG_TIMEFRAMES = ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '1h', '2h', '4h', '12h', '24h'];
 
     function renderDualPairEmblem(mkt, size = 'md') {
-      const b = mkt.baseCode || 'FX';
-      const q = mkt.quoteCode || 'US';
+      const f1 = mkt.baseFlag || mkt.baseCode || 'FX';
+      const f2 = mkt.quoteFlag || mkt.quoteCode || 'US';
       const boxCls = size === 'sm'
-        ? 'w-7 h-5 text-[8px] rounded-md'
-        : 'w-9 h-7 text-[9px] rounded-lg';
+        ? 'w-6 h-6 text-xs rounded-full'
+        : 'w-7 h-7 text-sm rounded-full';
 
       return `
-        <div class="inline-flex items-center -space-x-1.5 select-none">
-          <span class="${boxCls} bg-gradient-to-br from-[#233863] via-[#101c36] to-cyberCyan/30 border border-white/30 flex items-center justify-center font-mono font-black text-white tracking-tighter z-10 shadow">
-            ${b}
+        <div class="inline-flex items-center -space-x-2 select-none shrink-0">
+          <span class="${boxCls} bg-black/75 border border-white/35 flex items-center justify-center font-bold text-white z-10 shadow-md">
+            ${f1}
           </span>
-          <span class="${boxCls} bg-gradient-to-br from-[#6b1428] via-[#2c0610] to-rubyGlow/35 border border-white/30 flex items-center justify-center font-mono font-black text-rose-100 tracking-tighter shadow">
-            ${q}
+          <span class="${boxCls} bg-black/85 border border-white/35 flex items-center justify-center font-bold text-rose-100 shadow-md">
+            ${f2}
           </span>
         </div>
       `;
@@ -1534,9 +1607,11 @@
       chartTf: '5min',
       chartExpiry: '1m',
       chartZoom: 34,
+      scanDurationSec: 7,
       showBollinger: true,
       showEma50: true,
       technicalOverlays: true,
+      touchGlassEnabled: true,
       defaultTimeframe: '5min',
       fgMarketMode: 'REAL',
       fgSelectedSymbol: 'EUR/USD',
@@ -1561,11 +1636,86 @@
       uploadedChartName: '',
       visionAnalysis: null,
       signals: [],
-      webBalls: []
+      webBalls: [],
+      spiderPhase: 0
     };
 
     // =========================================================================
-    // 2. AUDIO & TECHNICAL INDICATORS (EMA, SMA, BOLLINGER BANDS, RSI, MACD)
+    // 2. FINGERPRINT / GLASS-SHARD DROPLETS ON TOUCH & SCROLL
+    // =========================================================================
+    let lastGlassEmitMs = 0;
+    function spawnGlassDroplets(x, y, intensity = 7) {
+      if (!appState.touchGlassEnabled) return;
+      const now = performance.now();
+      if (now - lastGlassEmitMs < 45) return;
+      lastGlassEmitMs = now;
+
+      const ring = document.createElement('span');
+      ring.className = 'fp-ripple-ring';
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 580);
+
+      const shardColors = [
+        'rgba(255, 255, 255, 0.78)',
+        'rgba(0, 240, 255, 0.72)',
+        'rgba(255, 42, 85, 0.75)',
+        'rgba(0, 255, 157, 0.68)',
+        'rgba(255, 213, 0, 0.72)'
+      ];
+
+      for (let i = 0; i < intensity; i++) {
+        const shard = document.createElement('span');
+        shard.className = 'glass-shard-drop';
+        const angle = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
+        const speed = 26 + Math.random() * 58;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed * 0.55 + 38 + Math.random() * 42;
+        const sz = 6 + Math.random() * 7;
+        const rot = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 140);
+        const dur = (0.65 + Math.random() * 0.45).toFixed(2) + 's';
+
+        shard.style.left = `${x}px`;
+        shard.style.top = `${y}px`;
+        shard.style.width = `${sz}px`;
+        shard.style.height = `${sz * 1.25}px`;
+        shard.style.background = `linear-gradient(135deg, ${shardColors[i % shardColors.length]}, rgba(255,255,255,0.12))`;
+        shard.style.boxShadow = `0 0 8px ${shardColors[i % shardColors.length]}`;
+        shard.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+        shard.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+        shard.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+        shard.style.setProperty('--dur', dur);
+
+        document.body.appendChild(shard);
+        setTimeout(() => shard.remove(), 1150);
+      }
+    }
+
+    function bindTouchGlassListeners() {
+      document.addEventListener('pointerdown', (e) => {
+        spawnGlassDroplets(e.clientX, e.clientY, 8);
+      }, { passive: true });
+
+      document.addEventListener('scroll', () => {
+        const x = window.innerWidth * (0.25 + Math.random() * 0.5);
+        const y = window.innerHeight * (0.35 + Math.random() * 0.35);
+        spawnGlassDroplets(x, y, 5);
+      }, { passive: true });
+    }
+
+    function toggleTouchGlassEffect() {
+      appState.touchGlassEnabled = !appState.touchGlassEnabled;
+      const btn = document.getElementById('touchGlassSwitchBtn');
+      btn.textContent = appState.touchGlassEnabled ? 'ON' : 'OFF';
+      btn.className = appState.touchGlassEnabled
+        ? 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/80 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-rose-950/80 border border-crimsonAlert/50 text-crimsonAlert cursor-pointer';
+      showToast(appState.touchGlassEnabled ? 'Glass Touch Droplets ON' : 'Glass Touch Droplets OFF');
+    }
+
+    // =========================================================================
+    // 3. AUDIO & TECHNICAL INDICATORS (EMA, BOLLINGER BANDS, RSI, MACD)
     // =========================================================================
     let audioCtx = null;
     function getAudioContext() {
@@ -1597,17 +1747,6 @@
         osc.start();
         osc.stop(ctx.currentTime + duration + 0.02);
       } catch (_) {}
-    }
-
-    function computeSMA(values, period) {
-      if (!values || !values.length) return [];
-      const out = [];
-      for (let i = 0; i < values.length; i++) {
-        const start = Math.max(0, i - period + 1);
-        const slice = values.slice(start, i + 1);
-        out.push(slice.reduce((a, b) => a + b, 0) / slice.length);
-      }
-      return out;
     }
 
     function computeEMA(values, period) {
@@ -1804,7 +1943,7 @@
     }
 
     // =========================================================================
-    // 3. LIVE FEED & SERIES ENGINE
+    // 4. LIVE FEED & SERIES ENGINE
     // =========================================================================
     function buildInitialSeries(mkt, seed = 0) {
       const list = [];
@@ -1955,7 +2094,7 @@
     }
 
     // =========================================================================
-    // 4. QUOTEX CANDLESTICK + BOLLINGER BANDS + SPIDER-WEB BALL SCANNER
+    // 5. CANDLESTICK + BOLLINGER + LOCKED ENTRY UP/DOWN + SPIDER-WEB BALL SCAN
     // =========================================================================
     function renderCandlestickChart(canvasId, symbol, marketType = 'REAL', options = {}) {
       const canvas = document.getElementById(canvasId);
@@ -1992,7 +2131,7 @@
       const padRight = options.compact ? 54 : 64;
       const padLeft = 8;
       const padTop = 16;
-      const padBottom = 18;
+      const padBottom = 22;
       const plotW = Math.max(20, w - padLeft - padRight);
       const plotH = Math.max(20, h - padTop - padBottom);
 
@@ -2025,11 +2164,11 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Quotex subtle grid + price scale
+      // Grid + price axis
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
       ctx.lineWidth = 1;
       ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(248, 250, 252, 0.6)';
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.62)';
       ctx.textAlign = 'left';
 
       const rows = options.compact ? 3 : 5;
@@ -2046,7 +2185,7 @@
       const colW = plotW / bars.length;
       const bodyW = Math.max(3, Math.min(10, colW * 0.64));
 
-      // Bollinger Bands ("সুতোর মতো" Upper, Mid, Lower threads)
+      // Bollinger Bands
       if (appState.technicalOverlays && appState.showBollinger) {
         const drawBandLine = (arr, color, dash = [], width = 1.25) => {
           ctx.save();
@@ -2063,7 +2202,6 @@
           ctx.restore();
         };
 
-        // Soft shaded channel between upper and lower band
         ctx.save();
         ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
         ctx.beginPath();
@@ -2085,7 +2223,7 @@
         drawBandLine(bbL, 'rgba(56, 189, 248, 0.75)', [], 1.25);
       }
 
-      // Support & Resistance dashed lines
+      // Support & Resistance
       if (appState.technicalOverlays && !options.compact) {
         ctx.save();
         ctx.setLineDash([4, 4]);
@@ -2124,7 +2262,7 @@
         drawEma(5, '#00ff9d', 1.5);
       }
 
-      // Quotex OHLC Candlesticks
+      // Candlesticks
       bars.forEach((b, idx) => {
         const cx = padLeft + idx * colW + colW / 2;
         const bull = b.close >= b.open;
@@ -2143,17 +2281,52 @@
         ctx.fillRect(cx - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(2, Math.abs(yC - yO)));
       });
 
-      // Entry Price Marker if provided
-      if (options.entryPrice) {
-        const yE = yOf(options.entryPrice);
+      // Locked Signal Entry Candle + UP / DOWN Marker below candle
+      if (options.lockedDirection) {
+        const lockIdx = bars.length - 1;
+        const lockCx = padLeft + lockIdx * colW + colW / 2;
+        const lockLowY = yOf(bars[lockIdx].low);
+        const isUp = options.lockedDirection === 'CALL';
+        const badgeText = isUp ? 'UP' : 'DOWN';
+        const badgeCol = isUp ? '#00ff9d' : '#ff2a55';
+
+        // Vertical lock guide on entry candle
         ctx.save();
-        ctx.setLineDash([4, 3]);
-        ctx.strokeStyle = '#ffd500';
-        ctx.lineWidth = 1.4;
+        ctx.setLineDash([2, 2]);
+        ctx.strokeStyle = badgeCol;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(padLeft, yE);
-        ctx.lineTo(w - padRight, yE);
+        ctx.moveTo(lockCx, padTop);
+        ctx.lineTo(lockCx, Math.min(h - 14, lockLowY + 12));
         ctx.stroke();
+
+        if (options.entryPrice) {
+          const yE = yOf(options.entryPrice);
+          ctx.strokeStyle = '#ffd500';
+          ctx.beginPath();
+          ctx.moveTo(padLeft, yE);
+          ctx.lineTo(w - padRight, yE);
+          ctx.stroke();
+        }
+
+        // Small UP / DOWN pill right beneath the entry candle
+        const pillW = isUp ? 22 : 30;
+        const pillH = 12;
+        const pillX = Math.max(padLeft, Math.min(w - padRight - pillW, lockCx - pillW / 2));
+        const pillY = Math.min(h - pillH - 2, Math.max(lockLowY + 4, h - 16));
+
+        ctx.fillStyle = isUp ? 'rgba(0, 255, 157, 0.22)' : 'rgba(255, 42, 85, 0.24)';
+        ctx.strokeStyle = badgeCol;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(pillX, pillY, pillW, pillH, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = badgeCol;
+        ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(badgeText, pillX + pillW / 2, pillY + 8.5);
         ctx.restore();
       }
 
@@ -2178,80 +2351,79 @@
 
       ctx.fillStyle = '#050102';
       ctx.font = 'bold 8px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
       ctx.fillText(lastB.close.toFixed(mkt.decimals), w - padRight + 4, yNow + 3);
 
-      // Spider-Man Web Threads & Colored Balls during active scanning
+      // Spider-Man Web Threads + Flying Colored Balls during Scan
       if (options.spiderWebOverlay) {
         const now = performance.now() / 1000;
         const centerX = w * 0.5;
         const centerY = h * 0.5;
-        const originX = w * 0.16;
-        const originY = h * 0.84;
+        const originX = w * 0.14;
+        const originY = h * 0.86;
 
         ctx.save();
-        // Shooting web strands from wrist origin toward center & candles
         const webTargets = [
           { x: centerX, y: centerY },
-          { x: w * 0.32, y: h * 0.28 },
-          { x: w * 0.68, y: h * 0.25 },
-          { x: w * 0.72, y: h * 0.72 },
-          { x: w * 0.28, y: h * 0.68 }
+          { x: w * 0.3, y: h * 0.25 },
+          { x: w * 0.7, y: h * 0.24 },
+          { x: w * 0.74, y: h * 0.72 },
+          { x: w * 0.28, y: h * 0.68 },
+          { x: w * 0.52, y: h * 0.2 }
         ];
 
         webTargets.forEach((pt, idx) => {
-          const pulse = (Math.sin(now * 6 + idx * 1.4) + 1) * 0.5;
-          const reach = 0.45 + pulse * 0.55;
+          const pulse = (Math.sin(now * 7 + idx * 1.3) + 1) * 0.5;
+          const reach = 0.5 + pulse * 0.5;
           const tipX = originX + (pt.x - originX) * reach;
           const tipY = originY + (pt.y - originY) * reach;
 
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.42 + pulse * 0.45})`;
-          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.45 + pulse * 0.45})`;
+          ctx.lineWidth = 1.25;
           ctx.beginPath();
           ctx.moveTo(originX, originY);
           ctx.lineTo(tipX, tipY);
           ctx.stroke();
-
-          // Cross web net arcs around center
-          if (idx === 0) {
-            for (let r = 14; r <= 42; r += 14) {
-              ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
-              ctx.lineWidth = 0.9;
-              ctx.beginPath();
-              for (let a = 0; a <= Math.PI * 2 + 0.1; a += Math.PI / 4) {
-                const wx = centerX + Math.cos(a + now * 1.2) * r;
-                const wy = centerY + Math.sin(a + now * 1.2) * r;
-                if (a === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
-              }
-              ctx.stroke();
-            }
-          }
         });
 
-        // Colored little balls flying out from web/center
+        // Spider-web net rings around center
+        for (let r = 14; r <= 44; r += 15) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          for (let a = 0; a <= Math.PI * 2 + 0.1; a += Math.PI / 4) {
+            const wx = centerX + Math.cos(a + now * 1.4) * r;
+            const wy = centerY + Math.sin(a + now * 1.4) * r;
+            if (a === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+        }
+
+        // Flying colorful small balls shooting out from the web
         const ballColors = ['#00ff9d', '#ff2a55', '#00f0ff', '#ffd500', '#b55cff', '#ff7b00'];
         if (!appState.webBalls.length) {
-          for (let i = 0; i < 18; i++) {
+          for (let i = 0; i < 24; i++) {
             appState.webBalls.push({
-              angle: (Math.PI * 2 * i) / 18,
-              speed: 0.7 + (i % 5) * 0.25,
-              radius: 3 + (i % 3) * 1.3,
+              angle: (Math.PI * 2 * i) / 24,
+              speed: 0.75 + (i % 5) * 0.25,
+              radius: 3.2 + (i % 3) * 1.35,
               color: ballColors[i % ballColors.length],
-              phase: i * 0.37
+              phase: i * 0.29
             });
           }
         }
 
         appState.webBalls.forEach((b) => {
           const t = ((now * b.speed + b.phase) % 1);
-          const dist = 8 + t * Math.min(w, h) * 0.42;
-          const bx = centerX + Math.cos(b.angle + Math.sin(now * 2 + b.phase) * 0.35) * dist;
-          const by = centerY + Math.sin(b.angle + Math.cos(now * 2 + b.phase) * 0.35) * dist;
+          const dist = 6 + t * Math.min(w, h) * 0.44;
+          const bx = centerX + Math.cos(b.angle + Math.sin(now * 2.2 + b.phase) * 0.35) * dist;
+          const by = centerY + Math.sin(b.angle + Math.cos(now * 2.2 + b.phase) * 0.35) * dist;
 
           ctx.fillStyle = b.color;
           ctx.shadowColor = b.color;
-          ctx.shadowBlur = 8;
+          ctx.shadowBlur = 9;
           ctx.beginPath();
-          ctx.arc(bx, by, b.radius * (1 - t * 0.35), 0, Math.PI * 2);
+          ctx.arc(bx, by, b.radius * (1 - t * 0.3), 0, Math.PI * 2);
           ctx.fill();
           ctx.shadowBlur = 0;
         });
@@ -2279,7 +2451,8 @@
           renderCandlestickChart('signalContextCanvas', appState.activeSignal.symbol, appState.activeSignal.marketType || 'REAL', {
             compact: true,
             count: 20,
-            entryPrice: appState.activeSignal.entryNum
+            entryPrice: appState.activeSignal.entryNum,
+            lockedDirection: appState.activeSignal.direction
           });
         }
         requestAnimationFrame(frame);
@@ -2288,9 +2461,18 @@
     }
 
     // =========================================================================
-    // 5. 7-STAGE DEEP AI SCAN & SIGNAL RESULT
+    // 6. 5s / 7s / 10s 7-STAGE SCAN & SIGNAL RESULT
     // =========================================================================
     let scanTimerInterval = null;
+
+    function setScanDurationSec(sec) {
+      appState.scanDurationSec = sec;
+      document.querySelectorAll('.ssec-btn').forEach(b => {
+        b.className = parseInt(b.dataset.ssec, 10) === sec
+          ? 'ssec-btn px-2.5 py-1 rounded-lg font-extrabold bg-rubyGlow text-white cursor-pointer'
+          : 'ssec-btn px-2.5 py-1 rounded-lg font-extrabold btn-pill-dark text-rose-200/75 cursor-pointer';
+      });
+    }
 
     function cancelActiveScan() {
       appState.scanCancelled = true;
@@ -2306,58 +2488,67 @@
       const isOtc = cfg.marketType === 'OTC';
       const pool = isOtc ? OTC_MARKETS : REAL_MARKETS;
       const mkt = pool.find(m => m.symbol === cfg.symbol) || pool[0];
+      const totalSec = appState.scanDurationSec || 7;
 
       appState.scanModalSymbol = mkt.symbol;
       appState.scanModalMarketType = mkt.marketType;
 
       document.getElementById('scanModalFlag').innerHTML = renderDualPairEmblem(mkt, 'md');
       document.getElementById('scanModalPair').textContent = mkt.symbol;
-      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '5MIN').toUpperCase()} · RA DRACO AI LIVE`;
+      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '5MIN').toUpperCase()} · ${totalSec}S SPIDER SCAN`;
       document.getElementById('scanProgressModal').classList.remove('hidden');
 
       const stages = [
         { pct: 14, stage: 'STAGE 01 / 07 DEEP AI ANALYSIS', head: 'MARKET DATA VALIDATION', sub: `Verifying live ${mkt.symbol} OHLC candles...` },
-        { pct: 28, stage: 'STAGE 02 / 07 DEEP AI ANALYSIS', head: 'BOLLINGER & EMA THREADS', sub: 'Shooting spider web across Bollinger bands & EMA ribbons...' },
-        { pct: 43, stage: 'STAGE 03 / 07 DEEP AI ANALYSIS', head: 'COLOR BALL MOMENTUM SCAN', sub: 'Tracking colorful momentum balls & RSI(14) pressure...' },
+        { pct: 28, stage: 'STAGE 02 / 07 DEEP AI ANALYSIS', head: 'BOLLINGER & EMA THREADS', sub: 'Shooting web across Bollinger bands & EMA ribbons...' },
+        { pct: 43, stage: 'STAGE 03 / 07 DEEP AI ANALYSIS', head: 'COLOR BALL MOMENTUM SCAN', sub: 'Launching colorful momentum balls across chart...' },
         { pct: 57, stage: 'STAGE 04 / 07 DEEP AI ANALYSIS', head: 'SUPPORT & RESISTANCE ZONES', sub: 'Evaluating swing liquidity & rejection levels...' },
         { pct: 71, stage: 'STAGE 05 / 07 DEEP AI ANALYSIS', head: 'LIVE PRESSURE TELEMETRY', sub: 'Reading candle body pressure & wick flow...' },
         { pct: 86, stage: 'STAGE 06 / 07 DEEP AI ANALYSIS', head: 'RA DRACO AI CONFLUENCE', sub: 'Scoring active rules & directional edge...' },
-        { pct: 100, stage: 'STAGE 07 / 07 DEEP AI ANALYSIS', head: 'FINAL SIGNAL LOCK ACTIVE', sub: 'Signal validated · Opening trade card...' }
+        { pct: 100, stage: 'STAGE 07 / 07 DEEP AI ANALYSIS', head: 'FINAL SIGNAL LOCK ACTIVE', sub: 'Web shot & trade locked · Opening result...' }
       ];
 
-      let stepIdx = 0;
-      let secLeft = 7;
+      let elapsedMs = 0;
+      const tickMs = 120;
+      const totalMs = totalSec * 1000;
+      let lastStageIdx = -1;
 
-      const applyStageUi = () => {
+      const updateUi = () => {
         if (appState.scanCancelled) return;
-        const st = stages[Math.min(stepIdx, stages.length - 1)];
-        document.getElementById('scanModalPct').textContent = `${st.pct}%`;
+        const progressRatio = Math.min(1, elapsedMs / totalMs);
+        const stageIdx = Math.min(stages.length - 1, Math.floor(progressRatio * stages.length));
+        const st = stages[stageIdx];
+        const secLeft = Math.max(0, Math.ceil((totalMs - elapsedMs) / 1000));
+
+        document.getElementById('scanModalPct').textContent = `${Math.max(st.pct, Math.round(progressRatio * 100))}%`;
         document.getElementById('scanModalStageNum').textContent = st.stage;
         document.getElementById('scanStepHeadline').textContent = st.head;
         document.getElementById('scanStepSubtext').textContent = st.sub;
-        document.getElementById('scanProgressBarFill').style.width = `${st.pct}%`;
-        document.getElementById('scanCountdownSec').textContent = `${Math.max(0, secLeft)}s`;
-        document.getElementById('scanModalEta').textContent = `${Math.max(0, secLeft)}s`;
-        playTerminalTone(520 + stepIdx * 65, 0.05, 'triangle');
+        document.getElementById('scanProgressBarFill').style.width = `${Math.max(st.pct, Math.round(progressRatio * 100))}%`;
+        document.getElementById('scanCountdownSec').textContent = `${secLeft}s`;
+        document.getElementById('scanModalEta').textContent = `${secLeft}s`;
+
+        if (stageIdx !== lastStageIdx) {
+          lastStageIdx = stageIdx;
+          playTerminalTone(520 + stageIdx * 70, 0.05, 'triangle');
+        }
       };
 
-      applyStageUi();
+      updateUi();
 
       scanTimerInterval = setInterval(() => {
         if (appState.scanCancelled) {
           clearInterval(scanTimerInterval);
           return;
         }
-        secLeft = Math.max(0, secLeft - 1);
-        if (stepIdx < stages.length - 1) {
-          stepIdx++;
-          applyStageUi();
-        } else {
+        elapsedMs += tickMs;
+        updateUi();
+        if (elapsedMs >= totalMs) {
           clearInterval(scanTimerInterval);
           document.getElementById('scanProgressModal').classList.add('hidden');
           finalizeSignalResult(mkt, cfg.timeframe || '5min', cfg.expiry || '1m', cfg.source || 'AI');
         }
-      }, 420);
+      }, tickMs);
     }
 
     function finalizeSignalResult(mkt, tf, expiry, source) {
@@ -2437,6 +2628,7 @@
 
       document.getElementById('sigResConfScore').textContent = `${ev.confidence}%`;
       document.getElementById('sigResConfBar').style.width = `${ev.confidence}%`;
+      document.getElementById('sigResPriceContextTitle').textContent = `Locked Entry (${isCall ? 'UP' : 'DOWN'})`;
       document.getElementById('sigResExpLabel').textContent = `${expMins} MIN Expiry`;
       document.getElementById('sigResEntryPrice').textContent = rec.entryPrice;
       document.getElementById('sigResProvider').textContent = mkt.sourceLabel;
@@ -2448,6 +2640,7 @@
 
       updateSignalCountdownLabel();
       spawnWinBurst();
+      spawnGlassDroplets(window.innerWidth * 0.5, window.innerHeight * 0.35, 14);
       playTerminalTone(isCall ? 860 : 520, 0.12, 'triangle');
       document.getElementById('liveSignalResultModal').classList.remove('hidden');
     }
@@ -2468,7 +2661,7 @@
     function copyCurrentSignal() {
       const s = appState.activeSignal;
       if (!s) return;
-      const txt = `RA DRACO AI PRO | ${s.symbol} | ${s.timeframe} | ${s.direction} | Entry: ${s.entryPrice} | Expiry: ${s.expiry} (${s.shortExpStr}) | Confidence: ${s.confidence}%`;
+      const txt = `RA DRACO AI PRO | ${s.symbol} | ${s.timeframe} | ${s.direction} (${s.direction === 'CALL' ? 'UP' : 'DOWN'}) | Entry: ${s.entryPrice} | Expiry: ${s.expiry} (${s.shortExpStr}) | Confidence: ${s.confidence}%`;
       const ta = document.createElement('textarea');
       ta.value = txt;
       document.body.appendChild(ta);
@@ -2480,7 +2673,7 @@
     }
 
     // =========================================================================
-    // 6. PAIR PICKER, SCREENSHOT VISION, FUTURE BATCH & HISTORY
+    // 7. PAIR PICKER, SCREENSHOT VISION, FUTURE BATCH & HISTORY
     // =========================================================================
     function openPairPickerModal(mode) {
       appState.pickerMode = mode;
@@ -2507,7 +2700,7 @@
           <button
             type="button"
             onclick="choosePickerPair('${m.symbol}')"
-            class="w-full ra-glass-card rounded-xl px-3 py-2.5 flex items-center justify-between text-left hover:border-cyberCyan/60 transition cursor-pointer ${isSel ? 'border-emeraldNeon/70' : ''}"
+            class="w-full ra-glass-card rounded-xl px-3 py-2.5 flex items-center justify-between text-left hover:border-cyberCyan/65 transition cursor-pointer ${isSel ? 'border-emeraldNeon/70' : ''}"
           >
             <div class="flex items-center gap-2.5 min-w-0">
               ${renderDualPairEmblem(m, 'sm')}
@@ -2614,6 +2807,12 @@
       setFgMarketMode('REAL');
     }
 
+    function updateFgFlagPreview() {
+      const pool = appState.fgMarketMode === 'OTC' ? OTC_MARKETS : REAL_MARKETS;
+      const mkt = pool.find(m => m.symbol === appState.fgSelectedSymbol) || pool[0];
+      document.getElementById('fgSelectedPairFlag').innerHTML = renderDualPairEmblem(mkt, 'sm');
+    }
+
     function setFgMarketMode(mode) {
       appState.fgMarketMode = mode;
       const isOtc = mode === 'OTC';
@@ -2626,11 +2825,15 @@
       document.getElementById('fgSelectedMarketBadge').textContent = isOtc ? 'ALL OTC MARKETS' : 'ALL REAL MARKETS';
       const pool = isOtc ? OTC_MARKETS : REAL_MARKETS;
       const sel = document.getElementById('fgMarketListSelect');
-      sel.innerHTML = pool.map(m => `<option value="${m.symbol}">${m.symbol}</option>`).join('');
+      sel.innerHTML = pool.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
       appState.fgSelectedSymbol = pool[0].symbol;
+      updateFgFlagPreview();
     }
 
-    function onFgPairChange(sym) { appState.fgSelectedSymbol = sym; }
+    function onFgPairChange(sym) {
+      appState.fgSelectedSymbol = sym;
+      updateFgFlagPreview();
+    }
 
     function setFgTimeframe(tf) {
       appState.fgTimeframe = tf;
@@ -2711,7 +2914,7 @@
     }
 
     // =========================================================================
-    // 7. HISTORY, VERIFICATION & UI SYNC
+    // 8. HISTORY, VERIFICATION & UI SYNC
     // =========================================================================
     function seedSampleHistory() {
       const todayKey = new Date().toISOString().slice(0, 10);
@@ -2955,7 +3158,7 @@
         const m = REAL_MARKETS.find(x => x.symbol === sym) || REAL_MARKETS[0];
         return `
           <div class="ra-subbox rounded-xl px-3 py-2 flex items-center justify-between text-xs font-mono">
-            <button type="button" onclick="appState.selectedSymbol='${sym}'; switchMainTab('chart');" class="font-extrabold text-white truncate text-left cursor-pointer">${m.symbol}</button>
+            <button type="button" onclick="appState.selectedSymbol='${sym}'; switchMainTab('chart');" class="font-extrabold text-white truncate text-left cursor-pointer">${m.baseFlag} ${m.symbol}</button>
             <button type="button" onclick="appState.watchlist=appState.watchlist.filter(x=>x!=='${sym}'); renderToolsWatchlist();" class="text-rose-200/50 hover:text-crimsonAlert ml-1 cursor-pointer">&#10005;</button>
           </div>
         `;
@@ -3042,6 +3245,7 @@
         document.getElementById('verifySpinner').classList.add('hidden');
         document.getElementById('activateBtnLabel').textContent = 'ACTIVATE / VERIFY';
         playTerminalTone(880, 0.1, 'triangle');
+        spawnGlassDroplets(window.innerWidth * 0.5, window.innerHeight * 0.45, 16);
         showToast('RA Draco AI Pro Unlocked');
       }, 450);
     }
@@ -3140,10 +3344,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      bindTouchGlassListeners();
       initAllSeries();
       seedSampleHistory();
-      document.getElementById('ssPairSelect').innerHTML = REAL_MARKETS.map(m => `<option value="${m.symbol}">${m.symbol}</option>`).join('');
-      document.getElementById('addWatchlistSelect').innerHTML = REAL_MARKETS.map(m => `<option value="${m.symbol}">${m.symbol}</option>`).join('');
+      document.getElementById('ssPairSelect').innerHTML = REAL_MARKETS.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
+      document.getElementById('addWatchlistSelect').innerHTML = REAL_MARKETS.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
       initFutureGeneratorControls();
       renderDashboardRecent();
       renderStrikeHistory();
