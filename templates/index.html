@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ brand_name }} — High Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div>
+        <h1>{{ brand_name }}</h1>
+        <p class="subtitle">High-Speed Dual-Direction Scanner &amp; Post Hub</p>
+      </div>
+      <span id="server-badge" class="badge">CHECKING</span>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Live Scan Control</h2>
+        <span class="tag">BOTH (UP / DOWN) • 15 STAGES</span>
+      </div>
+
+      <div class="controls">
+        <label class="field">
+          <span>Market Pair</span>
+          <input id="symbol-input" type="text" value="EUR/USD" />
+        </label>
+        <label class="field">
+          <span>Timeframe</span>
+          <select id="timeframe-select">
+            <option value="1M" selected>1M</option>
+            <option value="5M">5M</option>
+            <option value="15M">15M</option>
+            <option value="1H">1H</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="btn-group">
+        <button id="scan-btn" type="button" class="btn-primary">Run High Scan</button>
+        <button id="post-btn" type="button" class="btn-success">Post Signal</button>
+        <button id="health-btn" type="button" class="btn-secondary">Check APIs</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Latest Signal Output</h2>
+      <div id="signal-box" class="output-box">
+        Click <strong>Run High Scan</strong> to generate a dual-direction signal preview.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Posted Signals</h2>
+      <ul id="posts-list" class="post-list">
+        <li class="muted">No signals posted yet in this session.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- High-Alert Popup Modal -->
+  <div id="signal-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="row-between">
+        <span id="modal-popup-name" class="tag">ALERT POPUP</span>
+        <button id="close-modal-btn" type="button" class="btn-close">✕</button>
+      </div>
+      <h3 id="modal-title">Signal Ready</h3>
+      <p id="modal-body"></p>
+      <div class="btn-group">
+        <button id="modal-post-btn" type="button" class="btn-success">Confirm &amp; Post</button>
+        <button id="modal-dismiss-btn" type="button" class="btn-secondary">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
