@@ -1,107 +1,77 @@
-import json
 import os
-import random
 from datetime import datetime, timezone
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from flask import Flask, jsonify, render_template, request
 
-PORT = int(os.environ.get("PORT", "10000"))
-APP_NAME = "RA Community Bot"
-POSTS = []
+app = Flask(__name__)
 
-
-def load_html():
-    html_path = os.path.join(os.path.dirname(__file__), "templates", "index.html")
-    if os.path.exists(html_path):
-        with open(html_path, "r", encoding="utf-8") as f:
-            return f.read().replace("{{APP_NAME}}", APP_NAME)
-    return f"<h1>{APP_NAME} Live</h1>"
+POSTED_SIGNALS = []
 
 
-class Handler(BaseHTTPRequestHandler):
-    def _send_json(self, status_code, payload):
-        body = json.dumps(payload).encode("utf-8")
-        self.send_response(status_code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+def get_env_summary() -> dict:
+    keys_to_check = [
+        "GROQ_AI_API_KEY",
+        "GROQ_CONSOLE_ACTIVE_NEW",
+        "GEMINI_AI_API_KEY",
+        "MASTER_GEMINI_KEY_01",
+        "OPENROUTER_API_KEY",
+        "MASTER_OPENROUTER_KEY_10",
+        "TWELVE_DATA_API_KEY",
+        "TWELVE_DATA_ACTIVE_NEW",
+        "ALPHA_VANTAGE_API_KEY",
+        "FINNHUB_WEBHOOK_SECRET",
+    ]
+    configured = [k for k in keys_to_check if os.environ.get(k, "").strip()]
+    return {
+        "configuredCount": len(configured),
+        "configuredKeys": configured,
+    }
 
-    def _send_html(self, html_text):
-        body = html_text.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
 
-    def do_GET(self):
-        parsed = urlparse(self.path)
-        path = parsed.path
+@app.route("/")
+def terminal_home():
+    return render_template("index.html")
 
-        if path == "/":
-            self._send_html(load_html())
-            return
 
-        if path == "/api/health":
-            self._send_json(200, {
-                "ok": True,
-                "app": APP_NAME,
-                "mode": "BOTH",
-                "groqConfigured": bool(os.environ.get("GROQ_AI_API_KEY", "").strip()),
-                "geminiConfigured": bool(os.environ.get("GEMINI_AI_API_KEY", "").strip()),
-            })
-            return
+@app.route("/api/status")
+def api_status():
+    env_info = get_env_summary()
+    return jsonify({
+        "ok": True,
+        "terminal": "RA TRADING COMMUNITY",
+        "mode": "PYTHON_FLASK_TERMINAL",
+        "serverTimeUtc": datetime.now(timezone.utc).isoformat(),
+        "env": env_info,
+    })
 
-        if path == "/api/signal":
-            qs = parse_qs(parsed.query)
-            pair = (qs.get("pair", ["EUR/USD"])[0] or "EUR/USD").strip().upper()
-            tf = (qs.get("tf", ["1M"])[0] or "1M").strip().upper()
-            direction = random.choice(["UP", "DOWN"])
-            confidence = random.randint(76, 94)
-            self._send_json(200, {
-                "ok": True,
-                "pair": pair,
-                "timeframe": tf,
-                "direction": direction,
-                "confidence": confidence,
-                "time": datetime.now(timezone.utc).strftime("%H:%M:%S UTC"),
-            })
-            return
 
-        self._send_json(404, {"ok": False, "error": "Not found"})
+@app.route("/api/broadcast-signal", methods=["POST"])
+def api_broadcast_signal():
+    data = request.get_json(silent=True) or {}
+    symbol = str(data.get("symbol", "EUR/USD")).strip().upper()
+    direction = str(data.get("direction", "CALL")).strip().upper()
+    confidence = data.get("confidence", 75)
+    entry_price = str(data.get("entryPrice", "0.00000")).strip()
+    expiry = str(data.get("expiry", "1m")).strip()
 
-    def do_POST(self):
-        parsed = urlparse(self.path)
-        if parsed.path != "/api/post":
-            self._send_json(404, {"ok": False, "error": "Not found"})
-            return
+    record = {
+        "id": len(POSTED_SIGNALS) + 1,
+        "symbol": symbol,
+        "direction": direction,
+        "confidence": confidence,
+        "entryPrice": entry_price,
+        "expiry": expiry,
+        "postedAtUtc": datetime.now(timezone.utc).strftime("%H:%M:%S UTC"),
+    }
+    POSTED_SIGNALS.insert(0, record)
+    POSTED_SIGNALS[:] = POSTED_SIGNALS[:25]
 
-        length = int(self.headers.get("Content-Length", "0"))
-        raw = self.rfile.read(length) if length > 0 else b"{}"
-        try:
-            data = json.loads(raw.decode("utf-8"))
-        except Exception:
-            data = {}
-
-        direction = str(data.get("direction", "UP")).strip().upper()
-        if direction not in ("UP", "DOWN"):
-            direction = "UP"
-
-        entry = {
-            "pair": str(data.get("pair", "EUR/USD")).strip().upper(),
-            "direction": direction,
-            "confidence": data.get("confidence", 82),
-            "time": datetime.now(timezone.utc).strftime("%H:%M:%S UTC"),
-        }
-        POSTS.insert(0, entry)
-        del POSTS[15:]
-        self._send_json(200, {"ok": True, "posts": POSTS})
-
-    def log_message(self, format, *args):
-        return
+    return jsonify({
+        "ok": True,
+        "record": record,
+        "history": POSTED_SIGNALS,
+    })
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    server.serve_forever()
+    port = int(os.environ.get("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port)
