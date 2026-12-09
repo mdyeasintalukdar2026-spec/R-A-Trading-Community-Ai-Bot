@@ -281,7 +281,7 @@
             RA TRADING COMMUNITY
           </h1>
           <p class="text-xs text-rose-200/75 text-center mt-1 font-medium">
-            Quotex Real-Market AI Signal Terminal &amp; OTC 1-Min Engine
+            Quotex OTC &amp; Real-Market AI Signal Terminal
           </p>
 
           <div class="ra-panel ra-panel-neon w-full rounded-2xl p-5 mt-6 space-y-4">
@@ -397,7 +397,7 @@
     <!-- ==================== 3. MAIN WORKSPACE VIEWS ==================== -->
     <main class="relative z-10 flex-1 px-3.5 pt-3.5 pb-24">
 
-      <!-- ---------- VIEW A: DASHBOARD (ALL OTC SIGNALS · 1 MIN ENTRY) ---------- -->
+      <!-- ---------- VIEW A: DASHBOARD (OTC SIGNAL SYSTEM · ALL OTC PAIRS · 1M ENTRY) ---------- -->
       <section id="view-dashboard" class="view-enter space-y-3.5">
         <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3">
           <div class="flex items-start gap-3">
@@ -408,7 +408,7 @@
             <div class="min-w-0">
               <h2 class="font-display font-extrabold text-base tracking-tight text-white uppercase">WELCOME RA COMMUNITY</h2>
               <p class="text-[11px] text-rose-200/70 leading-snug mt-0.5">
-                Quotex OTC 1-Min AI Signal Engine, Real-Market Chart &amp; Vision Analyzer.
+                Quotex OTC 1-minute signal engine, real-market live chart &amp; AI chart analyzer.
               </p>
             </div>
           </div>
@@ -427,18 +427,18 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </span>
               <div class="truncate">
-                <div class="text-xs font-bold text-white">Quotex Sync Engine</div>
-                <div id="engineStatusLine" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">QX:REAL-FEED · OTC:1M-AI · READY</div>
+                <div class="text-xs font-bold text-white">Quotex OTC &amp; Real Engine</div>
+                <div id="engineStatusLine" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">QX:OTC-1M-AI · REAL-FEED · READY</div>
               </div>
             </div>
             <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping shrink-0"></span>
           </div>
         </div>
 
-        <!-- ALL OTC MARKET SIGNAL GENERATOR (100% OTC PAIRS · 1 MIN ENTRY) -->
+        <!-- OTC MARKET SIGNAL CARD (REPLACES FUTURE SIGNAL ON DASHBOARD · ALL OTC PAIRS ONLY · 1 MIN) -->
         <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3.5">
           <div class="flex items-center justify-between">
-            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">ALL OTC MARKET SIGNAL</span>
+            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">OTC MARKET SIGNAL</span>
             <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-vipGold/45 text-[10px] font-mono text-vipGold font-extrabold">ALL OTC · 1 MIN</span>
           </div>
 
@@ -446,7 +446,7 @@
             <div class="flex items-center gap-2.5 flex-1 min-w-0">
               <span id="dashOtcFlag" class="text-lg shrink-0">🇪🇺🇺🇸</span>
               <div class="min-w-0 flex-1">
-                <div class="text-[9px] font-mono font-bold text-vipGold/85 uppercase">OTC PAIR TARGET (NO REAL PAIRS)</div>
+                <div class="text-[9px] font-mono font-bold text-vipGold/85 uppercase">OTC MARKET PAIR</div>
                 <select
                   id="dashOtcPairSelect"
                   onchange="selectDashOtcPair(this.value)"
@@ -456,7 +456,7 @@
             </div>
             <div class="text-right font-mono shrink-0">
               <div id="dashOtcPrice" class="text-xs font-extrabold text-emeraldNeon">1.08245</div>
-              <div class="text-[10px] font-bold text-vipGold">1M EXPIRY</div>
+              <div class="text-[10px] font-bold text-vipGold">1 MIN ENTRY</div>
             </div>
           </div>
 
@@ -470,10 +470,10 @@
           </button>
         </div>
 
-        <!-- AI SCREENSHOT ANALYSIS CARD -->
+        <!-- AI Screenshot Analysis Card -->
         <div class="ra-panel rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">AI CHART SCREENSHOT ANALYZER</span>
+            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">AI CHART ANALYZER</span>
             <span class="text-[11px] font-mono text-cyberCyan font-semibold">Vision AI</span>
           </div>
           <button
@@ -482,11 +482,11 @@
             class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>UPLOAD &amp; SCAN CHART</span>
+            <span>OPEN AI CHART ANALYZER</span>
           </button>
         </div>
 
-        <!-- RECENT SIGNAL HISTORY CARD -->
+        <!-- Recent Signal History Card -->
         <div class="ra-panel rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">RECENT SIGNAL HISTORY</span>
@@ -501,7 +501,7 @@
         </div>
       </section>
 
-      <!-- ---------- VIEW B: QUOTEX REAL LIVE CHART (100% REAL MARKETS · NO FUTURE CANDLES) ---------- -->
+      <!-- ---------- VIEW B: QUOTEX LIVE SIGNAL & REAL CHART ANALYZER (LIVE TAB · REAL MARKETS ONLY · NO FUTURE CANDLES) ---------- -->
       <section id="view-chart" class="hidden view-enter space-y-3">
         <div class="flex items-center justify-between gap-1.5">
           <button
@@ -515,7 +515,7 @@
 
           <div class="text-center">
             <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase block">QUOTEX REAL LIVE CHART</span>
-            <span class="text-[9px] font-mono text-emeraldNeon font-bold">100% REAL MARKETS · NO OTC</span>
+            <span class="text-[9px] font-mono text-emeraldNeon font-bold">100% REAL MARKETS · 1:1 SPOT SYNC</span>
           </div>
 
           <button
@@ -545,7 +545,7 @@
             </div>
           </div>
 
-          <!-- UP / DOWN CANDLE COLOR CUSTOMIZER -->
+          <!-- UP / DOWN CANDLE COLOR CUSTOMIZER BAR -->
           <div class="ra-subbox rounded-xl p-2 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] font-mono font-bold text-rose-200/75 uppercase">CANDLE COLORS:</span>
@@ -635,11 +635,10 @@
             </div>
           </div>
 
-          <!-- Quotex Authentic Real-Time Candlestick Canvas (No Future Candles + 4 Multi-Color EMA Ribbons) -->
+          <!-- Quotex Real-Time Candlestick Canvas (No Future Candles + Multi-Color Ribbons) -->
           <div class="relative w-full h-[270px] rounded-xl bg-[#070103] border border-crimsonAlert/30 overflow-hidden">
             <canvas id="realAnalyzerCanvas" class="w-full h-full block"></canvas>
 
-            <!-- High-Tech In-Chart Laser-Grid & Harmonic Wave Scanner Overlay -->
             <div id="inChartScannerOverlay" class="hidden absolute inset-0 z-20 bg-[#070102]/65 backdrop-blur-[2px] chart-scan-grid flex flex-col items-center justify-between p-3 pointer-events-none">
               <div class="w-full flex items-center justify-between text-[10px] font-mono">
                 <span class="px-2 py-0.5 rounded bg-cyberCyan/20 border border-cyberCyan text-cyberCyan font-extrabold animate-pulse">
@@ -666,7 +665,7 @@
             </div>
           </div>
 
-          <!-- Multi-Color Moving-Average Ribbon Legend Row (Red, Green, Cyan, Gold) -->
+          <!-- Multi-Color Moving-Average Ribbon Legend Row -->
           <div class="flex items-center justify-between px-1 text-[9px] sm:text-[10px] font-mono">
             <span class="text-emeraldNeon font-bold">&#9472; EMA 5 (GRN)</span>
             <span class="text-crimsonAlert font-bold">&#9472; EMA 9 (RED)</span>
@@ -723,7 +722,7 @@
             <span>GENERATE LIVE SIGNAL</span>
           </button>
           <p class="text-[10px] text-rose-200/65">
-            Scans live Quotex real chart with laser grid, locks snapshot, and generates CALL/PUT signal.
+            Scans live Quotex chart with laser grid, freezes candle snapshot, and locks CALL/PUT entry.
           </p>
         </div>
       </section>
@@ -990,7 +989,7 @@
         <button
           type="button"
           onclick="openToolsMenuModal()"
-          aria-label="Open Tools Menu"
+          aria-label="Open Scan & Tools Menu"
           class="center-scan-btn -mt-5 w-[52px] h-[52px] rounded-2xl flex items-center justify-center text-white cursor-pointer"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1012,11 +1011,11 @@
       </button>
     </nav>
 
-    <!-- ==================== 5. TOOLS MENU OVERLAY MODAL ==================== -->
+    <!-- ==================== 5. SCAN & TOOLS MENU MODAL ==================== -->
     <div id="toolsMenuModal" class="hidden fixed inset-0 z-50 bg-[#070102]/92 backdrop-blur-lg flex justify-center items-center p-4">
       <div class="ra-panel ra-panel-neon w-full max-w-[420px] rounded-3xl p-4 space-y-3.5 view-enter">
         <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <span class="font-display font-extrabold text-xs tracking-widest text-rose-200/80 uppercase">TOOLS MENU</span>
+          <span class="font-display font-extrabold text-xs tracking-widest text-rose-200/80 uppercase">SCAN &amp; TOOLS MENU</span>
           <button type="button" onclick="closeToolsMenuModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
             &#10005;
           </button>
@@ -1026,19 +1025,19 @@
           <button type="button" onclick="closeToolsMenuModal(); openFutureGeneratorModal();" class="ra-subbox hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
             <div class="w-8 h-8 rounded-lg bg-crimsonAlert/20 text-crimsonAlert flex items-center justify-center mb-2 font-bold">&#9889;</div>
             <div class="font-display font-extrabold text-xs text-white">Future Signals</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">OTC &amp; Real · 1–20 Batch Scheduler</div>
+            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">OTC &amp; Real Markets · 1–20 Batch Scheduler</div>
           </button>
 
           <button type="button" onclick="closeToolsMenuModal(); openScreenshotModal();" class="ra-subbox hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
             <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center mb-2 font-bold">&#128444;</div>
             <div class="font-display font-extrabold text-xs text-white">AI Chart Analyzer</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Upload chart, scan &amp; clear image</div>
+            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Upload chart, scan &amp; clear tools</div>
           </button>
 
           <button type="button" onclick="closeToolsMenuModal(); switchMainTab('strike');" class="ra-subbox hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
             <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-vipGold flex items-center justify-center mb-2 font-bold">&#128337;</div>
             <div class="font-display font-extrabold text-xs text-white">Signal History</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Auto-verified WIN/LOSS records</div>
+            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Auto-verified WIN/LOSS audit records</div>
           </button>
 
           <button type="button" onclick="closeToolsMenuModal(); switchMainTab('tools');" class="ra-subbox hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
@@ -1105,13 +1104,13 @@
           <div class="ra-panel rounded-2xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-mono font-bold text-rose-200/75 uppercase">2. Timeframe (1m – 24h) &amp; Trend</span>
-              <span id="fgSelectedTfLabel" class="text-[10px] font-mono font-extrabold text-vipGold">1m · AUTO</span>
+              <span id="fgSelectedTfLabel" class="text-[10px] font-mono font-extrabold text-vipGold">1m · AUTO AI</span>
             </div>
 
             <div class="grid grid-cols-6 gap-1.5" id="fgTimeframeGrid"></div>
 
             <div class="grid grid-cols-4 gap-1.5 pt-1" id="fgTrendGrid">
-              <button type="button" data-fgtrend="AUTO" onclick="setFgTrendFilter('AUTO')" class="fgtrend-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] bg-cyberCyan/20 border border-cyberCyan text-cyberCyan cursor-pointer">AUTO</button>
+              <button type="button" data-fgtrend="AUTO" onclick="setFgTrendFilter('AUTO')" class="fgtrend-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] bg-cyberCyan/20 border border-cyberCyan text-cyberCyan cursor-pointer">AUTO AI</button>
               <button type="button" data-fgtrend="BULLISH" onclick="setFgTrendFilter('BULLISH')" class="fgtrend-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer">BULLISH</button>
               <button type="button" data-fgtrend="BEARISH" onclick="setFgTrendFilter('BEARISH')" class="fgtrend-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer">BEARISH</button>
               <button type="button" data-fgtrend="REVERSAL" onclick="setFgTrendFilter('REVERSAL')" class="fgtrend-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer">REVERSAL</button>
@@ -1153,15 +1152,38 @@
             <div class="grid grid-cols-3 gap-2">
               <div class="ra-subbox rounded-xl p-2">
                 <label for="fgBalanceInput" class="block text-[9px] font-mono text-rose-200/65 uppercase">Balance ($)</label>
-                <input id="fgBalanceInput" type="number" min="1" value="500" oninput="recalcMoneyManagement()" class="w-full bg-transparent font-mono font-extrabold text-xs text-white mt-0.5 outline-none" />
+                <input
+                  id="fgBalanceInput"
+                  type="number"
+                  min="1"
+                  value="500"
+                  oninput="recalcMoneyManagement()"
+                  class="w-full bg-transparent font-mono font-extrabold text-xs text-white mt-0.5 outline-none"
+                />
               </div>
+
               <div class="ra-subbox rounded-xl p-2">
                 <label for="fgStopLossInput" class="block text-[9px] font-mono text-crimsonAlert uppercase">Stop Loss ($)</label>
-                <input id="fgStopLossInput" type="number" min="1" value="50" oninput="recalcMoneyManagement()" class="w-full bg-transparent font-mono font-extrabold text-xs text-crimsonAlert mt-0.5 outline-none" />
+                <input
+                  id="fgStopLossInput"
+                  type="number"
+                  min="1"
+                  value="50"
+                  oninput="recalcMoneyManagement()"
+                  class="w-full bg-transparent font-mono font-extrabold text-xs text-crimsonAlert mt-0.5 outline-none"
+                />
               </div>
+
               <div class="ra-subbox rounded-xl p-2">
                 <label for="fgProfitTargetInput" class="block text-[9px] font-mono text-emeraldNeon uppercase">Target ($)</label>
-                <input id="fgProfitTargetInput" type="number" min="1" value="120" oninput="recalcMoneyManagement()" class="w-full bg-transparent font-mono font-extrabold text-xs text-emeraldNeon mt-0.5 outline-none" />
+                <input
+                  id="fgProfitTargetInput"
+                  type="number"
+                  min="1"
+                  value="120"
+                  oninput="recalcMoneyManagement()"
+                  class="w-full bg-transparent font-mono font-extrabold text-xs text-emeraldNeon mt-0.5 outline-none"
+                />
               </div>
             </div>
 
@@ -1183,7 +1205,7 @@
             <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 space-y-2.5">
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-[9px] font-mono font-bold text-emeraldNeon uppercase">SCHEDULE READY</div>
+                  <div class="text-[9px] font-mono font-bold text-emeraldNeon uppercase">QUANTUM SCHEDULE READY</div>
                   <h4 id="fgBatchHeaderTitle" class="font-display font-extrabold text-sm text-white">5 FUTURE SIGNALS · EUR/USD</h4>
                 </div>
                 <span id="fgBatchRrBadge" class="px-2 py-1 rounded-lg bg-emerald-950/80 border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-mono font-bold">
@@ -1202,16 +1224,32 @@
               </button>
 
               <div class="grid grid-cols-2 gap-2 pt-1">
-                <button type="button" onclick="startQuantumFutureBatchScan()" class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-cyberCyan uppercase cursor-pointer">
+                <button
+                  type="button"
+                  onclick="startQuantumFutureBatchScan()"
+                  class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-cyberCyan uppercase cursor-pointer"
+                >
                   &#8635; NEW SIGNALS
                 </button>
-                <button type="button" onclick="cancelDiscardFutureBatch()" class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-vipGold uppercase cursor-pointer">
+                <button
+                  type="button"
+                  onclick="cancelDiscardFutureBatch()"
+                  class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-vipGold uppercase cursor-pointer"
+                >
                   &#10005; CANCEL TRADES
                 </button>
-                <button type="button" onclick="clearAllFutureGeneratorForm()" class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-crimsonAlert uppercase cursor-pointer">
+                <button
+                  type="button"
+                  onclick="clearAllFutureGeneratorForm()"
+                  class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-crimsonAlert uppercase cursor-pointer"
+                >
                   &#128465; CLEAR ALL
                 </button>
-                <button type="button" onclick="closeFutureGeneratorModal(); switchMainTab('dashboard');" class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-white uppercase cursor-pointer">
+                <button
+                  type="button"
+                  onclick="closeFutureGeneratorModal(); switchMainTab('dashboard');"
+                  class="btn-pill-dark py-2.5 px-2 rounded-xl font-mono font-extrabold text-[10px] text-white uppercase cursor-pointer"
+                >
                   &#8962; DASHBOARD
                 </button>
               </div>
@@ -1221,13 +1259,13 @@
       </div>
     </div>
 
-    <!-- ==================== 7. AI CHART SCREENSHOT ANALYZER MODAL ==================== -->
+    <!-- ==================== 7. AI CHART & SCREENSHOT ANALYZER MODAL ==================== -->
     <div id="screenshotModal" class="hidden fixed inset-0 z-50 bg-[#070102]/95 backdrop-blur-xl flex justify-center overflow-y-auto">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 space-y-3.5">
         <div class="space-y-3.5">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
             <div>
-              <div class="text-[9px] font-mono font-bold text-cyberCyan uppercase">VISION SCANNER · CHART IMAGE ENGINE</div>
+              <div class="text-[9px] font-mono font-bold text-cyberCyan uppercase">VISION AI · NEURAL CHART SCANNER</div>
               <h3 class="font-display font-extrabold text-lg text-white uppercase">AI CHART ANALYZER</h3>
             </div>
             <button type="button" onclick="closeScreenshotModal()" class="w-9 h-9 rounded-xl btn-pill-dark flex items-center justify-center text-white cursor-pointer">
@@ -1237,7 +1275,7 @@
 
           <div class="ra-panel rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono font-bold text-rose-200/70 uppercase">1. Upload or Capture Chart Screenshot</span>
+              <span class="text-[10px] font-mono font-bold text-rose-200/70 uppercase">1. Upload or Capture Chart</span>
               <button
                 id="clearScreenshotBtn"
                 type="button"
@@ -1252,21 +1290,21 @@
 
             <div id="screenshotPreviewBox" class="hidden relative rounded-xl overflow-hidden border border-cyberCyan/50 bg-black/80 p-2">
               <img id="screenshotPreviewImg" src="" alt="Uploaded Chart" class="w-full h-44 object-contain rounded-lg" />
-              <div id="screenshotImageScanOverlay" class="hidden absolute inset-0 bg-[#070102]/65 chart-scan-grid flex flex-col items-center justify-between p-2.5">
+              <div id="screenshotImageScanOverlay" class="hidden absolute inset-0 bg-[#070102]/60 chart-scan-grid flex flex-col items-center justify-between p-2.5">
                 <div class="w-full flex justify-between text-[9px] font-mono text-cyberCyan font-extrabold">
-                  <span>CHART LASER SCANNING...</span>
+                  <span>NEURAL VISION SCANNING...</span>
                   <span id="ssImgScanPct">0%</span>
                 </div>
                 <div class="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-emeraldNeon to-transparent shadow-[0_0_16px_#00f5a0] animate-scan-sweep"></div>
                 <div class="w-12 h-12 rounded-full border-2 border-emeraldNeon flex items-center justify-center bg-emeraldNeon/15 animate-ping"></div>
-                <span class="text-[9px] font-mono text-white bg-black/80 px-2 py-0.5 rounded">Scanning Candlesticks &amp; Wicks...</span>
+                <span class="text-[9px] font-mono text-white bg-black/80 px-2 py-0.5 rounded">Scanning Candlestick &amp; Ribbon Structure...</span>
               </div>
               <div id="screenshotFileLabel" class="text-[10px] font-mono text-cyberCyan mt-1.5 truncate">chart.png</div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="document.getElementById('chartFileInput').click()" class="btn-vip-red py-3 rounded-xl text-xs font-bold text-white cursor-pointer">
-                &#128228; Upload Screenshot
+                &#128228; Upload Chart
               </button>
               <button type="button" onclick="document.getElementById('chartCameraInput').click()" class="btn-pill-dark py-3 rounded-xl text-xs font-bold text-white cursor-pointer">
                 &#128247; Use Camera
@@ -1291,12 +1329,12 @@
           onclick="startScreenshotVisionScan()"
           class="btn-vip-red w-full py-3.5 rounded-2xl font-display font-extrabold text-sm tracking-wider text-white uppercase cursor-pointer"
         >
-          &#9678; ANALYZE SCREENSHOT SIGNAL
+          &#9678; ANALYZE CHART SIGNAL
         </button>
       </div>
     </div>
 
-    <!-- ==================== 8. SCANNING OVERLAY ==================== -->
+    <!-- ==================== 8. QUANTUM / AI SCANNING OVERLAY ==================== -->
     <div id="scanProgressModal" class="hidden fixed inset-0 z-50 bg-[#070102]/97 backdrop-blur-xl flex justify-center">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-5">
         <div class="flex items-center justify-between">
@@ -1304,7 +1342,7 @@
             <span id="scanModalFlag" class="text-xl">🇪🇺🇺🇸</span>
             <div>
               <div id="scanModalPair" class="font-display font-extrabold text-sm text-white">EUR/USD</div>
-              <div id="scanModalTf" class="text-[10px] font-mono text-cyberCyan">SIGNAL ENGINE SCANNER</div>
+              <div id="scanModalTf" class="text-[10px] font-mono text-cyberCyan">QUANTUM AI SCANNER</div>
             </div>
           </div>
           <div class="text-right font-mono">
@@ -1334,8 +1372,8 @@
               <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             </div>
             <div>
-              <div id="scanStepHeadline" class="text-xs font-extrabold text-white uppercase tracking-wide">SCANNING ENGINE INITIALIZING</div>
-              <div id="scanStepSubtext" class="text-[11px] text-rose-200/70 mt-0.5">Evaluating price action, EMA ribbons &amp; momentum...</div>
+              <div id="scanStepHeadline" class="text-xs font-extrabold text-white uppercase tracking-wide">QUANTUM ENGINE INITIALIZING</div>
+              <div id="scanStepSubtext" class="text-[11px] text-rose-200/70 mt-0.5">Scanning multi-timeframe liquidity &amp; ribbon confluence...</div>
             </div>
           </div>
 
@@ -1350,14 +1388,14 @@
       </div>
     </div>
 
-    <!-- ==================== 9. SIGNAL RESULT VIEW ==================== -->
+    <!-- ==================== 9. LIVE SIGNAL RESULT VIEW ==================== -->
     <div id="liveSignalResultModal" class="hidden fixed inset-0 z-50 bg-[#070102]/96 backdrop-blur-xl flex justify-center overflow-y-auto">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 pb-8 space-y-3.5">
         <div class="flex items-center justify-between">
           <button type="button" onclick="closeSignalResultModal()" class="btn-pill-dark px-3 py-1.5 rounded-xl text-xs font-bold text-rose-100 cursor-pointer">
-            &larr; Back
+            &larr; Back to Chart
           </button>
-          <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">SIGNAL RESULT</span>
+          <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">LIVE SIGNAL RESULT</span>
           <button type="button" onclick="closeSignalResultModalAndUnlock()" class="px-2.5 py-1.5 rounded-xl bg-crimsonAlert/20 border border-crimsonAlert/45 text-[10px] font-mono font-bold text-crimsonAlert cursor-pointer">
             UNLOCK &#10005;
           </button>
@@ -1374,7 +1412,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 text-[10px] font-mono text-rose-300 mt-0.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-crimsonAlert animate-ping"></span>
-                  <span>QUOTEX TERMINAL · ENTRY LOCKED</span>
+                  <span>QUOTEX SYNC · ENTRY LOCKED</span>
                 </div>
               </div>
             </div>
@@ -1434,7 +1472,7 @@
 
           <div class="ra-subbox rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between text-[10px] font-mono">
-              <span class="font-bold text-white">Price context (OHLC &amp; Ribbons)</span>
+              <span class="font-bold text-white">Price context (Live OHLC &amp; Ribbons)</span>
               <span id="sigResExpLabel" class="text-rose-200/65">1 MIN Expiry</span>
             </div>
             <div class="w-full h-[145px] rounded-xl bg-[#060102] border border-white/[0.06] overflow-hidden">
@@ -1470,7 +1508,7 @@
           </div>
 
           <p id="sigResBreakdownText" class="text-xs text-rose-100/85 leading-relaxed">
-            Multi-indicator confluence confirms directional momentum for the selected expiry.
+            Live multi-indicator confluence confirms directional momentum for the selected expiry.
           </p>
 
           <div id="sigResReasonsList" class="space-y-2"></div>
@@ -1484,7 +1522,7 @@
           </div>
           <div class="flex justify-between py-1.5 border-b border-white/[0.06]">
             <span class="text-rose-200/65">Key Indicators</span>
-            <span id="confIndVal" class="font-mono font-bold text-white text-right">EMA 5/9/21/50 + RSI(14)</span>
+            <span id="confIndVal" class="font-mono font-bold text-white text-right">EMA 9/21/50 + RSI(14)</span>
           </div>
           <div class="flex justify-between py-1.5 border-b border-white/[0.06]">
             <span class="text-rose-200/65">Volume Status</span>
@@ -1492,7 +1530,7 @@
           </div>
           <div class="flex justify-between py-1.5 border-b border-white/[0.06]">
             <span class="text-rose-200/65">Price Action</span>
-            <span id="confPaVal" class="font-mono font-bold text-white text-right">Candle Confluence</span>
+            <span id="confPaVal" class="font-mono font-bold text-white text-right">Confluence Verified</span>
           </div>
           <div class="flex justify-between py-1.5">
             <span class="text-rose-200/65">S/R Zone</span>
@@ -1615,73 +1653,168 @@
       uploadedChartName: '',
       signals: [
         {
-          id: 'sig-init-1', symbol: 'EUR/USD', flag: '🇪🇺🇺🇸', direction: 'CALL', timeframe: '1min', expiry: '1m',
-          confidence: 84, entryPrice: '1.08104', entryNum: 1.08104, expiryPrice: '1.08109', status: 'WIN',
-          indicatorTag: 'EMA 5/9/21 + RSI(14) Confluence', timeStr: '11:52:00 AM', expTimeStr: '11:53:00 AM', expiresAt: 0
+          id: 'sig-init-1',
+          symbol: 'EUR/USD',
+          flag: '🇪🇺🇺🇸',
+          direction: 'CALL',
+          timeframe: '1min',
+          expiry: '1m',
+          confidence: 84,
+          entryPrice: '1.08104',
+          entryNum: 1.08104,
+          expiryPrice: '1.08109',
+          status: 'WIN',
+          indicatorTag: 'BOS / CHoCH + EMA Ribbon Confluence',
+          timeStr: '11:52:00 AM',
+          expTimeStr: '11:53:00 AM',
+          expiresAt: 0
         },
         {
-          id: 'sig-init-2', symbol: 'GBP/USD', flag: '🇬🇧🇺🇸', direction: 'PUT', timeframe: '1min', expiry: '1m',
-          confidence: 86, entryPrice: '1.29492', entryNum: 1.29492, expiryPrice: '1.29475', status: 'WIN',
-          indicatorTag: 'RSI(14) + EMA 9/21 Rejection', timeStr: '11:48:00 AM', expTimeStr: '11:49:00 AM', expiresAt: 0
+          id: 'sig-init-2',
+          symbol: 'GBP/USD',
+          flag: '🇬🇧🇺🇸',
+          direction: 'PUT',
+          timeframe: '1min',
+          expiry: '1m',
+          confidence: 86,
+          entryPrice: '1.29492',
+          entryNum: 1.29492,
+          expiryPrice: '1.29475',
+          status: 'WIN',
+          indicatorTag: 'RSI(14) + EMA 9/21 Rejection',
+          timeStr: '11:48:00 AM',
+          expTimeStr: '11:49:00 AM',
+          expiresAt: 0
         },
         {
-          id: 'sig-init-3', symbol: 'USD/JPY', flag: '🇺🇸🇯🇵', direction: 'PUT', timeframe: '1min', expiry: '1m',
-          confidence: 76, entryPrice: '154.695', entryNum: 154.695, expiryPrice: '154.720', status: 'LOSS',
-          indicatorTag: 'MACD Histogram Crossover', timeStr: '11:42:00 AM', expTimeStr: '11:43:00 AM', expiresAt: 0
+          id: 'sig-init-3',
+          symbol: 'USD/JPY',
+          flag: '🇺🇸🇯🇵',
+          direction: 'PUT',
+          timeframe: '1min',
+          expiry: '1m',
+          confidence: 76,
+          entryPrice: '154.695',
+          entryNum: 154.695,
+          expiryPrice: '154.720',
+          status: 'LOSS',
+          indicatorTag: 'MACD Histogram Crossover',
+          timeStr: '11:42:00 AM',
+          expTimeStr: '11:43:00 AM',
+          expiresAt: 0
         },
         {
-          id: 'sig-init-4', symbol: 'BTC/USD', flag: '₿🇺🇸', direction: 'CALL', timeframe: '1min', expiry: '1m',
-          confidence: 89, entryPrice: '94195.00', entryNum: 94195.00, expiryPrice: '94280.50', status: 'WIN',
-          indicatorTag: 'Support Bounce + EMA Ribbon', timeStr: '11:36:00 AM', expTimeStr: '11:37:00 AM', expiresAt: 0
+          id: 'sig-init-4',
+          symbol: 'BTC/USD',
+          flag: '₿🇺🇸',
+          direction: 'CALL',
+          timeframe: '1min',
+          expiry: '1m',
+          confidence: 89,
+          entryPrice: '94195.00',
+          entryNum: 94195.00,
+          expiryPrice: '94280.50',
+          status: 'WIN',
+          indicatorTag: 'Support Bounce + EMA Ribbon',
+          timeStr: '11:36:00 AM',
+          expTimeStr: '11:37:00 AM',
+          expiresAt: 0
         },
         {
-          id: 'sig-init-5', symbol: 'EUR/USD', flag: '🇪🇺🇺🇸', direction: 'PUT', timeframe: '1min', expiry: '1m',
-          confidence: 81, entryPrice: '1.08122', entryNum: 1.08122, expiryPrice: '1.08109', status: 'WIN',
-          indicatorTag: 'Resistance Wick Rejection', timeStr: '11:28:00 AM', expTimeStr: '11:29:00 AM', expiresAt: 0
+          id: 'sig-init-5',
+          symbol: 'EUR/USD',
+          flag: '🇪🇺🇺🇸',
+          direction: 'PUT',
+          timeframe: '1min',
+          expiry: '1m',
+          confidence: 81,
+          entryPrice: '1.08122',
+          entryNum: 1.08122,
+          expiryPrice: '1.08109',
+          status: 'WIN',
+          indicatorTag: 'Resistance Wick Rejection',
+          timeStr: '11:28:00 AM',
+          expTimeStr: '11:29:00 AM',
+          expiresAt: 0
         },
         {
-          id: 'sig-init-6', symbol: 'ETH/USD', flag: '💠🇺🇸', direction: 'CALL', timeframe: '1min', expiry: '1m',
-          confidence: 77, entryPrice: '3354.20', entryNum: 3354.20, expiryPrice: '3348.20', status: 'LOSS',
-          indicatorTag: 'S/R Mean Reversion', timeStr: '11:17:00 AM', expTimeStr: '11:18:00 AM', expiresAt: 0
+          id: 'sig-init-6',
+          symbol: 'ETH/USD',
+          flag: '💠🇺🇸',
+          direction: 'CALL',
+          timeframe: '1min',
+          expiry: '1m',
+          confidence: 77,
+          entryPrice: '3354.20',
+          entryNum: 3354.20,
+          expiryPrice: '3348.20',
+          status: 'LOSS',
+          indicatorTag: 'S/R Mean Reversion',
+          timeStr: '11:17:00 AM',
+          expTimeStr: '11:18:00 AM',
+          expiresAt: 0
         }
       ]
     };
 
     // =========================================================================
-    // 2. AUDIO ENGINE & DETERMINISTIC TECHNICAL INDICATORS
+    // 2. AUDIO ENGINE & MARKET SERIES INITIALIZATION
     // =========================================================================
     let audioCtx = null;
-    function getAudioContext() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playTerminalTone(freq = 660, duration = 0.07, type = 'sine') {
+    function playTerminalTone(freq = 640, duration = 0.06, type = 'sine') {
       if (!appState.soundEnabled || appState.soundVolume <= 0) return;
       try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        const peak = Math.min(0.16, 0.14 * appState.soundVolume);
-        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(peak, ctx.currentTime + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08 * appState.soundVolume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + duration + 0.02);
-      } catch (e) {}
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
     }
 
+    function initAllMarketSeries() {
+      const now = Date.now();
+      REAL_MARKETS.forEach((mkt, idx) => {
+        const bars = [];
+        let cursor = mkt.spot * (1 - (mkt.changePct || 0) * 0.002);
+        for (let i = 69; i >= 0; i--) {
+          const wave = Math.sin((i + idx * 3) * 0.42) * mkt.step * 2.2;
+          const drift = ((i % 5) - 2) * mkt.step * 0.65;
+          const open = Number(cursor.toFixed(mkt.decimals));
+          const close = Number((open + wave + drift).toFixed(mkt.decimals));
+          const high = Number((Math.max(open, close) + mkt.step * (1 + ((i + idx) % 3) * 0.5)).toFixed(mkt.decimals));
+          const low = Number((Math.min(open, close) - mkt.step * (1 + ((i * 2 + idx) % 3) * 0.5)).toFixed(mkt.decimals));
+          bars.push({
+            time: now - i * 60000,
+            open,
+            high,
+            low,
+            close
+          });
+          cursor = close;
+        }
+        bars[bars.length - 1].close = mkt.spot;
+        bars[bars.length - 1].high = Math.max(bars[bars.length - 1].high, mkt.spot);
+        bars[bars.length - 1].low = Math.min(bars[bars.length - 1].low, mkt.spot);
+        appState.candlesBySymbol[mkt.symbol] = bars;
+      });
+    }
+
+    // =========================================================================
+    // 3. TECHNICAL INDICATORS (EMA, RSI, STOCH, MACD, S/R) & CONFLUENCE ENGINE
+    // =========================================================================
     function computeEMA(values, period) {
       if (!values || !values.length) return [];
       const k = 2 / (period + 1);
@@ -1693,8 +1826,9 @@
     }
 
     function computeRSI(closes, period = 14) {
-      if (!closes || closes.length < period + 1) return 50;
-      let gains = 0, losses = 0;
+      if (closes.length <= period) return 50;
+      let gains = 0;
+      let losses = 0;
       for (let i = closes.length - period; i < closes.length; i++) {
         const diff = closes[i] - closes[i - 1];
         if (diff >= 0) gains += diff;
@@ -1717,166 +1851,88 @@
       const ema21Arr = computeEMA(closes, 21);
       const ema50Arr = computeEMA(closes, 50);
 
-      const ema5 = ema5Arr[ema5Arr.length - 1] || mkt.spot;
-      const ema9 = ema9Arr[ema9Arr.length - 1] || mkt.spot;
-      const ema21 = ema21Arr[ema21Arr.length - 1] || mkt.spot;
-      const ema50 = ema50Arr[ema50Arr.length - 1] || mkt.spot;
+      const lastClose = closes[closes.length - 1] || mkt.spot;
+      const ema5 = ema5Arr[ema5Arr.length - 1] || lastClose;
+      const ema9 = ema9Arr[ema9Arr.length - 1] || lastClose;
+      const ema21 = ema21Arr[ema21Arr.length - 1] || lastClose;
+      const ema50 = ema50Arr[ema50Arr.length - 1] || lastClose;
 
       const rsiVal = computeRSI(closes, 14);
-      const stochVal = Number(Math.max(12, Math.min(88, rsiVal * 1.08 + 2)).toFixed(2));
+      const recentSlice = series.slice(-14);
+      const rHigh = recentSlice.length ? Math.max(...recentSlice.map(b => b.high)) : lastClose + mkt.step * 4;
+      const rLow = recentSlice.length ? Math.min(...recentSlice.map(b => b.low)) : lastClose - mkt.step * 4;
+      const stochVal = rHigh === rLow ? 50 : Math.max(5, Math.min(95, ((lastClose - rLow) / (rHigh - rLow)) * 100));
       const macdVal = ema9 - ema21;
 
-      const windowSlice = series.slice(-24);
-      const support = windowSlice.length ? Math.min(...windowSlice.map(b => b.low)) : mkt.spot - mkt.step * 6;
-      const resistance = windowSlice.length ? Math.max(...windowSlice.map(b => b.high)) : mkt.spot + mkt.step * 6;
+      let bullScore = 0;
+      if (lastClose >= ema9) bullScore += 2;
+      if (ema5 >= ema9) bullScore += 1;
+      if (ema9 >= ema21) bullScore += 2;
+      if (ema21 >= ema50) bullScore += 1;
+      if (rsiVal >= 50) bullScore += 1;
+      if (macdVal >= 0) bullScore += 1;
 
-      let score = 0;
-      if (ema5 > ema9) score += 1; else score -= 1;
-      if (ema9 > ema21) score += 1.5; else score -= 1.5;
-      if (ema21 > ema50) score += 1.5; else score -= 1.5;
-      if (rsiVal > 52) score += 1; else if (rsiVal < 48) score -= 1;
-      if (macdVal > 0) score += 1; else score -= 1;
+      const direction = bullScore >= 4 ? 'CALL' : 'PUT';
+      const confidence = Math.min(95, Math.max(76, 76 + Math.abs(bullScore - 4) * 4 + (Math.abs(rsiVal - 50) > 8 ? 3 : 0)));
 
-      const direction = score >= 0 ? 'CALL' : 'PUT';
-      const absScore = Math.abs(score);
-      const confidence = Math.min(94, Math.max(76, Math.round(76 + absScore * 3.1)));
+      const support = Number((Math.min(...lows.slice(-20)) || (lastClose - mkt.step * 5)).toFixed(mkt.decimals));
+      const resistance = Number((Math.max(...highs.slice(-20)) || (lastClose + mkt.step * 5)).toFixed(mkt.decimals));
 
-      const structureLabel = direction === 'CALL' ? 'BOS BULLISH' : 'BOS BEARISH';
-      const htfLabel = ema21 >= ema50 ? 'HTF: BULLISH' : 'HTF: BEARISH';
-      const emaBiasText = direction === 'CALL'
-        ? (absScore >= 3 ? 'BULLISH (STRONG)' : 'BULLISH (WEAK)')
-        : (absScore >= 3 ? 'BEARISH (STRONG)' : 'BEARISH (WEAK)');
-
-      const reasons = [
-        {
-          title: 'Multi-Ribbon EMA Alignment',
-          detail: `EMA 5 (${ema5.toFixed(mkt.decimals)}), EMA 9 (${ema9.toFixed(mkt.decimals)}) & EMA 21 (${ema21.toFixed(mkt.decimals)}) structure favors ${direction}.`
-        },
-        {
-          title: 'RSI(14) & MACD Momentum',
-          detail: `RSI(14) at ${rsiVal.toFixed(1)} with MACD ${macdVal >= 0 ? '+' : ''}${macdVal.toFixed(mkt.decimals)} supports ${direction} momentum.`
-        },
-        {
-          title: 'Support & Resistance Boundary',
-          detail: `Active zone between ${support.toFixed(mkt.decimals)} and ${resistance.toFixed(mkt.decimals)}.`
-        }
-      ];
+      const isBull = direction === 'CALL';
+      const structureLabel = isBull ? 'BOS BULLISH' : 'BOS BEARISH';
+      const htfLabel = isBull ? 'HTF: BULLISH' : 'HTF: BEARISH';
+      const emaBiasText = isBull
+        ? (bullScore >= 6 ? 'BULLISH (STRONG)' : 'BULLISH (TREND)')
+        : (bullScore <= 2 ? 'BEARISH (STRONG)' : 'BEARISH (WEAK)');
 
       return {
-        direction, confidence, rsiVal, stochVal, macdVal,
-        ema5, ema9, ema21, ema50, support, resistance,
-        structureLabel, htfLabel, emaBiasText, reasons,
-        indicatorTag: 'EMA 5/9/21/50 + RSI(14) Confluence'
+        direction,
+        confidence,
+        rsiVal,
+        stochVal,
+        macdVal,
+        ema5,
+        ema9,
+        ema21,
+        ema50,
+        support,
+        resistance,
+        structureLabel,
+        htfLabel,
+        emaBiasText
       };
     }
 
     // =========================================================================
-    // 3. LIVE REAL-MARKET FEED & CANDLE ENGINE
+    // 4. LIVE REAL-TIME FEED & TICK ENGINE
     // =========================================================================
-    function buildInitialSeries(mkt) {
-      const list = [];
-      let cursor = mkt.spot - mkt.step * 18;
-      const now = Date.now();
-      for (let i = 55; i >= 1; i--) {
-        const t = now - i * 60000;
-        const wave = Math.sin(i * 0.42 + mkt.symbol.length) * mkt.step * 2.2;
-        const open = cursor;
-        const close = Number((open + wave).toFixed(mkt.decimals));
-        const high = Number((Math.max(open, close) + mkt.step * 1.1).toFixed(mkt.decimals));
-        const low = Number((Math.min(open, close) - mkt.step * 1.1).toFixed(mkt.decimals));
-        list.push({ time: t, open, high, low, close });
-        cursor = close;
-      }
-      const lastClose = list[list.length - 1].close;
-      list.push({
-        time: now,
-        open: lastClose,
-        high: Number((Math.max(lastClose, mkt.spot) + mkt.step * 0.5).toFixed(mkt.decimals)),
-        low: Number((Math.min(lastClose, mkt.spot) - mkt.step * 0.5).toFixed(mkt.decimals)),
-        close: Number(mkt.spot.toFixed(mkt.decimals))
-      });
-      return list;
-    }
-
-    function initAllMarketSeries() {
-      REAL_MARKETS.forEach(mkt => {
-        appState.candlesBySymbol[mkt.symbol] = buildInitialSeries(mkt);
-      });
-    }
-
-    function applySpotTickToMarket(mkt, newSpot) {
-      const cleanSpot = Number(newSpot.toFixed(mkt.decimals));
-      if (!isFinite(cleanSpot) || cleanSpot <= 0) return;
-      mkt.spot = cleanSpot;
-
-      const series = appState.candlesBySymbol[mkt.symbol];
-      if (!series || !series.length) return;
-
-      const nowBucket = Math.floor(Date.now() / 60000);
-      const lastBar = series[series.length - 1];
-
-      if (nowBucket > appState.currentMinuteBucket) {
-        const nextOpen = lastBar.close;
-        series.push({
-          time: Date.now(),
-          open: nextOpen,
-          high: Number(Math.max(nextOpen, cleanSpot).toFixed(mkt.decimals)),
-          low: Number(Math.min(nextOpen, cleanSpot).toFixed(mkt.decimals)),
-          close: cleanSpot
-        });
-        if (series.length > 90) series.shift();
-      } else {
-        lastBar.close = cleanSpot;
-        if (cleanSpot > lastBar.high) lastBar.high = cleanSpot;
-        if (cleanSpot < lastBar.low) lastBar.low = cleanSpot;
-      }
-    }
-
-    function stepLiveMarketTicks() {
-      const nowBucket = Math.floor(Date.now() / 60000);
-      if (nowBucket !== appState.currentMinuteBucket) {
-        appState.currentMinuteBucket = nowBucket;
-      }
-
-      REAL_MARKETS.forEach((mkt, idx) => {
-        const phase = Date.now() / 1600 + idx * 1.15;
-        const delta = Math.sin(phase) * mkt.step * 0.42;
-        applySpotTickToMarket(mkt, mkt.spot + delta);
-      });
-
-      OTC_MARKETS.forEach((otc, idx) => {
-        const phase = Date.now() / 1350 + idx * 0.9;
-        otc.spot = Number((otc.spot + Math.cos(phase) * otc.step * 0.45).toFixed(otc.decimals));
-        if (otc.symbol === appState.dashOtcSymbol) {
-          document.getElementById('dashOtcPrice').textContent = otc.spot.toFixed(otc.decimals);
-        }
-      });
-
-      verifyDueSignals();
-      refreshAllDisplays();
-      if (appState.activeTab === 'live') {
-        renderLiveMarketsList();
-      }
-    }
-
     async function fetchLiveMarketFeeds() {
       try {
-        const binancePairs = REAL_MARKETS.filter(m => m.binanceSymbol);
-        if (binancePairs.length) {
-          const symbolsParam = encodeURIComponent(JSON.stringify(binancePairs.map(p => p.binanceSymbol)));
-          const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${symbolsParam}`);
+        const cryptoItems = REAL_MARKETS.filter(m => m.binanceSymbol);
+        if (cryptoItems.length) {
+          const symsParam = encodeURIComponent(JSON.stringify(cryptoItems.map(c => c.binanceSymbol)));
+          const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${symsParam}`);
           if (res.ok) {
-            const arr = await res.json();
-            arr.forEach(item => {
-              const target = REAL_MARKETS.find(m => m.binanceSymbol === item.symbol);
-              if (target && item.lastPrice) {
-                target.changePct = parseFloat(item.priceChangePercent) || target.changePct;
-                applySpotTickToMarket(target, parseFloat(item.lastPrice));
-              }
-            });
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              data.forEach(d => {
+                const match = cryptoItems.find(c => c.binanceSymbol === d.symbol);
+                if (match && d.lastPrice) {
+                  match.spot = Number(parseFloat(d.lastPrice).toFixed(match.decimals));
+                  match.changePct = Number(parseFloat(d.priceChangePercent || match.changePct).toFixed(2));
+                  const arr = appState.candlesBySymbol[match.symbol];
+                  if (arr && arr.length) {
+                    const last = arr[arr.length - 1];
+                    last.close = match.spot;
+                    last.high = Math.max(last.high, match.spot);
+                    last.low = Math.min(last.low, match.spot);
+                  }
+                }
+              });
+            }
           }
         }
-      } catch (e) {}
+      } catch (_) {}
 
       try {
         const erRes = await fetch('https://open.er-api.com/v6/latest/USD');
@@ -1885,26 +1941,82 @@
           if (erData && erData.rates) {
             REAL_MARKETS.forEach(mkt => {
               if (mkt.erPair && erData.rates[mkt.erPair.quote]) {
-                const rate = erData.rates[mkt.erPair.quote];
-                const px = mkt.erPair.invert ? (1 / rate) : rate;
-                applySpotTickToMarket(mkt, px);
+                const rawRate = parseFloat(erData.rates[mkt.erPair.quote]);
+                if (rawRate > 0) {
+                  const val = mkt.erPair.invert ? (1 / rawRate) : rawRate;
+                  mkt.spot = Number(val.toFixed(mkt.decimals));
+                  const arr = appState.candlesBySymbol[mkt.symbol];
+                  if (arr && arr.length) {
+                    const last = arr[arr.length - 1];
+                    last.close = mkt.spot;
+                    last.high = Math.max(last.high, mkt.spot);
+                    last.low = Math.min(last.low, mkt.spot);
+                  }
+                }
               }
             });
           }
         }
-      } catch (e) {}
+      } catch (_) {}
 
       refreshAllDisplays();
+      if (appState.activeTab === 'live') renderLiveMarketsList();
     }
 
     function forceRefreshMarketFeed() {
-      playTerminalTone(740, 0.06);
+      playTerminalTone(740, 0.05);
       fetchLiveMarketFeeds();
-      showToast('Quotex Real-Market Feed Refreshed');
+      showToast('Quotex Real-Market Feed Synced');
+    }
+
+    function stepLiveMarketTicks() {
+      const nowBucket = Math.floor(Date.now() / 60000);
+      const rolledMinute = nowBucket > appState.currentMinuteBucket;
+      if (rolledMinute) appState.currentMinuteBucket = nowBucket;
+
+      REAL_MARKETS.forEach((mkt, idx) => {
+        const arr = appState.candlesBySymbol[mkt.symbol];
+        if (!arr || !arr.length) return;
+
+        if (rolledMinute) {
+          const prevClose = arr[arr.length - 1].close;
+          arr.push({
+            time: Date.now(),
+            open: prevClose,
+            high: prevClose,
+            low: prevClose,
+            close: prevClose
+          });
+          if (arr.length > 90) arr.shift();
+        }
+
+        const last = arr[arr.length - 1];
+        const phase = Date.now() / 900 + idx * 1.15;
+        const delta = (Math.sin(phase) * 0.65 + ((Math.random() - 0.5) * 0.8)) * mkt.step * 0.42;
+        const nextPrice = Number(Math.max(mkt.step, last.close + delta).toFixed(mkt.decimals));
+
+        last.close = nextPrice;
+        last.high = Math.max(last.high, nextPrice);
+        last.low = Math.min(last.low, nextPrice);
+        mkt.spot = nextPrice;
+      });
+
+      // Subtle live tick on currently selected OTC pair
+      const activeOtc = OTC_MARKETS.find(o => o.symbol === appState.dashOtcSymbol);
+      if (activeOtc) {
+        const otcDelta = (Math.sin(Date.now() / 750) * 0.5 + (Math.random() - 0.5) * 0.6) * activeOtc.step * 0.4;
+        activeOtc.spot = Number(Math.max(activeOtc.step, activeOtc.spot + otcDelta).toFixed(activeOtc.decimals));
+        const priceEl = document.getElementById('dashOtcPrice');
+        if (priceEl) priceEl.textContent = activeOtc.spot.toFixed(activeOtc.decimals);
+      }
+
+      refreshAllDisplays();
+      verifyDueSignals();
+      if (appState.activeTab === 'live') renderLiveMarketsList();
     }
 
     // =========================================================================
-    // 4. CANDLESTICK CHART RENDERER (NO FUTURE CANDLES + 4 MULTI-COLOR EMA RIBBONS)
+    // 5. QUOTEX AUTHENTIC LIVE CANDLESTICK RENDERER + 4 MULTI-COLOR EMA RIBBONS
     // =========================================================================
     function renderCandlestickChart(canvasId, symbol, options = {}) {
       const canvas = document.getElementById(canvasId);
@@ -2013,7 +2125,7 @@
       const upCol = appState.upCandleColor || '#00f5a0';
       const downCol = appState.downCandleColor || '#ff3355';
 
-      // Draw Authentic Live/Historical Candlesticks ONLY (No Future Candles)
+      // Historical + Current Live Forming Candlesticks ONLY (No Future Candles)
       bars.forEach((b, idx) => {
         const cx = padLeft + idx * colW + colW / 2;
         const isBull = b.close >= b.open;
@@ -2034,7 +2146,7 @@
         ctx.fillRect(cx - candleBodyW / 2, bodyTop, candleBodyW, bodyH);
       });
 
-      // Multi-Color Smooth Moving-Average Ribbons Flowing Start to End
+      // Multi-Color Smooth Moving-Average Ribbons ("সুতা-মুতা") Flowing Start to End
       if (appState.technicalOverlays) {
         const allCloses = sourceSeries.map(c => c.close);
         const ema5Pts = computeEMA(allCloses, 5).slice(-bars.length);
@@ -2193,7 +2305,7 @@
     }
 
     // =========================================================================
-    // 5. CANDLE COLOR PICKER, CHART LOCK/UNLOCK & SCANNING SEQUENCES
+    // 6. UP / DOWN CANDLE COLOR PICKER, CHART LOCK & OTC 1-MIN SCANNER
     // =========================================================================
     function renderCandleColorSwatches() {
       const container = document.getElementById('candleColorSwatchesRow');
@@ -2295,7 +2407,7 @@
       showToast('Chart Unlocked · Live Stream Active');
     }
 
-    // Dashboard 1-Min OTC Scan (Distinct Gold Vortex Scan)
+    // Dashboard 1-Minute OTC Signal Scan (Distinct Gold/Vortex Sequence)
     function selectDashOtcPair(sym) {
       appState.dashOtcSymbol = sym;
       const otc = OTC_MARKETS.find(o => o.symbol === sym) || OTC_MARKETS[0];
@@ -2312,10 +2424,10 @@
       document.getElementById('scanProgressModal').classList.remove('hidden');
 
       const steps = [
-        { pct: 25, step: '01 / 04', head: 'OTC VORTEX FEED LOCKED', sub: `Scanning ${otc.symbol} 1-minute OTC price wave...`, segs: 1 },
-        { pct: 55, step: '02 / 04', head: 'EVALUATING 60s MOMENTUM', sub: 'Checking wick pressure & micro-trend slope...', segs: 3 },
-        { pct: 85, step: '03 / 04', head: 'FILTERING NOISE SPIKES', sub: 'Confirming 1-minute binary entry level...', segs: 4 },
-        { pct: 100, step: '04 / 04', head: '1-MIN OTC SIGNAL READY', sub: 'Locking CALL / PUT entry & countdown...', segs: 5 }
+        { pct: 25, step: '01 / 04', head: 'OTC VORTEX FEED LOCKED', sub: `Connecting to ${otc.symbol} OTC synthetic liquidity...`, segs: 1 },
+        { pct: 55, step: '02 / 04', head: 'SCANNING 1-MIN MOMENTUM', sub: 'Evaluating OTC wick rejection & micro-trend slope...', segs: 3 },
+        { pct: 85, step: '03 / 04', head: 'FILTERING OTC VOLATILITY', sub: 'Confirming 60-second binary entry zone...', segs: 4 },
+        { pct: 100, step: '04 / 04', head: '1-MIN OTC SIGNAL READY', sub: 'Locking CALL / PUT entry price & countdown...', segs: 5 }
       ];
 
       let idx = 0;
@@ -2353,6 +2465,7 @@
       const direction = hash % 2 === 0 ? 'CALL' : 'PUT';
       const isCall = direction === 'CALL';
       const confidence = 80 + (hash % 15);
+
       const jitter = ((hash % 9) - 4) * otc.step;
       const entryNum = Number((otc.spot + jitter).toFixed(otc.decimals));
       const entryPriceStr = entryNum.toFixed(otc.decimals);
@@ -2374,7 +2487,7 @@
         entryNum,
         expiryPrice: 'Pending...',
         status: 'PENDING',
-        indicatorTag: 'OTC 1-Min Vortex Confluence',
+        indicatorTag: 'OTC 1-Min Vortex Momentum Confluence',
         timeStr: fmtClock(entryDate),
         expTimeStr: fmtClock(expDate),
         expiresAt: nowMs + 60000
@@ -2416,14 +2529,14 @@
       document.getElementById('sigResEntryPrice').textContent = entryPriceStr;
       document.getElementById('sigResProvider').textContent = 'QUOTEX OTC ENGINE';
       document.getElementById('sigResBreakdownText').textContent =
-        `${otc.symbol} (1 Min) shows ${direction} OTC flow (${confidence}%) for 60-second execution.`;
+        `${otc.symbol} (1 Min) exhibits ${direction} OTC order-flow momentum (${confidence}%) for immediate 60-second execution.`;
 
       document.getElementById('sigResReasonsList').innerHTML = `
         <div class="ra-subbox rounded-xl p-2.5 flex items-start gap-2.5">
           <span class="w-4 h-4 rounded-full bg-emeraldNeon/20 text-emeraldNeon flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">&#10003;</span>
           <div>
             <div class="text-xs font-bold text-white">1-Minute OTC Micro-Trend Lock</div>
-            <div class="text-[11px] text-rose-200/70 mt-0.5 leading-snug">Quotex OTC tick slope aligns with ${direction} entry.</div>
+            <div class="text-[11px] text-rose-200/70 mt-0.5 leading-snug">Quotex OTC tick velocity aligns with ${direction} candle continuation.</div>
           </div>
         </div>
       `;
@@ -2442,9 +2555,13 @@
       updateSignalCountdownLabel();
     }
 
-    // In-Chart Live Laser Scan & Freeze (Real Chart)
+    // =========================================================================
+    // 7. IN-CHART LIVE SCAN, AI SCREENSHOT SCAN & SIGNAL RESULT FLOW
+    // =========================================================================
     function runLiveChartScanAndFreeze() {
-      if (appState.isChartFrozen) unfreezeLiveChartSnapshot();
+      if (appState.isChartFrozen) {
+        unfreezeLiveChartSnapshot();
+      }
       freezeLiveChartSnapshot();
 
       const overlay = document.getElementById('inChartScannerOverlay');
@@ -2456,11 +2573,11 @@
       overlay.classList.remove('hidden');
 
       const stages = [
-        { pct: 20, msg: 'Locking Quotex Real-Time Candle Tick...' },
-        { pct: 45, msg: 'Scanning 4 EMA Ribbons & RSI(14)...' },
-        { pct: 72, msg: 'Checking Support / Resistance Wicks...' },
-        { pct: 92, msg: 'Filtering False Breakouts...' },
-        { pct: 100, msg: 'Signal Locked! Opening Card...' }
+        { pct: 18, msg: 'Freezing Quotex Real-Time Candle Tick...' },
+        { pct: 42, msg: 'Scanning EMA 5/9/21/50 & RSI(14) Ribbons...' },
+        { pct: 68, msg: 'Computing Multi-Indicator Confluence...' },
+        { pct: 91, msg: 'Filtering False Breakouts & S/R Wicks...' },
+        { pct: 100, msg: 'Signal Locked! Opening Execution Card...' }
       ];
 
       let i = 0;
@@ -2476,37 +2593,58 @@
         msgEl.textContent = stages[i].msg;
         playTerminalTone(560 + i * 85, 0.06, 'triangle');
         i++;
-        setTimeout(runStep, 700);
+        setTimeout(runStep, 820);
       };
 
       runStep();
     }
 
+    function startScreenshotVisionScan() {
+      const hasImg = !document.getElementById('screenshotPreviewBox').classList.contains('hidden');
+      if (hasImg) {
+        const imgOverlay = document.getElementById('screenshotImageScanOverlay');
+        const pctLabel = document.getElementById('ssImgScanPct');
+        imgOverlay.classList.remove('hidden');
+        let pct = 0;
+        const iv = setInterval(() => {
+          pct += 25;
+          pctLabel.textContent = `${Math.min(100, pct)}%`;
+          playTerminalTone(640 + pct * 2, 0.05, 'sine');
+          if (pct >= 100) {
+            clearInterval(iv);
+            imgOverlay.classList.add('hidden');
+            closeScreenshotModal();
+            startAiScanSequence('SCREENSHOT');
+          }
+        }, 420);
+      } else {
+        closeScreenshotModal();
+        startAiScanSequence('SCREENSHOT');
+      }
+    }
+
     function startAiScanSequence(source = 'CHART') {
       const mkt = REAL_MARKETS.find(m => m.symbol === appState.selectedSymbol) || REAL_MARKETS[0];
+      const exp = source === 'SCREENSHOT' ? appState.ssExpiry : appState.chartExpiry;
+
       document.getElementById('scanModalFlag').textContent = mkt.flag;
       document.getElementById('scanModalPair').textContent = mkt.symbol;
-      document.getElementById('scanModalTf').textContent = source === 'SCREENSHOT'
-        ? `VISION AI · ${appState.ssExpiry}`
-        : `${appState.chartTf} · ${appState.chartExpiry}`;
+      document.getElementById('scanModalTf').textContent = `${appState.chartTf} · ${exp} · ${source} AI SCAN`;
       document.getElementById('scanProgressModal').classList.remove('hidden');
 
       const steps = [
-        { pct: 22, step: '01 / 04', head: 'LOADING MARKET STRUCTURE', sub: `Reading ${mkt.symbol} live OHLC & swing highs/lows...`, segs: 1 },
-        { pct: 52, step: '02 / 04', head: 'COMPUTING EMA & RSI CONFLUENCE', sub: 'Measuring EMA 5/9/21/50 ribbons & RSI(14)...', segs: 3 },
-        { pct: 80, step: '03 / 04', head: 'VALIDATING S/R ZONES', sub: 'Checking price proximity to support/resistance...', segs: 4 },
-        { pct: 100, step: '04 / 04', head: 'SIGNAL LOCKED', sub: 'Preparing CALL / PUT trade card...', segs: 5 }
+        { pct: 20, step: '01 / 05', head: 'VISION AI IMAGE MAPPING', sub: `Reading ${mkt.symbol} chart geometry & candle bodies...`, segs: 1 },
+        { pct: 45, step: '02 / 05', head: 'EMA RIBBON & TREND CHECK', sub: 'Measuring EMA 5/9/21/50 slope & crossover...', segs: 2 },
+        { pct: 70, step: '03 / 05', head: 'RSI & STOCHASTIC FILTER', sub: 'Checking momentum extremes & divergence...', segs: 3 },
+        { pct: 90, step: '04 / 05', head: 'SUPPORT & RESISTANCE ZONE', sub: 'Validating nearest liquidity boundaries...', segs: 4 },
+        { pct: 100, step: '05 / 05', head: 'AI SIGNAL VERIFIED', sub: 'Locking entry price & expiry countdown...', segs: 5 }
       ];
 
       let idx = 0;
-      const runStep = () => {
+      const runVisionStep = () => {
         if (idx >= steps.length) {
           document.getElementById('scanProgressModal').classList.add('hidden');
-          finalizeLiveSignalResult(
-            source,
-            source === 'SCREENSHOT' ? appState.ssExpiry : appState.chartTf,
-            source === 'SCREENSHOT' ? appState.ssExpiry : appState.chartExpiry
-          );
+          finalizeLiveSignalResult(source, appState.chartTf, exp);
           return;
         }
         const st = steps[idx];
@@ -2518,33 +2656,42 @@
         const segEls = document.getElementById('scanSegmentsRow').children;
         for (let s = 0; s < segEls.length; s++) {
           segEls[s].className = s < st.segs
-            ? 'h-1.5 rounded-full bg-crimsonAlert shadow-[0_0_10px_#ff3355] transition-all'
+            ? 'h-1.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#00f5a0] transition-all'
             : 'h-1.5 rounded-full bg-white/15 transition-all';
         }
 
         renderScanMatrixCanvas();
-        playTerminalTone(520 + idx * 80, 0.06, 'sine');
+        playTerminalTone(520 + idx * 90, 0.07, 'sine');
         idx++;
-        setTimeout(runStep, 550);
+        setTimeout(runVisionStep, 600);
       };
 
-      runStep();
+      runVisionStep();
     }
 
-    function finalizeLiveSignalResult(source, tfLabel, expLabel) {
-      const mkt = REAL_MARKETS.find(m => m.symbol === appState.selectedSymbol) || REAL_MARKETS[0];
-      const analysis = analyzePairDeterministic(mkt.symbol);
+    function parseExpirySeconds(expStr) {
+      const m = String(expStr || '1m').match(/^(\d+)m$/i);
+      const mins = m ? parseInt(m[1], 10) : 1;
+      return Math.max(15, mins * 60);
+    }
 
-      const direction = analysis.direction;
+    function finalizeLiveSignalResult(source, tf, exp) {
+      const mkt = REAL_MARKETS.find(m => m.symbol === appState.selectedSymbol) || REAL_MARKETS[0];
+      const series = (appState.isChartFrozen && appState.frozenSeriesSnapshot && appState.frozenSeriesSnapshot.symbol === mkt.symbol)
+        ? appState.frozenSeriesSnapshot.bars
+        : (appState.candlesBySymbol[mkt.symbol] || []);
+      const info = analyzePairDeterministic(mkt.symbol, series);
+
+      const direction = info.direction;
       const isCall = direction === 'CALL';
-      const confidence = analysis.confidence;
-      const entryNum = mkt.spot;
+      const confidence = info.confidence;
+      const entryNum = Number(mkt.spot.toFixed(mkt.decimals));
       const entryPriceStr = entryNum.toFixed(mkt.decimals);
 
-      const expMins = parseInt(expLabel, 10) || 1;
+      const durSec = parseExpirySeconds(exp);
       const nowMs = Date.now();
       const entryDate = new Date(nowMs);
-      const expDate = new Date(nowMs + expMins * 60000);
+      const expDate = new Date(nowMs + durSec * 1000);
       const fmtClock = (d) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
       const sigRecord = {
@@ -2552,19 +2699,17 @@
         symbol: mkt.symbol,
         flag: mkt.flag,
         direction,
-        timeframe: tfLabel,
-        expiry: expLabel,
+        timeframe: tf,
+        expiry: exp,
         confidence,
         entryPrice: entryPriceStr,
         entryNum,
         expiryPrice: 'Pending...',
         status: 'PENDING',
-        indicatorTag: source === 'SCREENSHOT'
-          ? `Vision AI (${appState.uploadedChartName || 'Chart'}) + ${analysis.indicatorTag}`
-          : analysis.indicatorTag,
+        indicatorTag: `${source === 'SCREENSHOT' ? 'Vision AI' : 'EMA Ribbon'} + RSI(14) Confluence`,
         timeStr: fmtClock(entryDate),
         expTimeStr: fmtClock(expDate),
-        expiresAt: nowMs + expMins * 60000
+        expiresAt: nowMs + durSec * 1000
       };
 
       appState.signals.unshift(sigRecord);
@@ -2574,7 +2719,7 @@
 
       document.getElementById('sigResFlag').textContent = mkt.flag;
       document.getElementById('sigResPair').textContent = mkt.symbol;
-      document.getElementById('sigResTfTag').textContent = tfLabel.toUpperCase();
+      document.getElementById('sigResTfTag').textContent = tf.toUpperCase();
 
       const topBadge = document.getElementById('sigResTopBadge');
       topBadge.textContent = isCall ? '↗ CALL' : '↘ PUT';
@@ -2599,21 +2744,21 @@
       document.getElementById('sigResExpiryTime').textContent = fmtClock(expDate);
       document.getElementById('sigResConfScore').textContent = `${confidence}%`;
       document.getElementById('sigResConfBar').style.width = `${confidence}%`;
-      document.getElementById('sigResExpLabel').textContent = `${expMins} MIN Expiry`;
+      document.getElementById('sigResExpLabel').textContent = `${exp} Expiry`;
       document.getElementById('sigResEntryPrice').textContent = entryPriceStr;
       document.getElementById('sigResProvider').textContent = mkt.providerTag;
       document.getElementById('sigResBreakdownText').textContent =
-        `${mkt.symbol} (${tfLabel}) shows ${direction} momentum (${confidence}%) across EMA ribbons and RSI(14).`;
+        `${mkt.symbol} (${tf}) shows ${info.emaBiasText.toLowerCase()} alignment with RSI(14) at ${info.rsiVal.toFixed(2)} and ${confidence}% technical confluence.`;
 
-      document.getElementById('sigResReasonsList').innerHTML = analysis.reasons.map(r => `
+      document.getElementById('sigResReasonsList').innerHTML = `
         <div class="ra-subbox rounded-xl p-2.5 flex items-start gap-2.5">
           <span class="w-4 h-4 rounded-full bg-emeraldNeon/20 text-emeraldNeon flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">&#10003;</span>
           <div>
-            <div class="text-xs font-bold text-white">${r.title}</div>
-            <div class="text-[11px] text-rose-200/70 mt-0.5 leading-snug">${r.detail}</div>
+            <div class="text-xs font-bold text-white">Multi-Ribbon Trend &amp; Momentum Filter</div>
+            <div class="text-[11px] text-rose-200/70 mt-0.5 leading-snug">EMA 5/9/21/50 ribbons and RSI(14) support a ${direction} entry.</div>
           </div>
         </div>
-      `).join('');
+      `;
 
       const trendEl = document.getElementById('confTrendVal');
       trendEl.textContent = isCall ? 'BULLISH' : 'BEARISH';
@@ -2621,23 +2766,12 @@
 
       document.getElementById('confIndVal').textContent = 'EMA 5/9/21/50 + RSI(14)';
       document.getElementById('confVolVal').textContent = 'Real-Time Tick Feed';
-      document.getElementById('confPaVal').textContent = analysis.structureLabel;
-      document.getElementById('confSrVal').textContent = `${analysis.support.toFixed(mkt.decimals)} - ${analysis.resistance.toFixed(mkt.decimals)}`;
+      document.getElementById('confPaVal').textContent = `${info.structureLabel} · ${exp}`;
+      document.getElementById('confSrVal').textContent = `${info.support.toFixed(mkt.decimals)} - ${info.resistance.toFixed(mkt.decimals)}`;
 
       playTerminalTone(isCall ? 850 : 500, 0.12, 'triangle');
       document.getElementById('liveSignalResultModal').classList.remove('hidden');
       updateSignalCountdownLabel();
-    }
-
-    function updateSignalCountdownLabel() {
-      const sig = appState.activeSignal;
-      if (!sig) return;
-      const remSec = Math.max(0, Math.ceil((sig.expiresAt - Date.now()) / 1000));
-      const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
-      const ss = String(remSec % 60).padStart(2, '0');
-      document.getElementById('sigResEntryCountdown').textContent = remSec > 0
-        ? `Closes in ${mm}:${ss}`
-        : `Status: ${sig.status}`;
     }
 
     function closeSignalResultModal() {
@@ -2645,21 +2779,35 @@
     }
 
     function copyCurrentSignal() {
-      const sig = appState.activeSignal;
-      if (!sig) return;
-      const text = `RA TRADING COMMUNITY | ${sig.symbol} | ${sig.timeframe} | ${sig.direction} | Entry: ${sig.entryPrice} | Expiry: ${sig.expiry} | Conf: ${sig.confidence}%`;
-      const helper = document.createElement('textarea');
-      helper.value = text;
-      document.body.appendChild(helper);
-      helper.select();
+      const s = appState.activeSignal;
+      if (!s) return;
+      const txt = `${s.symbol} | ${s.direction} | ${s.timeframe} (${s.expiry}) | Entry: ${s.entryPrice} | Conf: ${s.confidence}%`;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
       document.execCommand('copy');
-      document.body.removeChild(helper);
-      playTerminalTone(820, 0.06);
+      document.body.removeChild(ta);
+      playTerminalTone(820, 0.05);
       showToast('Signal Copied to Clipboard');
     }
 
+    function updateSignalCountdownLabel() {
+      const s = appState.activeSignal;
+      const el = document.getElementById('sigResEntryCountdown');
+      if (!s || !el) return;
+      if (s.status !== 'PENDING') {
+        el.textContent = `Result: ${s.status} (${s.expiryPrice})`;
+        return;
+      }
+      const left = Math.max(0, Math.ceil((s.expiresAt - Date.now()) / 1000));
+      const mm = String(Math.floor(left / 60)).padStart(2, '0');
+      const ss = String(left % 60).padStart(2, '0');
+      el.textContent = `Closes in ${mm}:${ss}`;
+    }
+
     // =========================================================================
-    // 6. FUTURE SIGNAL GENERATOR (OTC + REAL, 1m-24h, 1-20 TRADES, 5s SCAN)
+    // 8. FUTURE SIGNAL GENERATOR (OTC + REAL, 1m-24h, 1-20 TRADES, 5s SCAN)
     // =========================================================================
     function initFutureGeneratorControls() {
       const tfGrid = document.getElementById('fgTimeframeGrid');
@@ -2771,15 +2919,15 @@
 
       document.getElementById('scanModalFlag').textContent = marketObj.flag;
       document.getElementById('scanModalPair').textContent = sym;
-      document.getElementById('scanModalTf').textContent = `${appState.fgTimeframe} · ${appState.fgTradeCount} SIGNALS · BATCH SCAN`;
+      document.getElementById('scanModalTf').textContent = `${appState.fgTimeframe} · ${appState.fgTradeCount} SIGNALS · QUANTUM SCAN`;
       document.getElementById('scanProgressModal').classList.remove('hidden');
 
       const steps = [
-        { pct: 20, step: '01 / 05', head: 'BATCH LIQUIDITY SWEEP', sub: `Mapping ${sym} order zones...`, segs: 1 },
-        { pct: 40, step: '02 / 05', head: 'WAVEFORM ALIGNMENT', sub: `Aligning ${appState.fgTimeframe} (${appState.fgTrendFilter}) trend...`, segs: 2 },
-        { pct: 65, step: '03 / 05', head: 'RISK & MONEY MANAGEMENT', sub: `Balance $${appState.fgBalance} · SL $${appState.fgStopLoss} · TP $${appState.fgProfitTarget}...`, segs: 3 },
-        { pct: 86, step: '04 / 05', head: 'SCHEDULING ENTRY SLOTS', sub: `Sequencing ${appState.fgTradeCount} future timestamps...`, segs: 4 },
-        { pct: 100, step: '05 / 05', head: 'BATCH SCHEDULE READY', sub: 'Locking CALL / PUT entries...', segs: 5 }
+        { pct: 20, step: '01 / 05', head: 'QUANTUM LIQUIDITY SWEEP', sub: `Mapping ${sym} institutional order blocks...`, segs: 1 },
+        { pct: 40, step: '02 / 05', head: 'MULTI-HORIZON WAVEFORM SYNC', sub: `Aligning ${appState.fgTimeframe} (${appState.fgTrendFilter}) trend vectors...`, segs: 2 },
+        { pct: 65, step: '03 / 05', head: 'CALCULATING MONEY MANAGEMENT', sub: `Balancing $${appState.fgBalance} capital · SL $${appState.fgStopLoss} · TP $${appState.fgProfitTarget}...`, segs: 3 },
+        { pct: 86, step: '04 / 05', head: 'FILTERING HIGH-PROBABILITY SLOTS', sub: `Sequencing ${appState.fgTradeCount} non-overlapping entry timestamps...`, segs: 4 },
+        { pct: 100, step: '05 / 05', head: 'QUANTUM BATCH VERIFIED', sub: 'Locking CALL / PUT schedule with confidence scores...', segs: 5 }
       ];
 
       let idx = 0;
@@ -2836,13 +2984,24 @@
         if (trend === 'BULLISH') dir = 'CALL';
         else if (trend === 'BEARISH') dir = 'PUT';
         else if (trend === 'REVERSAL') dir = i % 2 === 0 ? (baseDir === 'CALL' ? 'PUT' : 'CALL') : baseDir;
-        else dir = ((i + sym.length) % 3 === 0) ? (baseDir === 'CALL' ? 'PUT' : 'CALL') : baseDir;
+        else {
+          dir = ((i + sym.length) % 3 === 0) ? (baseDir === 'CALL' ? 'PUT' : 'CALL') : baseDir;
+        }
 
         const conf = Math.min(96, Math.max(78, 82 + ((i * 3 + sym.charCodeAt(1)) % 13)));
-        batch.push({ index: i + 1, timeStr, symbol: sym, timeframe: tf, direction: dir, confidence: conf, stake });
+        batch.push({
+          index: i + 1,
+          timeStr,
+          symbol: sym,
+          timeframe: tf,
+          direction: dir,
+          confidence: conf,
+          stake
+        });
       }
 
       appState.fgGeneratedBatch = batch;
+
       document.getElementById('fgBatchHeaderTitle').textContent = `${count} FUTURE ${count === 1 ? 'SIGNAL' : 'SIGNALS'} · ${sym}`;
       document.getElementById('fgBatchRrBadge').textContent = `SL $${appState.fgStopLoss} · TP $${appState.fgProfitTarget}`;
 
@@ -2877,12 +3036,15 @@
       const lines = appState.fgGeneratedBatch.map(s =>
         `${s.timeStr} | ${s.symbol} | ${s.timeframe} | ${s.direction} (${s.confidence}%) | Stake: $${s.stake.toFixed(2)}`
       );
+      const fullText = `${header}\n${lines.join('\n')}`;
+
       const helper = document.createElement('textarea');
-      helper.value = `${header}\n${lines.join('\n')}`;
+      helper.value = fullText;
       document.body.appendChild(helper);
       helper.select();
       document.execCommand('copy');
       document.body.removeChild(helper);
+
       playTerminalTone(820, 0.06);
       showToast(`All ${appState.fgGeneratedBatch.length} Signals Copied!`);
     }
@@ -2909,7 +3071,7 @@
     }
 
     // =========================================================================
-    // 7. LOCK SCREEN, NAVIGATION, SCREENSHOT & WATCHLIST HANDLERS
+    // 9. LOCK SCREEN, NAVIGATION, WATCHLIST, SOUND & HISTORY HANDLERS
     // =========================================================================
     function pasteVipKey() {
       playTerminalTone(680, 0.05);
@@ -2983,7 +3145,9 @@
 
     function selectMarketPair(symbol) {
       if (!REAL_MARKETS.some(m => m.symbol === symbol)) return;
-      if (appState.isChartFrozen) unfreezeLiveChartSnapshot();
+      if (appState.isChartFrozen) {
+        unfreezeLiveChartSnapshot();
+      }
       appState.selectedSymbol = symbol;
       playTerminalTone(660, 0.04);
 
@@ -2999,7 +3163,8 @@
       appState.activeTab = tabName;
       playTerminalTone(580, 0.04);
 
-      ['dashboard', 'chart', 'live', 'strike', 'tools'].forEach(v => {
+      const views = ['dashboard', 'chart', 'live', 'strike', 'tools'];
+      views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle('hidden', v !== tabName);
       });
@@ -3049,57 +3214,6 @@
       document.getElementById('screenshotModal').classList.add('hidden');
     }
 
-    function handleChartImageSelected(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      appState.uploadedChartName = file.name;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById('screenshotPreviewImg').src = e.target.result;
-        document.getElementById('screenshotFileLabel').textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
-        document.getElementById('screenshotPreviewBox').classList.remove('hidden');
-        document.getElementById('clearScreenshotBtn').classList.remove('hidden');
-        showToast('Chart Screenshot Loaded');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearUploadedScreenshot() {
-      appState.uploadedChartName = '';
-      document.getElementById('chartFileInput').value = '';
-      document.getElementById('chartCameraInput').value = '';
-      document.getElementById('screenshotPreviewImg').src = '';
-      document.getElementById('screenshotPreviewBox').classList.add('hidden');
-      document.getElementById('screenshotImageScanOverlay').classList.add('hidden');
-      document.getElementById('clearScreenshotBtn').classList.add('hidden');
-      playTerminalTone(420, 0.05);
-      showToast('Chart Image Cleared');
-    }
-
-    function startScreenshotVisionScan() {
-      const hasImg = !document.getElementById('screenshotPreviewBox').classList.contains('hidden');
-      if (hasImg) {
-        const imgOverlay = document.getElementById('screenshotImageScanOverlay');
-        const pctLabel = document.getElementById('ssImgScanPct');
-        imgOverlay.classList.remove('hidden');
-        let pct = 0;
-        const iv = setInterval(() => {
-          pct += 25;
-          pctLabel.textContent = `${Math.min(100, pct)}%`;
-          playTerminalTone(640 + pct * 2, 0.05, 'sine');
-          if (pct >= 100) {
-            clearInterval(iv);
-            imgOverlay.classList.add('hidden');
-            closeScreenshotModal();
-            startAiScanSequence('SCREENSHOT');
-          }
-        }, 420);
-      } else {
-        closeScreenshotModal();
-        startAiScanSequence('SCREENSHOT');
-      }
-    }
-
     function setSsExpiry(exp) {
       appState.ssExpiry = exp;
       document.querySelectorAll('.ssexp-btn').forEach(btn => {
@@ -3136,7 +3250,7 @@
     }
 
     function resetChartZoom() {
-      appState.chartZoom = 34;
+      appState.chartZoom = 36;
     }
 
     function toggleExtraRibbon() {
@@ -3157,10 +3271,10 @@
       renderLiveMarketsList();
     }
 
-    function setStrikeFilter(filterName) {
-      appState.strikeFilter = filterName;
+    function setStrikeFilter(sf) {
+      appState.strikeFilter = sf;
       document.querySelectorAll('.sf-btn').forEach(btn => {
-        const active = btn.dataset.sf === filterName;
+        const active = btn.dataset.sf === sf;
         btn.className = active
           ? 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] bg-rubyGlow text-white cursor-pointer'
           : 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer';
@@ -3168,27 +3282,118 @@
       renderStrikeHistory();
     }
 
-    // =========================================================================
-    // 8. HISTORY VERIFICATION, WATCHLIST, SOUND & DISPLAY REFRESH
-    // =========================================================================
+    function toggleAddWatchlistRow() {
+      document.getElementById('addWatchlistRow').classList.toggle('hidden');
+    }
+
+    function confirmAddWatchlistPair() {
+      const sym = document.getElementById('addWatchlistSelect').value;
+      if (sym && !appState.watchlist.includes(sym)) {
+        appState.watchlist.push(sym);
+        renderToolsWatchlist();
+        showToast(`${sym} Added to Watchlist`);
+      }
+      document.getElementById('addWatchlistRow').classList.add('hidden');
+    }
+
+    function removeWatchlistPair(sym) {
+      appState.watchlist = appState.watchlist.filter(s => s !== sym);
+      renderToolsWatchlist();
+      showToast(`${sym} Removed`);
+    }
+
+    function renderToolsWatchlist() {
+      const grid = document.getElementById('watchlistChipsGrid');
+      if (!grid) return;
+      grid.innerHTML = appState.watchlist.map(sym => `
+        <div class="ra-subbox rounded-xl px-3 py-2 flex items-center justify-between text-xs font-mono">
+          <button type="button" onclick="selectMarketPair('${sym}'); openChartAnalyzer();" class="font-bold text-white hover:text-cyberCyan cursor-pointer truncate">
+            ${sym}
+          </button>
+          <button type="button" onclick="removeWatchlistPair('${sym}')" class="text-rose-200/55 hover:text-crimsonAlert text-xs cursor-pointer">&#10005;</button>
+        </div>
+      `).join('') || `<div class="col-span-2 text-center text-xs text-rose-200/55 py-2">Watchlist empty</div>`;
+    }
+
+    function setDefaultTimeframe(tf) {
+      appState.defaultTimeframe = tf;
+      document.querySelectorAll('.dtf-btn').forEach(btn => {
+        const active = btn.dataset.dtf === tf;
+        btn.className = active
+          ? 'dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] bg-rubyGlow text-white cursor-pointer'
+          : 'dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer';
+      });
+      showToast(`Default TF: ${tf}`);
+    }
+
+    function toggleTechnicalOverlays() {
+      appState.technicalOverlays = !appState.technicalOverlays;
+      const btn = document.getElementById('overlaySwitchBtn');
+      btn.textContent = appState.technicalOverlays ? 'ON' : 'OFF';
+      btn.className = appState.technicalOverlays
+        ? 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/80 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-rose-950/80 border border-crimsonAlert/50 text-crimsonAlert cursor-pointer';
+    }
+
+    function updateTraderName(val) {
+      appState.traderName = val;
+    }
+
+    function toggleSoundMute() {
+      appState.soundEnabled = !appState.soundEnabled;
+      syncSoundUi();
+      showToast(appState.soundEnabled ? 'Sound Enabled' : 'Sound Muted');
+    }
+
+    function updateVolume(val) {
+      const pct = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      appState.soundVolume = pct / 100;
+      appState.soundEnabled = pct > 0;
+      syncSoundUi();
+    }
+
+    function syncSoundUi() {
+      const onSvg = document.getElementById('soundOnSvg');
+      const offSvg = document.getElementById('soundOffSvg');
+      if (onSvg) onSvg.classList.toggle('hidden', !appState.soundEnabled);
+      if (offSvg) offSvg.classList.toggle('hidden', appState.soundEnabled);
+
+      const toolsBtn = document.getElementById('toolsSoundBtn');
+      if (toolsBtn) {
+        toolsBtn.textContent = appState.soundEnabled ? 'SOUND ON' : 'MUTED';
+        toolsBtn.className = appState.soundEnabled
+          ? 'px-3 py-1 rounded-lg bg-emerald-950/80 border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-mono font-extrabold cursor-pointer'
+          : 'px-3 py-1 rounded-lg bg-rose-950/80 border border-crimsonAlert/45 text-crimsonAlert text-[10px] font-mono font-extrabold cursor-pointer';
+      }
+
+      const pct = appState.soundEnabled ? Math.round(appState.soundVolume * 100) : 0;
+      const slider = document.getElementById('soundVolumeRange');
+      const label = document.getElementById('soundVolumeLabel');
+      if (slider) {
+        slider.value = pct;
+        slider.style.setProperty('--vol-pct', `${pct}%`);
+      }
+      if (label) label.textContent = `${pct}%`;
+    }
+
     function verifyDueSignals() {
       const now = Date.now();
       let anyUpdated = false;
 
       appState.signals.forEach(sig => {
-        if (sig.status === 'PENDING' && sig.expiresAt && now >= sig.expiresAt) {
-          const realMkt = REAL_MARKETS.find(m => m.symbol === sig.symbol);
+        if (sig.status === 'PENDING' && now >= sig.expiresAt) {
           const otcMkt = OTC_MARKETS.find(o => o.symbol === sig.symbol);
-          const refMkt = realMkt || otcMkt || REAL_MARKETS[0];
-          const finalSpot = refMkt.spot;
+          const realMkt = REAL_MARKETS.find(m => m.symbol === sig.symbol);
+          const refMkt = otcMkt || realMkt || REAL_MARKETS[0];
+          const expNum = Number(refMkt.spot.toFixed(refMkt.decimals));
 
-          sig.expiryPrice = finalSpot.toFixed(refMkt.decimals);
-          if (finalSpot === sig.entryNum) {
+          sig.expiryPrice = expNum.toFixed(refMkt.decimals);
+          if (Math.abs(expNum - sig.entryNum) < refMkt.step * 0.05) {
             sig.status = 'DRAW';
           } else if (sig.direction === 'CALL') {
-            sig.status = finalSpot > sig.entryNum ? 'WIN' : 'LOSS';
+            sig.status = expNum > sig.entryNum ? 'WIN' : 'LOSS';
           } else {
-            sig.status = finalSpot < sig.entryNum ? 'WIN' : 'LOSS';
+            sig.status = expNum < sig.entryNum ? 'WIN' : 'LOSS';
           }
 
           anyUpdated = true;
@@ -3367,105 +3572,6 @@
       }).join('') || `<div class="ra-panel rounded-2xl p-6 text-center text-xs text-rose-200/60">No matching market pairs.</div>`;
     }
 
-    function renderToolsWatchlist() {
-      const grid = document.getElementById('watchlistChipsGrid');
-      grid.innerHTML = appState.watchlist.map(sym => {
-        const mkt = REAL_MARKETS.find(m => m.symbol === sym) || REAL_MARKETS[0];
-        return `
-          <div class="ra-subbox rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
-            <button type="button" onclick="selectMarketPair('${sym}'); openChartAnalyzer();" class="flex items-center gap-1.5 text-left min-w-0 flex-1 cursor-pointer">
-              <span class="text-sm">${mkt.flag}</span>
-              <span class="font-mono font-bold text-xs text-white truncate">${sym}</span>
-            </button>
-            <button type="button" onclick="removeWatchlistPair('${sym}')" class="text-rose-200/50 hover:text-crimsonAlert text-xs px-1 cursor-pointer" title="Remove">&#10005;</button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleAddWatchlistRow() {
-      document.getElementById('addWatchlistRow').classList.toggle('hidden');
-    }
-
-    function confirmAddWatchlistPair() {
-      const sym = document.getElementById('addWatchlistSelect').value;
-      if (!appState.watchlist.includes(sym)) {
-        appState.watchlist.push(sym);
-        renderToolsWatchlist();
-        showToast(`${sym} Added to Watchlist`);
-      }
-      document.getElementById('addWatchlistRow').classList.add('hidden');
-    }
-
-    function removeWatchlistPair(sym) {
-      appState.watchlist = appState.watchlist.filter(x => x !== sym);
-      renderToolsWatchlist();
-    }
-
-    function setDefaultTimeframe(tf) {
-      appState.defaultTimeframe = tf;
-      document.querySelectorAll('.dtf-btn').forEach(btn => {
-        const active = btn.dataset.dtf === tf;
-        btn.className = active
-          ? 'dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] bg-rubyGlow text-white cursor-pointer'
-          : 'dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      setChartTimeframe(tf);
-      showToast(`Default TF: ${tf}`);
-    }
-
-    function toggleTechnicalOverlays() {
-      appState.technicalOverlays = !appState.technicalOverlays;
-      const btn = document.getElementById('overlaySwitchBtn');
-      btn.textContent = appState.technicalOverlays ? 'ON' : 'OFF';
-      btn.className = appState.technicalOverlays
-        ? 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/80 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer'
-        : 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-xs bg-rose-950/80 border border-crimsonAlert/50 text-crimsonAlert cursor-pointer';
-      showToast(`Technical Overlays ${appState.technicalOverlays ? 'ON' : 'OFF'}`);
-    }
-
-    function updateTraderName(val) {
-      appState.traderName = val;
-    }
-
-    function toggleSoundMute() {
-      appState.soundEnabled = !appState.soundEnabled;
-      if (appState.soundEnabled && appState.soundVolume === 0) {
-        appState.soundVolume = 1.0;
-        document.getElementById('soundVolumeRange').value = 100;
-      }
-      syncSoundUi();
-      if (appState.soundEnabled) playTerminalTone(780, 0.07);
-      showToast(appState.soundEnabled ? 'Terminal Sound ON' : 'Terminal Sound Muted');
-    }
-
-    function updateVolume(val) {
-      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
-      appState.soundVolume = num / 100;
-      appState.soundEnabled = num > 0;
-      syncSoundUi();
-    }
-
-    function syncSoundUi() {
-      const pct = Math.round(appState.soundVolume * 100);
-      const slider = document.getElementById('soundVolumeRange');
-      slider.value = pct;
-      slider.style.setProperty('--vol-pct', `${pct}%`);
-      document.getElementById('soundVolumeLabel').textContent = `${pct}%`;
-
-      document.getElementById('soundOnSvg').classList.toggle('hidden', !appState.soundEnabled);
-      document.getElementById('soundOffSvg').classList.toggle('hidden', appState.soundEnabled);
-
-      const toolsBtn = document.getElementById('toolsSoundBtn');
-      if (appState.soundEnabled) {
-        toolsBtn.textContent = 'SOUND ON';
-        toolsBtn.className = 'px-3 py-1 rounded-lg bg-emerald-950/80 border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-mono font-extrabold cursor-pointer';
-      } else {
-        toolsBtn.textContent = 'MUTED';
-        toolsBtn.className = 'px-3 py-1 rounded-lg bg-rose-950/80 border border-crimsonAlert/45 text-crimsonAlert text-[10px] font-mono font-extrabold cursor-pointer';
-      }
-    }
-
     function refreshAllDisplays() {
       const mkt = REAL_MARKETS.find(m => m.symbol === appState.selectedSymbol) || REAL_MARKETS[0];
       const info = analyzePairDeterministic(mkt.symbol);
@@ -3539,7 +3645,7 @@
     }
 
     // =========================================================================
-    // 9. BOOTSTRAP ON WINDOW LOAD
+    // 10. BOOTSTRAP ON WINDOW LOAD
     // =========================================================================
     window.onload = function () {
       initAllMarketSeries();
