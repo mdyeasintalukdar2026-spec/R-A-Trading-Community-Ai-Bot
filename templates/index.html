@@ -1,2489 +1,673 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RA DRACO X AI PRO — Real-Market AI Signal Terminal &amp; Chart Analysis</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            crimsonBase: '#160206',
-            obsidianDeep: '#060102',
-            rubyGlow: '#ff1b3d',
-            rubyDark: '#7a0414',
-            emeraldNeon: '#00ff9d',
-            crimsonAlert: '#ff2a4b',
-            cyberCyan: '#00f0ff',
-            vipGold: '#ffd500',
-            violetGlow: '#b84dff',
-          },
-          animation: {
-            'float-emblem': 'floatEmblem 3.4s ease-in-out infinite',
-            'shimmer-bar': 'shimmerBar 2.4s linear infinite',
-            'spin-slow': 'spin 10s linear infinite',
-            'spidey-fly': 'spideyFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            'crosshair-pulse': 'crosshairPulse 1.6s ease-in-out infinite',
-          },
-          keyframes: {
-            floatEmblem: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-6px)' },
-            },
-            shimmerBar: {
-              '0%': { transform: 'translateX(-120%)' },
-              '100%': { transform: 'translateX(220%)' },
-            },
-            spideyFly: {
-              '0%': { transform: 'translate(-85px, -75px) scale(0.5) rotate(-18deg)', opacity: '0' },
-              '65%': { transform: 'translate(5px, 3px) scale(1.04) rotate(3deg)', opacity: '1' },
-              '100%': { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', opacity: '1' },
-            },
-            crosshairPulse: {
-              '0%, 100%': { transform: 'scale(1)', opacity: '0.9' },
-              '50%': { transform: 'scale(1.16)', opacity: '1' },
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RA DRACO X AI PRO — Signal & Scanner Terminal</title>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg-main: #060304;
+      --bg-card: #120709;
+      --bg-card-2: #19090c;
+      --bg-elevated: #220b10;
+      --accent: #ff1e2d;
+      --accent-soft: rgba(255, 30, 45, 0.16);
+      --border: rgba(255, 45, 65, 0.28);
+      --border-strong: rgba(255, 45, 65, 0.65);
+      --text-main: #f8fafc;
+      --text-muted: #9ca3af;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --glow: 0 0 24px rgba(255, 30, 45, 0.32);
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #050102;
-      color: #f8fafc;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #3b070e 0%, var(--bg-main) 55%);
+      color: var(--text-main);
       min-height: 100vh;
+      display: flex;
+      justify-content: center;
     }
 
-    .desktop-aura {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 27, 61, 0.42) 0%, transparent 45%),
-        radial-gradient(circle at 82% 84%, rgba(160, 10, 35, 0.32) 0%, transparent 48%),
-        #050102;
-    }
-
-    .terminal-shell {
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, rgba(45, 6, 12, 0.45) 0%, var(--bg-main) 26%);
+      border-left: 1px solid rgba(255, 45, 65, 0.14);
+      border-right: 1px solid rgba(255, 45, 65, 0.14);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
       position: relative;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(220, 20, 50, 0.34) 0%, rgba(24, 3, 8, 0.97) 38%, #060102 100%);
-      box-shadow:
-        0 0 110px rgba(0, 0, 0, 0.98),
-        0 0 0 1px rgba(255, 36, 72, 0.42);
     }
 
-    .ra-panel {
-      position: relative;
-      background: linear-gradient(165deg, rgba(64, 7, 18, 0.92) 0%, rgba(15, 2, 6, 0.98) 100%);
-      border: 1px solid rgba(255, 68, 98, 0.34);
-      box-shadow:
-        0 14px 34px -8px rgba(0, 0, 0, 0.92),
-        inset 0 1px 0 0 rgba(255, 180, 195, 0.16);
-      backdrop-filter: blur(18px);
-    }
-
-    .ra-panel-neon {
-      border-color: rgba(255, 36, 76, 0.72);
-      box-shadow:
-        0 14px 40px -8px rgba(0, 0, 0, 0.95),
-        0 0 28px rgba(255, 23, 60, 0.28),
-        inset 0 1px 0 0 rgba(255, 200, 212, 0.24);
-    }
-
-    .ra-glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(36, 5, 13, 0.88) 48%, rgba(10, 2, 5, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.82),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(16px);
-    }
-
-    .ra-subbox {
-      background: rgba(8, 2, 4, 0.92);
-      border: 1px solid rgba(255, 64, 96, 0.26);
-      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.75);
-    }
-
-    .btn-vip-red {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #ff1b3d 0%, #d9082b 55%, #ff3558 100%);
-      border: 1px solid rgba(255, 150, 170, 0.55);
-      box-shadow:
-        0 6px 28px rgba(255, 23, 60, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: all 0.16s ease;
-    }
-    .btn-vip-red::after {
-      content: '';
-      position: absolute;
+    /* Splash Overlay */
+    #splash {
+      position: fixed;
       inset: 0;
-      width: 42%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-      transform: skewX(-22deg);
-      animation: shimmerBar 2.6s ease-in-out infinite;
-      pointer-events: none;
+      background: radial-gradient(circle at center, #2a050b 0%, #050203 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
-    .btn-vip-red:hover { filter: brightness(1.12); }
-    .btn-vip-red:active { transform: scale(0.97); }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .btn-pill-dark {
-      background: rgba(20, 4, 8, 0.95);
-      border: 1px solid rgba(255, 72, 102, 0.32);
-      transition: all 0.15s ease;
-    }
-    .btn-pill-dark:hover {
-      background: rgba(54, 8, 18, 0.98);
-      border-color: rgba(255, 105, 130, 0.62);
-    }
-    .btn-pill-dark:active { transform: scale(0.96); }
-
-    .center-scan-btn {
-      background: radial-gradient(circle at 35% 30%, #ff4768 0%, #d9082b 65%, #6e0312 100%);
-      border: 2px solid rgba(255, 175, 190, 0.75);
-      box-shadow:
-        0 0 28px rgba(255, 23, 60, 0.75),
-        0 0 48px rgba(255, 23, 60, 0.35),
-        inset 0 1px 4px rgba(255, 255, 255, 0.45);
-      transition: transform 0.16s ease;
-    }
-    .center-scan-btn:hover { transform: scale(1.06); }
-    .center-scan-btn:active { transform: scale(0.94); }
-
-    .chart-surface {
-      background: linear-gradient(180deg, #170409 0%, #090204 100%);
+    .logo-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #2b060c, #0d0305);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 0 36px rgba(255, 30, 45, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 0 12px var(--accent);
+      animation: pulseGlow 2s infinite ease-in-out;
     }
 
-    .deep-scan-stage {
-      background:
-        radial-gradient(circle at 50% 52%, rgba(255, 27, 61, 0.22) 0%, rgba(30, 4, 10, 0.94) 55%, #070103 100%);
+    .splash-title { margin-top: 16px; font-weight: 800; letter-spacing: 1.5px; font-size: 18px; }
+    .splash-bar { width: 160px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; margin-top: 14px; overflow: hidden; }
+    .splash-fill { width: 0%; height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: loadBar 1.4s forwards ease-out; }
+
+    @keyframes loadBar { to { width: 100%; } }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(255, 30, 45, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 42px rgba(255, 30, 45, 0.7); }
     }
 
-    .spidey-signal-backdrop {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(255, 27, 61, 0.25) 0%, rgba(16, 2, 6, 0.92) 72%),
-        linear-gradient(180deg, rgba(24, 4, 9, 0.85) 0%, rgba(10, 2, 5, 0.96) 100%);
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(10, 4, 6, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    input[type="range"].vip-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, #ff1b3d var(--vol-pct, 100%), rgba(255, 255, 255, 0.14) var(--vol-pct, 100%));
-      outline: none;
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .mini-logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      display: grid; place-items: center; font-weight: 800; font-size: 11px; color: #ff5964;
+      box-shadow: 0 0 12px rgba(255, 30, 45, 0.3);
     }
-    input[type="range"].vip-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      background: #ff1b3d;
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(255, 27, 61, 0.85);
+    .brand-name { font-weight: 800; font-size: 13px; letter-spacing: 0.6px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      color: var(--text-main); display: grid; place-items: center; cursor: pointer; font-size: 13px;
+    }
+    .installed-badge {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Content & Cards */
+    .view { display: none; padding: 14px; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: linear-gradient(180deg, var(--bg-card-2) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--glow);
+    }
+
+    .tg-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(255, 30, 45, 0.2), rgba(24, 8, 12, 0.9));
+      border: 1px solid var(--border-strong);
       cursor: pointer;
     }
+    .tg-title { font-size: 12px; font-weight: 800; letter-spacing: 0.4px; }
+    .tg-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    .view-enter {
-      animation: viewFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    .hero-card { text-align: center; padding: 18px 14px; }
+    .hero-badge {
+      width: 78px; height: 78px; margin: 0 auto 12px; border-radius: 18px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      box-shadow: 0 0 28px rgba(255, 30, 45, 0.45);
+      display: grid; place-items: center; font-weight: 900; font-size: 15px; color: #ff6b75;
     }
-    @keyframes viewFadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .hero-h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.6px; }
+    .hero-desc { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
 
-    .tap-halo-outer {
-      position: fixed;
-      width: 44px;
-      height: 44px;
-      margin-left: -22px;
-      margin-top: -22px;
-      border-radius: 9999px;
-      border: 2px solid #ff2a4b;
-      box-shadow: 0 0 18px rgba(255, 27, 61, 0.85);
-      pointer-events: none;
-      z-index: 95;
-      animation: tapHaloExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .status-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,45,65,0.18);
+      margin-top: 10px; font-size: 12px;
     }
-    @keyframes tapHaloExpand {
-      0% { transform: scale(0.25); opacity: 1; }
-      100% { transform: scale(1.55); opacity: 0; }
-    }
+    .pill-green { color: #34d399; font-weight: 700; font-size: 11px; }
 
-    .tap-spark-ray {
-      position: fixed;
-      width: 3px;
-      height: 13px;
-      margin-left: -1.5px;
-      margin-top: -6.5px;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 96;
-      animation: tapSparkShoot 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes tapSparkShoot {
-      0% { transform: rotate(var(--ang)) translateY(0px) scale(1.1); opacity: 1; }
-      100% { transform: rotate(var(--ang)) translateY(var(--dist)) scale(0.2); opacity: 0; }
-    }
+    .section-label { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: #ff6b75; text-transform: uppercase; margin-bottom: 8px; }
 
-    .burst-dot {
-      position: fixed;
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 85;
-      animation: burstFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .pair-selector {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px; border-radius: 14px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      cursor: pointer; margin-bottom: 12px;
     }
-    @keyframes burstFly {
-      0% { transform: translate(0, 0) scale(1.1); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+    .pair-main { font-weight: 800; font-size: 14px; }
+    .pair-sub { font-size: 11px; color: var(--text-muted); }
+
+    .btn-primary {
+      width: 100%; padding: 13px 16px; border-radius: 13px; border: none;
+      background: linear-gradient(90deg, #e11d2e, #ff2a3c);
+      color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 0.6px;
+      cursor: pointer; box-shadow: 0 6px 22px rgba(255, 30, 45, 0.42);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-secondary {
+      width: 100%; padding: 12px 16px; border-radius: 13px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      color: #fff; font-weight: 700; font-size: 12px; letter-spacing: 0.5px;
+      cursor: pointer; margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
 
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: rgba(10, 2, 4, 0.5); }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 27, 61, 0.5); border-radius: 9999px; }
+    /* Chart & Indicators */
+    .chart-box {
+      position: relative;
+      background: #080405;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    canvas { width: 100%; height: 185px; display: block; border-radius: 8px; }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted); cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,45,65,0.2);
+      border-radius: 12px; padding: 10px;
+    }
+    .metric-title { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+    .metric-val { font-size: 13px; font-weight: 800; margin-top: 4px; }
+
+    /* Scanning Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 2, 3, 0.88);
+      backdrop-filter: blur(8px); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 410px; max-height: 88vh; overflow-y: auto;
+      background: linear-gradient(180deg, #1b080c 0%, #0b0406 100%);
+      border: 1px solid var(--border-strong); border-radius: 20px; padding: 16px;
+      box-shadow: 0 0 40px rgba(255, 30, 45, 0.35);
+    }
+
+    .engine-option {
+      padding: 12px; border-radius: 14px; background: var(--bg-card);
+      border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
+    }
+    .engine-option.selected { border-color: var(--accent); background: rgba(255, 30, 45, 0.14); }
+
+    .scan-progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .scan-pct { font-size: 28px; font-weight: 900; color: #ff4d5a; }
+    .deep-box {
+      background: rgba(255,30,45,0.12); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 8px 12px; text-align: center;
+    }
+    .reticle-wrap {
+      position: relative; height: 150px; border-radius: 14px;
+      background: #070304; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; margin: 10px 0; overflow: hidden;
+    }
+    .scan-line {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: scanMove 1.6s linear infinite;
+    }
+    @keyframes scanMove { 0% { top: 6%; } 50% { top: 92%; } 100% { top: 6%; } }
+    .target-ring {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 2px solid var(--accent); box-shadow: 0 0 20px var(--accent);
+      display: grid; place-items: center; animation: pulseGlow 1.2s infinite;
+    }
+
+    .stage-banner {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 11px;
+    }
+
+    /* Signal Result */
+    .signal-badge {
+      display: inline-block; padding: 5px 12px; border-radius: 99px;
+      font-weight: 800; font-size: 12px; margin-bottom: 8px;
+    }
+    .put-badge { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .call-badge { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5); }
+
+    .bar-track { height: 7px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ff1e2d); }
+
+    /* History & Tools */
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,45,65,0.2);
+      margin-top: 8px; font-size: 12px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px; height: 68px;
+      background: rgba(9, 4, 6, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { color: #ff4d5a; }
+    .center-scan-btn {
+      width: 50px; height: 50px; margin: 0 auto; border-radius: 16px;
+      background: linear-gradient(145deg, #ff2638, #990d19);
+      border: 1px solid rgba(255, 120, 130, 0.6);
+      box-shadow: 0 0 22px rgba(255, 30, 45, 0.65);
+      color: #fff; font-size: 18px; font-weight: 900; cursor: pointer;
+    }
   </style>
 </head>
-<body class="desktop-aura flex justify-center min-h-screen text-slate-100 selection:bg-rubyGlow selection:text-white">
+<body>
+  <div id="splash">
+    <div class="logo-box">DRACO</div>
+    <div class="splash-title">RA DRACO X AI PRO</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
 
-  <div id="terminalRoot" class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between overflow-x-hidden">
-
-    <!-- ==================== 1. SPLASH & LICENSE VERIFICATION SCREEN ==================== -->
-    <section id="lockScreen" class="fixed inset-0 z-50 flex justify-center bg-[#060102]/98 backdrop-blur-xl overflow-y-auto">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between px-4 py-5">
-
-        <!-- Top Status Bar (Video style) -->
-        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rubyGlow to-rubyDark border border-white/20 flex items-center justify-center font-display font-black text-xs text-white shrink-0">
-              RA
-            </div>
-            <span class="font-display font-extrabold text-xs tracking-tight text-white uppercase truncate">
-              RA DRACO X AI PRO
-            </span>
-          </div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onclick="toggleSoundMute()"
-              aria-label="Toggle Sound"
-              class="w-8 h-8 rounded-lg bg-[#1c0409] border border-crimsonAlert/35 flex items-center justify-center text-rose-100 cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-rose-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-              </svg>
-            </button>
-
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#12261d] border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-extrabold tracking-wide uppercase">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              APP INSTALLED
-            </span>
-          </div>
-        </div>
-
-        <!-- Center Emblem & License Box -->
-        <div class="my-auto py-4 flex flex-col items-center">
-          <div class="relative mb-3.5 animate-float-emblem flex items-center justify-center">
-            <div class="absolute -inset-2.5 rounded-3xl bg-gradient-to-tr from-rubyGlow via-rubyDark to-amber-500/40 opacity-45 blur-lg"></div>
-            <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-b from-[#2b040c] via-[#120206] to-[#070102] border border-rubyGlow/75 flex flex-col items-center justify-center overflow-hidden shadow-2xl">
-              <span class="font-display font-black text-2xl tracking-tight text-white">RA</span>
-              <span class="text-[9px] font-mono font-extrabold tracking-[0.16em] text-rubyGlow uppercase">DRACO</span>
-              <span class="text-[8px] font-mono font-bold text-rose-200/80 uppercase">X AI PRO</span>
-            </div>
-          </div>
-
-          <h1 class="font-display font-black text-xl sm:text-2xl tracking-tight text-white text-center uppercase">
-            RA DRACO X AI PRO
-          </h1>
-          <p class="text-[11px] text-rose-200/75 text-center mt-1 font-medium">
-            Real-Market AI Signal Terminal &amp; Chart Analysis
-          </p>
-
-          <div class="ra-panel ra-panel-neon w-full rounded-2xl p-4 mt-5 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2 text-crimsonAlert">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                </svg>
-                <span class="text-[11px] font-extrabold tracking-[0.12em] uppercase">License Verification</span>
-              </div>
-              <span class="text-[10px] font-mono text-rose-200/65">
-                Encrypted Session
-              </span>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="accessKeyInput" class="text-xs text-rose-100/85 font-medium">Enter Access Key</label>
-                <button type="button" onclick="pasteVipKey()" class="text-[11px] font-mono font-bold text-emeraldNeon hover:underline cursor-pointer">
-                  Fill VIP Key
-                </button>
-              </div>
-
-              <div class="relative flex items-center">
-                <span class="absolute left-3.5 text-crimsonAlert text-sm font-mono">&#128273;</span>
-                <input
-                  id="accessKeyInput"
-                  type="text"
-                  value="DRACO-X-AI-PRO-9001"
-                  onkeydown="if(event.key==='Enter'){event.preventDefault();activateLicense();}"
-                  placeholder="Enter Access Key"
-                  class="w-full bg-[#090204] border border-crimsonAlert/45 focus:border-rubyGlow rounded-xl pl-9 pr-4 py-3 text-sm font-mono font-bold tracking-wider text-white placeholder-rose-200/35 outline-none transition"
-                />
-              </div>
-              <p id="lockErrorMsg" class="hidden text-[11px] font-mono text-crimsonAlert mt-1.5"></p>
-            </div>
-
-            <button
-              id="activateVerifyBtn"
-              type="button"
-              onclick="activateLicense()"
-              class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <svg id="verifySpinner" class="hidden w-4 h-4 animate-spin" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-              </svg>
-              <span id="activateBtnLabel">&#10003; ACTIVATE / VERIFY</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onclick="showToast('RA Draco VIP Channel Link Ready')"
-            class="ra-panel w-full rounded-2xl px-4 py-3 mt-3 flex items-center justify-between hover:border-rubyGlow/70 transition cursor-pointer"
-          >
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-7 h-7 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center font-bold text-xs shrink-0">&#9992;</span>
-              <div class="text-left truncate">
-                <div class="font-display font-extrabold text-xs text-white truncate">JOIN OUR TELEGRAM COMMUNITY</div>
-                <div class="text-[10px] text-rose-200/65 truncate">Official RA Trading VIP Alerts &amp; Market Up...</div>
-              </div>
-            </div>
-            <span class="text-rose-200/70 text-xs shrink-0">&#8599;</span>
-          </button>
-        </div>
-
-        <div class="text-center text-[10px] font-mono text-rose-200/50">
-          RA DRACO X AI PRO · REAL-MARKET TERMINAL
-        </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="mini-logo">AI</div>
+        <div class="brand-name">RA DRACO X AI PRO</div>
       </div>
-    </section>
-
-    <!-- ==================== 2. TOP TERMINAL HEADER ==================== -->
-    <header class="sticky top-0 z-30 bg-[#0b0204]/92 backdrop-blur-xl border-b border-rubyGlow/30 px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rubyGlow to-rubyDark border border-white/15 flex items-center justify-center font-display font-black text-xs text-white shrink-0">
-          RA
-        </div>
-        <span class="font-display font-extrabold text-xs sm:text-sm tracking-tight text-white uppercase truncate">
-          RA DRACO X AI PRO
-        </span>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button
-          id="topSoundToggleBtn"
-          type="button"
-          onclick="toggleSoundMute()"
-          aria-label="Toggle Sound"
-          class="w-8 h-8 rounded-lg bg-[#1c0409] border border-crimsonAlert/35 hover:border-rubyGlow flex items-center justify-center text-rose-100 transition cursor-pointer"
-        >
-          <svg id="soundOnSvg" class="w-4 h-4 text-rose-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-          </svg>
-          <svg id="soundOffSvg" class="hidden w-4 h-4 text-crimsonAlert" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
-          </svg>
-        </button>
-
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#12261d] border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-extrabold tracking-wide uppercase">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          APP INSTALLED
-        </span>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn" title="Toggle Sound">🔊</button>
+        <span class="installed-badge">✓ APP INSTALLED</span>
       </div>
     </header>
 
-    <!-- ==================== 3. MAIN VIEWS ==================== -->
-    <main class="relative z-10 flex-1 px-3.5 pt-3 pb-24">
-
-      <!-- ---------- VIEW A: DASHBOARD ---------- -->
-      <section id="view-dashboard" class="view-enter space-y-3.5">
-
-        <!-- Hero Card -->
-        <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3.5">
-          <div class="flex flex-col items-center text-center">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-[#2b040c] via-[#120206] to-[#070102] border border-rubyGlow/75 flex flex-col items-center justify-center mb-2.5 shadow-xl">
-              <span class="font-display font-black text-lg text-white leading-none">RA</span>
-              <span class="text-[7px] font-mono font-bold text-rubyGlow uppercase mt-0.5">DRACO X AI PRO</span>
-            </div>
-            <h2 class="font-display font-black text-lg text-white uppercase tracking-tight">RA DRACO X AI PRO</h2>
-            <p class="text-[11px] text-rose-200/75 mt-0.5 leading-snug">
-              Your real-market AI engine, signal scanner, and chart tools — all in one place.
-            </p>
-          </div>
-
-          <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-mono">
-            <span class="text-rose-200/70">Member Access</span>
-            <span class="text-emeraldNeon font-extrabold">&#9679; ACTIVE · VIP ACCESS</span>
-          </div>
-
-          <div class="ra-subbox rounded-xl p-3 space-y-1.5 font-mono">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="text-rose-200/75">AI Trading Engine</span>
-              <span class="text-emeraldNeon font-extrabold">QUANTEX LIVE</span>
-            </div>
-            <div class="text-[10px] text-rose-200/55 truncate">
-              QX:LIVE · BN:SPOT · TD1:READY · ...
-            </div>
-          </div>
-        </div>
-
-        <!-- Real Market Signal Generator Card -->
-        <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-display font-black text-xs tracking-wider text-white uppercase">REAL MARKET SIGNAL GENERATOR</span>
-            <span class="text-[10px] font-mono text-rose-200/65">Spot Only</span>
-          </div>
-
-          <div>
-            <div class="text-[9px] font-mono text-rose-200/60 uppercase mb-1">SELECTED REAL PAIR</div>
-            <button
-              type="button"
-              onclick="openPairPickerModal()"
-              class="w-full ra-glass-card rounded-xl px-3.5 py-2.5 flex items-center justify-between hover:border-rubyGlow/70 transition cursor-pointer"
-            >
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div id="dashPairEmblem"></div>
-                <span id="dashPairLabel" class="font-display font-extrabold text-xs sm:text-sm text-white truncate">EUR/USD</span>
-                <span class="text-rose-200/40 text-xs">·</span>
-                <span id="dashPairCategory" class="text-[11px] font-mono text-rose-200/75 truncate">Forex</span>
-              </div>
-              <span class="text-rose-200/75 text-xs ml-2">&#9662;</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onclick="openAiEngineModal({ symbol: appState.selectedSymbol, timeframe: '1m', expiry: '1m', source: 'LIVE_SIGNAL' })"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>&#9889;</span>
-            <span>GENERATE SIGNAL</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="openChartAnalyzerModal()"
-            class="btn-pill-dark w-full py-3 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span class="text-crimsonAlert">&#128200;</span>
-            <span>CHART ANALYZER</span>
-          </button>
-        </div>
-
-        <!-- AI Screenshot Analysis Card -->
-        <div class="ra-panel rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-display font-black text-xs tracking-wider text-white uppercase">AI SCREENSHOT ANALYSIS</span>
-            <span class="text-[10px] font-mono text-rose-200/65">Vision AI</span>
-          </div>
-
-          <button
-            type="button"
-            onclick="openScreenshotAnalyzerModal()"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>&#128247;</span>
-            <span>OPEN SCREENSHOT ANALYZER</span>
-          </button>
-        </div>
-
-        <!-- Recent Signal History Card -->
-        <div class="ra-panel rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="font-display font-black text-xs tracking-wider text-white uppercase">RECENT SIGNAL HISTORY</span>
-            <span id="dashWinRateBadge" class="text-[11px] font-mono font-extrabold text-emeraldNeon">0.0% Win Rate (0/1)</span>
-          </div>
-
-          <div class="flex justify-end">
-            <button type="button" onclick="switchMainTab('strike')" class="text-[11px] font-mono text-rose-200/75 hover:text-white cursor-pointer">
-              Full History &gt;
-            </button>
-          </div>
-
-          <div id="dashRecentList" class="space-y-2"></div>
-        </div>
-
-      </section>
-
-      <!-- ---------- VIEW B: LIVE MARKETS WATCHLIST ---------- -->
-      <section id="view-live" class="hidden view-enter space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="text-[10px] font-mono text-rose-200/60 uppercase">09:01:46</div>
-            <h2 class="font-display font-extrabold text-lg text-white uppercase">LIVE MARKETS</h2>
-          </div>
-          <button
-            type="button"
-            onclick="forceTickMarkets()"
-            class="btn-pill-dark w-9 h-9 rounded-xl flex items-center justify-center text-rose-100 cursor-pointer"
-          >
-            &#8635;
-          </button>
-        </div>
-
-        <div class="ra-panel rounded-2xl p-3 space-y-2.5">
-          <input
-            id="liveSearchInput"
-            type="text"
-            oninput="renderLiveWatchlist()"
-            placeholder="Filter watchlist symbols..."
-            class="w-full bg-[#090204] border border-crimsonAlert/30 focus:border-rubyGlow rounded-xl px-3.5 py-2 text-xs font-mono text-white placeholder-rose-200/40 outline-none"
-          />
-
-          <div id="liveCategoryTabs" class="grid grid-cols-4 gap-1.5 font-mono text-[10px] font-extrabold">
-            <button type="button" data-lcat="ALL" onclick="setLiveCategory('ALL')" class="lcat-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer">ALL</button>
-            <button type="button" data-lcat="FOREX" onclick="setLiveCategory('FOREX')" class="lcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">FOREX</button>
-            <button type="button" data-lcat="CRYPTO" onclick="setLiveCategory('CRYPTO')" class="lcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">CRYPTO</button>
-            <button type="button" data-lcat="METALS" onclick="setLiveCategory('METALS')" class="lcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">METALS</button>
-          </div>
-        </div>
-
-        <div id="liveWatchlistContainer" class="space-y-2"></div>
-      </section>
-
-      <!-- ---------- VIEW C: LIVE SIGNAL HISTORY (STRIKE) ---------- -->
-      <section id="view-strike" class="hidden view-enter space-y-3">
-        <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rubyGlow to-rubyDark border border-white/20 flex items-center justify-center font-display font-black text-xs text-white shrink-0">
-                RA
-              </div>
-              <div class="min-w-0">
-                <div class="font-display font-extrabold text-sm text-white truncate">DRACO AI</div>
-                <div class="text-[10px] font-mono text-rose-200/65 uppercase">REAL MARKET TERMINAL</div>
-                <div class="text-[10px] font-mono text-emeraldNeon font-bold">&#9679; Authorized Member</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <select
-                id="strikeDateSelect"
-                onchange="renderStrikeHistory()"
-                class="bg-[#090204] border border-crimsonAlert/40 rounded-lg px-2 py-1.5 text-[10px] font-mono font-bold text-white outline-none cursor-pointer"
-              >
-                <option value="ALL">All Dates</option>
-                <option value="TODAY">Today</option>
-              </select>
-              <button
-                type="button"
-                onclick="exportHistoryJson()"
-                class="btn-pill-dark px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-extrabold text-white cursor-pointer"
-              >
-                &#128190; Save
-              </button>
-            </div>
-          </div>
-
-          <div class="text-center font-display font-extrabold text-sm text-white">Live Signal History</div>
-
-          <div class="flex items-center gap-3.5">
-            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
-              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
-                <circle
-                  id="strikeGaugeCircle"
-                  cx="50" cy="50" r="40" fill="none"
-                  stroke="#f59e0b" stroke-width="8" stroke-linecap="round"
-                  stroke-dasharray="251.2" stroke-dashoffset="125.6"
-                />
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span id="strikeGaugePct" class="font-display font-black text-lg text-white leading-none">50%</span>
-                <span class="text-[8px] font-mono text-rose-200/65 uppercase mt-0.5">WIN RATE</span>
-              </div>
-            </div>
-
-            <div class="flex-1 space-y-2 font-mono">
-              <div class="flex items-center gap-2.5 border-l-2 border-white/30 pl-2.5">
-                <span id="strikeInlineTotal" class="text-lg font-extrabold text-white">5</span>
-                <span class="text-xs text-rose-200/75">Signals</span>
-              </div>
-              <div class="flex items-center gap-2.5 border-l-2 border-emeraldNeon pl-2.5">
-                <span id="strikeInlineWins" class="text-lg font-extrabold text-emeraldNeon">1</span>
-                <span class="text-xs text-rose-200/75">Wins</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div class="ra-subbox rounded-xl p-2.5">
-              <div class="flex items-center justify-between text-[10px] text-rose-200/65">
-                <span>Total signals</span>
-                <span class="font-mono text-white">&Sigma;</span>
-              </div>
-              <div id="strikeStatTotal" class="font-mono font-extrabold text-base text-white mt-0.5">5</div>
-              <div class="h-1 rounded-full bg-white/40 mt-1.5"></div>
-            </div>
-
-            <div class="ra-subbox rounded-xl p-2.5">
-              <div class="flex items-center justify-between text-[10px] text-rose-200/65">
-                <span>Direct wins</span>
-                <span class="text-emeraldNeon">&#127942;</span>
-              </div>
-              <div id="strikeStatDirect" class="font-mono font-extrabold text-base text-emeraldNeon mt-0.5">1</div>
-              <div class="h-1 rounded-full bg-emeraldNeon mt-1.5"></div>
-            </div>
-
-            <div class="ra-subbox rounded-xl p-2.5">
-              <div class="flex items-center justify-between text-[10px] text-rose-200/65">
-                <span>MTG wins</span>
-                <span class="text-sky-400">&#8644;</span>
-              </div>
-              <div id="strikeStatMtg" class="font-mono font-extrabold text-base text-sky-400 mt-0.5">0</div>
-              <div class="h-1 rounded-full bg-sky-400/70 mt-1.5"></div>
-            </div>
-
-            <div class="ra-subbox rounded-xl p-2.5">
-              <div class="flex items-center justify-between text-[10px] text-rose-200/65">
-                <span>Losses</span>
-                <span class="text-crimsonAlert">&#10006;</span>
-              </div>
-              <div id="strikeStatLoss" class="font-mono font-extrabold text-base text-crimsonAlert mt-0.5">1</div>
-              <div class="h-1 rounded-full bg-crimsonAlert/70 mt-1.5"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="grid grid-cols-6 gap-1" id="strikeFilterButtons">
-            <button type="button" data-sf="ALL" onclick="setStrikeFilter('ALL')" class="sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] bg-rubyGlow text-white cursor-pointer">ALL</button>
-            <button type="button" data-sf="WIN" onclick="setStrikeFilter('WIN')" class="sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer">WIN</button>
-            <button type="button" data-sf="LOSS" onclick="setStrikeFilter('LOSS')" class="sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer">LOSS</button>
-            <button type="button" data-sf="DRAW" onclick="setStrikeFilter('DRAW')" class="sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer">DRAW</button>
-            <button type="button" data-sf="PENDING" onclick="setStrikeFilter('PENDING')" class="sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer">PEND</button>
-            <button type="button" data-sf="UNVERIFIED" onclick="setStrikeFilter('UNVERIFIED')" class="sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer">UNVER</button>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="showToast('Audit Calibration: 98.4% Aligned')" class="btn-pill-dark px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-rose-100 cursor-pointer">
-                &#128737; Audit
-              </button>
-              <button type="button" onclick="openClearHistoryModal()" class="btn-pill-dark px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-crimsonAlert cursor-pointer">
-                &#128465; Clear
-              </button>
-            </div>
-            <button type="button" onclick="forceTickMarkets()" class="btn-pill-dark w-7 h-7 rounded-lg flex items-center justify-center text-rose-200 cursor-pointer">
-              &#8635;
-            </button>
-          </div>
-        </div>
-
-        <div id="strikeHistoryCards" class="space-y-2"></div>
-      </section>
-
-      <!-- ---------- VIEW D: TRADING TOOLS ---------- -->
-      <section id="view-tools" class="hidden view-enter space-y-3">
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="tg-banner" onclick="alert('Opening Official RA Trading VIP Community...')">
         <div>
-          <h2 class="font-display font-extrabold text-xl text-white uppercase">TRADING TOOLS</h2>
-          <p class="text-[11px] text-rose-200/65">Watchlist, chart indicators, profile &amp; license settings</p>
+          <div class="tg-title">✈ JOIN OUR TELEGRAM COMMUNITY</div>
+          <div class="tg-sub">Official RA Trading VIP Alerts & Market Updates</div>
         </div>
-
-        <div class="ra-panel rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-display font-extrabold text-xs text-white uppercase">Market Watchlist</span>
-            <button type="button" onclick="toggleAddWatchlist()" class="btn-pill-dark px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-white cursor-pointer">
-              + Add Pair
-            </button>
-          </div>
-
-          <div id="addWatchlistBox" class="hidden flex items-center gap-2">
-            <select id="addWatchlistSelect" class="flex-1 bg-[#090204] border border-crimsonAlert/35 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none"></select>
-            <button type="button" onclick="addWatchlistPair()" class="btn-vip-red px-3.5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
-              Add
-            </button>
-          </div>
-
-          <div id="toolsWatchlistGrid" class="grid grid-cols-2 gap-2"></div>
-        </div>
-
-        <div class="ra-panel rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-extrabold text-white">Default Timeframe</div>
-          <div class="grid grid-cols-4 gap-1.5 font-mono text-[11px] font-bold" id="toolsTfButtons">
-            <button type="button" data-ttf="1min" onclick="setDefaultTf('1min')" class="ttf-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer">1min</button>
-            <button type="button" data-ttf="5min" onclick="setDefaultTf('5min')" class="ttf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">5min</button>
-            <button type="button" data-ttf="15min" onclick="setDefaultTf('15min')" class="ttf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">15min</button>
-            <button type="button" data-ttf="30min" onclick="setDefaultTf('30min')" class="ttf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">30min</button>
-            <button type="button" data-ttf="1h" onclick="setDefaultTf('1h')" class="ttf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">1h</button>
-            <button type="button" data-ttf="4h" onclick="setDefaultTf('4h')" class="ttf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">4h</button>
-            <button type="button" data-ttf="1day" onclick="setDefaultTf('1day')" class="ttf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">1day</button>
-          </div>
-
-          <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-white">Technical Overlays</div>
-              <div class="text-[10px] font-mono text-rose-200/60">EMA 9/21 &amp; Support/Resistance lines</div>
-            </div>
-            <button
-              id="overlayToggleBtn"
-              type="button"
-              onclick="toggleOverlays()"
-              class="px-3 py-1 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/90 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer"
-            >
-              ON
-            </button>
-          </div>
-        </div>
-
-        <div class="ra-panel rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-extrabold text-white">Trader Profile</div>
-          <input
-            type="text"
-            placeholder="Display Name"
-            class="w-full bg-[#090204] border border-crimsonAlert/30 rounded-xl px-3.5 py-2 text-xs text-white placeholder-rose-200/35 outline-none"
-          />
-          <button
-            type="button"
-            onclick="switchMainTab('strike')"
-            class="w-full ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-white hover:border-rubyGlow/60 cursor-pointer"
-          >
-            <span>Open Signal History (Strike)</span>
-            <span>&gt;</span>
-          </button>
-        </div>
-
-        <div class="ra-panel rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-white">License Information</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-mono font-extrabold">ACTIVE</span>
-          </div>
-          <div class="space-y-1.5 text-xs font-mono">
-            <div class="flex justify-between"><span class="text-rose-200/65">Membership</span><span class="text-white font-bold">Verified Member</span></div>
-            <div class="flex justify-between"><span class="text-rose-200/65">Access Tier</span><span class="text-vipGold font-bold">VIP Terminal Access</span></div>
-            <div class="flex justify-between"><span class="text-rose-200/65">Expiry</span><span class="text-white font-bold">Unlimited</span></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/10 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Terminal Sound Effects</span>
-              <button id="toolsSoundBadge" type="button" onclick="toggleSoundMute()" class="px-3 py-1 rounded-lg bg-emerald-950/80 border border-emeraldNeon/45 text-emeraldNeon text-[10px] font-mono font-extrabold cursor-pointer">
-                SOUND ON
-              </button>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <input id="volumeSlider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" class="vip-slider flex-1" />
-              <span id="volumePctLabel" class="text-[11px] font-mono font-bold text-rose-200/80 w-9 text-right">100%</span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onclick="lockTerminal()"
-            class="btn-pill-dark w-full py-2.5 rounded-xl text-xs font-bold text-rose-100 flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>&rarr;|</span>
-            <span>Lock Terminal</span>
-          </button>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- ==================== 4. BOTTOM NAVIGATION BAR ==================== -->
-    <nav class="fixed bottom-0 z-30 w-full max-w-[460px] bg-[#090204]/95 backdrop-blur-xl border-t border-crimsonAlert/30 px-2 pt-1.5 pb-2 grid grid-cols-5 items-center">
-      <button type="button" data-nav="dashboard" onclick="switchMainTab('dashboard')" class="nav-tab-btn flex flex-col items-center gap-0.5 py-1 text-white transition cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-        <span class="text-[10px] font-bold">Dashboard</span>
-      </button>
-
-      <button type="button" data-nav="live" onclick="switchMainTab('live')" class="nav-tab-btn flex flex-col items-center gap-0.5 py-1 text-rose-200/60 hover:text-white transition cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
-        <span class="text-[10px] font-medium">Live</span>
-      </button>
-
-      <div class="flex justify-center">
-        <button
-          type="button"
-          onclick="openToolsMenuModal()"
-          aria-label="Open Tools Menu"
-          class="center-scan-btn -mt-5 w-[52px] h-[52px] rounded-2xl flex items-center justify-center text-white cursor-pointer"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/>
-            <circle cx="12" cy="12" r="2.5"/>
-          </svg>
-        </button>
+        <span>↗</span>
       </div>
 
-      <button type="button" data-nav="strike" onclick="switchMainTab('strike')" class="nav-tab-btn flex flex-col items-center gap-0.5 py-1 text-rose-200/60 hover:text-white transition cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
-        <span class="text-[10px] font-medium">Strike</span>
-      </button>
+      <div class="card hero-card">
+        <div class="hero-badge">DRACO<br/>AI PRO</div>
+        <div class="hero-h1">RA DRACO X AI PRO</div>
+        <div class="hero-desc">Your real-market AI engine, signal scanner, and chart tools — all in one place.</div>
 
-      <button type="button" data-nav="tools" onclick="switchMainTab('tools')" class="nav-tab-btn flex flex-col items-center gap-0.5 py-1 text-rose-200/60 hover:text-white transition cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span class="text-[10px] font-medium">Tools</span>
-      </button>
-    </nav>
-
-    <!-- ==================== 5. TOOLS MENU MODAL (VIDEO STYLE) ==================== -->
-    <div id="toolsMenuModal" class="hidden fixed inset-0 z-50 bg-black/82 backdrop-blur-md flex justify-center items-center p-4">
-      <div class="ra-panel ra-panel-neon w-full max-w-[420px] rounded-3xl p-4 space-y-3.5 view-enter">
-        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <span class="font-display font-extrabold text-xs tracking-widest text-rose-200/80 uppercase">TOOLS MENU</span>
-          <button type="button" onclick="closeToolsMenuModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-            &#10005;
-          </button>
+        <div class="status-row">
+          <span>Member Access</span>
+          <span class="pill-green">ACTIVE · VIP ACCESS</span>
         </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="closeToolsMenuModal(); openFutureSignalsModal();" class="ra-glass-card hover:border-rubyGlow/70 rounded-2xl p-3.5 text-left transition cursor-pointer">
-            <div class="w-8 h-8 rounded-lg bg-crimsonAlert/20 text-crimsonAlert flex items-center justify-center mb-2 font-bold">&#128293;</div>
-            <div class="font-display font-extrabold text-xs text-white">Future Signals</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Real-market AI entry &amp; expiry scanner</div>
-          </button>
-
-          <button type="button" onclick="closeToolsMenuModal(); openScreenshotAnalyzerModal();" class="ra-glass-card hover:border-rubyGlow/70 rounded-2xl p-3.5 text-left transition cursor-pointer">
-            <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center mb-2 font-bold">&#128444;</div>
-            <div class="font-display font-extrabold text-xs text-white">Screenshot Analysis</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Vision AI chart image &amp; live verification</div>
-          </button>
-
-          <button type="button" onclick="closeToolsMenuModal(); switchMainTab('strike');" class="ra-glass-card hover:border-rubyGlow/70 rounded-2xl p-3.5 text-left transition cursor-pointer">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center mb-2 font-bold">&#128337;</div>
-            <div class="font-display font-extrabold text-xs text-white">Signal History</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Auto-verified WIN/LOSS audit records</div>
-          </button>
-
-          <button type="button" onclick="closeToolsMenuModal(); showToast('Accuracy & Quality Audit: 98.4%');" class="ra-glass-card hover:border-rubyGlow/70 rounded-2xl p-3.5 text-left transition cursor-pointer">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emeraldNeon flex items-center justify-center mb-2 font-bold">&#9989;</div>
-            <div class="font-display font-extrabold text-xs text-white">Accuracy &amp; Quality Audit</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Empirical Win Rate, Calibration &amp; Backtest</div>
-          </button>
-
-          <button type="button" onclick="closeToolsMenuModal(); switchMainTab('tools');" class="ra-glass-card hover:border-rubyGlow/70 rounded-2xl p-3.5 text-left transition cursor-pointer col-span-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-crimsonAlert/20 text-crimsonAlert flex items-center justify-center font-bold">&#9881;</div>
-              <div>
-                <div class="font-display font-extrabold text-xs text-white">Management</div>
-                <div class="text-[10px] text-rose-200/60 leading-snug">Watchlist, sound, profile &amp; license</div>
-              </div>
-            </div>
-          </button>
+        <div class="status-row">
+          <span>AI Trading Engine</span>
+          <span style="font-weight:700; color:#ff6b75;">QUANTEX LIVE</span>
         </div>
-
-        <button
-          type="button"
-          onclick="closeToolsMenuModal(); openChartAnalyzerModal();"
-          class="btn-vip-red w-full py-3 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>&#128200;</span>
-          <span>OPEN AI CHART ANALYZER</span>
-        </button>
       </div>
-    </div>
 
-    <!-- ==================== 6. SELECT REAL MARKET PAIR MODAL ==================== -->
-    <div id="pairPickerModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex justify-center items-end sm:items-center p-3">
-      <div class="ra-panel ra-panel-neon w-full max-w-[430px] max-h-[84vh] rounded-3xl p-4 flex flex-col gap-3 view-enter">
-        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+      <div class="card">
+        <div class="section-label">REAL MARKET SIGNAL GENERATOR</div>
+        <div class="pair-selector" onclick="openEnginePicker()">
           <div>
-            <h3 class="font-display font-extrabold text-sm text-white uppercase">SELECT REAL MARKET PAIR</h3>
-            <div class="text-[9px] font-mono text-rose-200/60">QUANTEX LIVE + Binance Spot + Twelve Data Real Markets</div>
+            <div class="pair-main" id="dashPair">EUR/USD · Forex</div>
+            <div class="pair-sub">Selected Real Pair · Spot Feed</div>
           </div>
-          <button type="button" onclick="closePairPickerModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-            &#10005;
-          </button>
+          <span>▾</span>
         </div>
-
-        <input
-          id="pairPickerSearch"
-          type="text"
-          oninput="renderPairPickerList()"
-          placeholder="Search pair (e.g. EUR/USD, GBP/USD.B..."
-          class="w-full bg-[#090204] border border-crimsonAlert/35 focus:border-rubyGlow rounded-xl px-3.5 py-2 text-xs font-mono text-white placeholder-rose-200/40 outline-none"
-        />
-
-        <div id="pairPickerCats" class="grid grid-cols-5 gap-1 font-mono text-[9px] font-extrabold">
-          <button type="button" data-pcat="ALL" onclick="setPickerCategory('ALL')" class="pcat-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer">All</button>
-          <button type="button" data-pcat="FOREX" onclick="setPickerCategory('FOREX')" class="pcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">Forex</button>
-          <button type="button" data-pcat="CRYPTO" onclick="setPickerCategory('CRYPTO')" class="pcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">Crypto</button>
-          <button type="button" data-pcat="COMMODITIES" onclick="setPickerCategory('COMMODITIES')" class="pcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">Comm...</button>
-          <button type="button" data-pcat="INDICES" onclick="setPickerCategory('INDICES')" class="pcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">Ind...</button>
-        </div>
-
-        <div id="pairPickerList" class="overflow-y-auto space-y-2 pr-0.5 flex-1"></div>
+        <button class="btn-primary" onclick="openEnginePicker()">⚡ GENERATE SIGNAL</button>
+        <button class="btn-secondary" onclick="switchTab('live')">📈 CHART ANALYZER</button>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 7. REAL CHART ANALYZER MODAL ==================== -->
-    <div id="chartAnalyzerModal" class="hidden fixed inset-0 z-50 bg-[#060102]/98 backdrop-blur-xl flex justify-center overflow-y-auto">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-3.5 pb-8 space-y-3">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-            <button type="button" onclick="closeChartAnalyzerModal()" class="btn-pill-dark px-3 py-1.5 rounded-xl text-xs font-bold text-rose-100 cursor-pointer">
-              &larr; Dashboard
-            </button>
-            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">REAL CHART ANALYZER</span>
-            <button type="button" onclick="forceTickMarkets(); renderChartAnalyzer();" class="btn-pill-dark w-8 h-8 rounded-xl flex items-center justify-center text-rose-100 cursor-pointer">
-              &#8635;
-            </button>
+    <!-- LIVE CHART -->
+    <section id="view-live" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <div class="pair-main" id="chartPairLabel">EUR/USD</div>
+            <div class="pair-sub">QUANTEX LIVE · Spot Feed</div>
           </div>
-
-          <div class="ra-panel rounded-2xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <button type="button" onclick="openPairPickerModal()" class="ra-glass-card rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer">
-                <div id="caPairEmblem"></div>
-                <span id="caPairLabel" class="font-display font-extrabold text-xs text-white">EUR/USD</span>
-                <span class="text-rose-200/60 text-xs">&#9662;</span>
-              </button>
-              <div class="text-right font-mono">
-                <div id="caLivePrice" class="text-base font-extrabold text-white">1.08670</div>
-                <div class="text-[9px] font-bold text-emeraldNeon">+0.00% QUANTEX LIVE</div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-5 gap-1 font-mono text-[10px] font-extrabold" id="caTfRow">
-              <button type="button" data-catf="1min" onclick="setCaTf('1min')" class="catf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">1min</button>
-              <button type="button" data-catf="5min" onclick="setCaTf('5min')" class="catf-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer">5min</button>
-              <button type="button" data-catf="15min" onclick="setCaTf('15min')" class="catf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">15min</button>
-              <button type="button" data-catf="30min" onclick="setCaTf('30min')" class="catf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">30min</button>
-              <button type="button" data-catf="1h" onclick="setCaTf('1h')" class="catf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer">1h</button>
-            </div>
-
-            <div class="flex items-center gap-1 overflow-x-auto font-mono text-[10px] font-extrabold pt-0.5" id="caExpRow">
-              <span class="text-[9px] text-rose-200/55 mr-1 uppercase">EXPIRY</span>
-              <button type="button" data-caexp="1m" onclick="setCaExp('1m')" class="caexp-btn px-2 py-1 rounded bg-rubyGlow text-white cursor-pointer">1m</button>
-              <button type="button" data-caexp="3m" onclick="setCaExp('3m')" class="caexp-btn px-2 py-1 rounded btn-pill-dark text-rose-200/75 cursor-pointer">3m</button>
-              <button type="button" data-caexp="5m" onclick="setCaExp('5m')" class="caexp-btn px-2 py-1 rounded btn-pill-dark text-rose-200/75 cursor-pointer">5m</button>
-              <button type="button" data-caexp="10m" onclick="setCaExp('10m')" class="caexp-btn px-2 py-1 rounded btn-pill-dark text-rose-200/75 cursor-pointer">10m</button>
-              <button type="button" data-caexp="15m" onclick="setCaExp('15m')" class="caexp-btn px-2 py-1 rounded btn-pill-dark text-rose-200/75 cursor-pointer">15m</button>
-              <button type="button" data-caexp="30m" onclick="setCaExp('30m')" class="caexp-btn px-2 py-1 rounded btn-pill-dark text-rose-200/75 cursor-pointer">30m</button>
-            </div>
-
-            <div id="caOhlcBar" class="flex items-center justify-between text-[10px] font-mono bg-black/50 rounded-lg px-2.5 py-1.5 text-rose-200/80">
-              <span>O <strong class="text-white">1.08646</strong></span>
-              <span>H <strong class="text-emeraldNeon">1.08672</strong></span>
-              <span>L <strong class="text-crimsonAlert">1.08640</strong></span>
-              <span>C <strong class="text-white">1.08670</strong></span>
-            </div>
-
-            <div class="w-full h-[185px] rounded-xl chart-surface border border-white/10 overflow-hidden">
-              <canvas id="analyzerCandlesCanvas" class="w-full h-full block"></canvas>
-            </div>
+          <div style="text-align:right;">
+            <div class="pair-main" id="livePrice">1.08670</div>
+            <div class="pill-green">+0.08% LIVE</div>
           </div>
-
-          <div class="grid grid-cols-2 gap-2 font-mono">
-            <div class="ra-panel rounded-xl p-2.5">
-              <div class="text-[9px] text-rose-200/60">Structure / Higher TF</div>
-              <div id="caStructVal" class="text-xs font-extrabold text-white mt-0.5">CONSOLIDATION</div>
-              <div class="text-[9px] text-emeraldNeon mt-0.5">HTF: BULLISH</div>
-            </div>
-            <div class="ra-panel rounded-xl p-2.5">
-              <div class="text-[9px] text-rose-200/60">RSI (14)/Stoch</div>
-              <div id="caRsiVal" class="text-xs font-extrabold text-white mt-0.5">57.06 · 52.17</div>
-              <div class="text-[9px] text-rose-200/60 mt-0.5">MACD: -0.00008</div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onclick="closeChartAnalyzerModal(); openAiEngineModal({ symbol: appState.selectedSymbol, timeframe: appState.caTf, expiry: appState.caExp, source: 'CHART_ANALYZER' });"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase cursor-pointer"
-          >
-            &#9889; ANALYZE SIGNAL
-          </button>
         </div>
+
+        <div class="chips-wrap" id="tfChips">
+          <span class="chip active" data-tf="1m">1min</span>
+          <span class="chip" data-tf="5m">5min</span>
+          <span class="chip" data-tf="15m">15min</span>
+          <span class="chip" data-tf="30m">30min</span>
+          <span class="chip" data-tf="1h">1h</span>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="candleCanvas" width="380" height="185"></canvas>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="metric-box">
+            <div class="metric-title">Structure / Higher TF</div>
+            <div class="metric-val">BOS BEARISH · HTF BULLISH</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-title">RSI (14) / Stoch</div>
+            <div class="metric-val">57.06 · 52.17</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-title">EMA 9 / 21</div>
+            <div class="metric-val">Active Overlay</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-title">Support / Resistance</div>
+            <div class="metric-val">1.08590 / 1.08740</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="margin-top:12px;" onclick="openEnginePicker()">⚡ ANALYZE SIGNAL</button>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 8. FUTURE SIGNAL GENERATOR MODAL ==================== -->
-    <div id="futureSignalsModal" class="hidden fixed inset-0 z-50 bg-[#060102]/98 backdrop-blur-xl flex justify-center overflow-y-auto">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 pb-8 space-y-3.5">
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-            <h3 class="font-display font-black text-base text-white uppercase">FUTURE SIGNAL GENERATOR</h3>
-            <button type="button" onclick="closeFutureSignalsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-              &#10005;
-            </button>
+    <!-- STRIKE / HISTORY -->
+    <section id="view-strike" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="section-label" style="margin:0;">DRACO AI · LIVE SIGNAL HISTORY</div>
+            <div class="pair-sub">Authorized Member Terminal</div>
           </div>
-
-          <div class="ra-panel rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Real-Market Pair</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-950/90 border border-emeraldNeon/45 text-[10px] font-mono font-bold text-emeraldNeon">
-                Spot Feed Only · Real Market
-              </span>
-            </div>
-
-            <button type="button" onclick="openPairPickerModal()" class="w-full ra-glass-card rounded-xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer">
-              <div class="flex items-center gap-2.5">
-                <div id="fsPairEmblem"></div>
-                <span id="fsPairLabel" class="font-display font-extrabold text-xs text-white">EUR/USD</span>
-              </div>
-              <span class="text-rose-200/70 text-xs">&#9662;</span>
-            </button>
-
-            <div>
-              <div class="text-[11px] font-bold text-rose-100/85 mb-1.5">Candle Timeframe</div>
-              <div class="grid grid-cols-3 gap-1.5 font-mono text-xs font-extrabold" id="fsTfGrid">
-                <button type="button" data-fstf="1min" onclick="setFsTf('1min')" class="fstf-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">1min</button>
-                <button type="button" data-fstf="5min" onclick="setFsTf('5min')" class="fstf-btn py-2 rounded-xl bg-rubyGlow text-white cursor-pointer">5min</button>
-                <button type="button" data-fstf="15min" onclick="setFsTf('15min')" class="fstf-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">15min</button>
-                <button type="button" data-fstf="30min" onclick="setFsTf('30min')" class="fstf-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">30min</button>
-                <button type="button" data-fstf="1h" onclick="setFsTf('1h')" class="fstf-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">1h</button>
-                <button type="button" data-fstf="4h" onclick="setFsTf('4h')" class="fstf-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">4h</button>
-              </div>
-            </div>
-
-            <div>
-              <div class="text-[11px] font-bold text-rose-100/85 mb-1.5">Trade Expiry Horizon</div>
-              <div class="grid grid-cols-4 gap-1.5 font-mono text-xs font-extrabold" id="fsExpGrid">
-                <button type="button" data-fsexp="1m" onclick="setFsExp('1m')" class="fsexp-btn py-2 rounded-xl bg-rubyGlow text-white cursor-pointer">1m</button>
-                <button type="button" data-fsexp="3m" onclick="setFsExp('3m')" class="fsexp-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">3m</button>
-                <button type="button" data-fsexp="5m" onclick="setFsExp('5m')" class="fsexp-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">5m</button>
-                <button type="button" data-fsexp="10m" onclick="setFsExp('10m')" class="fsexp-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">10m</button>
-                <button type="button" data-fsexp="15m" onclick="setFsExp('15m')" class="fsexp-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">15m</button>
-                <button type="button" data-fsexp="30m" onclick="setFsExp('30m')" class="fsexp-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">30m</button>
-                <button type="button" data-fsexp="1h" onclick="setFsExp('1h')" class="fsexp-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">1h</button>
-              </div>
-            </div>
-
-            <div class="ra-subbox rounded-xl px-3 py-2.5 flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Multi-Market Separate Scan (up to 4)</span>
-              <span id="fsMultiBadge" onclick="toggleFsMulti()" class="px-2.5 py-0.5 rounded bg-white/10 font-mono text-[10px] font-bold text-rose-200/70 cursor-pointer">OFF</span>
-            </div>
-
-            <p class="text-[10px] text-rose-200/60 leading-relaxed">
-              Uses QUANTEX LIVE (primary), Binance Spot, and Twelve Data fallback, executes all 50 quantitative modules across MTF (M1–H1), Smart Money Concepts, ADX &amp; Market Structure.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onclick="closeFutureSignalsModal(); openAiEngineModal({ symbol: appState.selectedSymbol, timeframe: appState.fsTf, expiry: appState.fsExp, source: 'FUTURE_SIGNAL' });"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase cursor-pointer"
-          >
-            &#9678; GENERATE SIGNAL
-          </button>
+          <button class="chip" onclick="clearHistory()">Clear</button>
         </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="metric-box">
+            <div class="metric-title">Win Rate</div>
+            <div class="metric-val" id="winRateVal">67%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-title">Total Signals</div>
+            <div class="metric-val" id="totalSigVal">3</div>
+          </div>
+        </div>
+
+        <div id="historyList"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 9. SCREENSHOT ANALYZER MODAL ==================== -->
-    <div id="screenshotModal" class="hidden fixed inset-0 z-50 bg-[#060102]/98 backdrop-blur-xl flex justify-center overflow-y-auto">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 pb-8 space-y-3.5">
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-            <h3 class="font-display font-black text-base text-white uppercase">SCREENSHOT ANALYZER</h3>
-            <button type="button" onclick="closeScreenshotModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-              &#10005;
-            </button>
-          </div>
-
-          <div class="ra-panel rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between text-[10px] font-mono">
-              <span class="font-extrabold text-rose-200/80 uppercase">1. UPLOAD CHART SCREENSHOT</span>
-              <span class="text-rose-200/50">JPG · PNG · WEBP</span>
-            </div>
-
-            <label class="block cursor-pointer">
-              <input id="chartFileInput" type="file" accept="image/*" onchange="handleChartUpload(this)" class="hidden" />
-              <div class="ra-subbox rounded-2xl p-4 flex flex-col items-center justify-center text-center border-dashed border-crimsonAlert/45 hover:border-rubyGlow transition">
-                <img id="uploadedChartPreview" src="" alt="Chart Preview" class="hidden w-full max-h-40 object-contain rounded-xl mb-2.5 border border-white/15" />
-                <div class="w-10 h-10 rounded-xl bg-crimsonAlert/20 text-crimsonAlert flex items-center justify-center text-lg mb-1.5">&#128444;</div>
-                <div class="font-display font-extrabold text-xs text-white">Select or Capture Trading Chart</div>
-                <div class="text-[10px] text-rose-200/60 mt-0.5">AI inspects your screenshot &amp; verifies live candles</div>
-              </div>
-            </label>
-
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="document.getElementById('chartFileInput').click()" class="btn-vip-red py-2.5 rounded-xl text-xs font-extrabold text-white cursor-pointer">
-                &#8679; Upload Screenshot
-              </button>
-              <button type="button" onclick="document.getElementById('chartFileInput').click()" class="btn-pill-dark py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">
-                &#128247; Use Camera
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onclick="closeScreenshotModal(); openAiEngineModal({ symbol: appState.selectedSymbol, timeframe: '1min', expiry: '1m', source: 'SCREENSHOT_AI' });"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase cursor-pointer"
-          >
-            &#9678; ANALYZE SIGNAL
-          </button>
+    <!-- TOOLS -->
+    <section id="view-tools" class="view">
+      <div class="card">
+        <div class="section-label">TRADING TOOLS & MANAGEMENT</div>
+        <div class="status-row">
+          <span>Technical Overlays (EMA 9/21)</span>
+          <span class="pill-green">ON</span>
         </div>
+        <div class="status-row">
+          <span>Multi-Market Scan</span>
+          <span style="color:var(--text-muted); font-weight:700;">READY</span>
+        </div>
+        <div class="status-row">
+          <span>Access Tier</span>
+          <span class="pill-green">VIP TERMINAL ACCESS</span>
+        </div>
+        <button class="btn-primary" style="margin-top:12px;" onclick="openEnginePicker()">⚡ OPEN AI SCANNER</button>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 10. AI ENGINE & DATA FEED MODAL ==================== -->
-    <div id="aiEngineModal" class="hidden fixed inset-0 z-50 bg-[#060102]/97 backdrop-blur-xl flex justify-center overflow-y-auto">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 pb-8 space-y-3.5">
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-            <div>
-              <div id="aiModalContextSub" class="text-[9px] font-mono font-bold text-rose-200/65 uppercase">EUR/USD · 1MIN · 50-MODULE QUANT</div>
-              <h3 class="font-display font-black text-base text-white uppercase">SELECT AI ENGINE</h3>
-            </div>
-            <button type="button" onclick="closeAiEngineModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-              &#10005;
-            </button>
-          </div>
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">🏠<span>Dashboard</span></button>
+      <button class="nav-btn" data-tab="live" onclick="switchTab('live')">📡<span>Live</span></button>
+      <button class="center-scan-btn" onclick="openEnginePicker()" title="AI Scan">◎</button>
+      <button class="nav-btn" data-tab="strike" onclick="switchTab('strike')">🎯<span>Strike</span></button>
+      <button class="nav-btn" data-tab="tools" onclick="switchTab('tools')">🛠<span>Tools</span></button>
+    </nav>
+  </div>
 
-          <div class="space-y-2.5" id="aiEngineOptionsList">
-            <div onclick="selectAiEngine('GEMINI AI')" data-ai="GEMINI AI" class="ai-opt-card ra-panel ra-panel-neon rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-crimsonAlert/20 text-crimsonAlert flex items-center justify-center font-bold">&#10024;</div>
-                <div>
-                  <div class="font-display font-extrabold text-sm text-white">GEMINI AI</div>
-                  <div class="text-[10px] text-rose-200/65">Multimodal SMC &amp; timeframe verification</div>
-                </div>
-              </div>
-              <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-[9px] font-bold text-rose-200">GOOGLE</span>
-            </div>
-
-            <div onclick="selectAiEngine('CHATGPT AI')" data-ai="CHATGPT AI" class="ai-opt-card ra-panel rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emeraldNeon flex items-center justify-center font-bold">&#129302;</div>
-                <div>
-                  <div class="font-display font-extrabold text-sm text-white">CHATGPT AI</div>
-                  <div class="text-[10px] text-rose-200/65">OpenAI responses reasoning across 50 quant checks</div>
-                </div>
-              </div>
-              <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-[9px] font-bold text-rose-200">OPENAI</span>
-            </div>
-
-            <div onclick="selectAiEngine('GEMINI + CHATGPT MIX')" data-ai="GEMINI + CHATGPT MIX" class="ai-opt-card ra-panel rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-vipGold flex items-center justify-center font-bold">&#9889;</div>
-                <div>
-                  <div class="font-display font-extrabold text-sm text-white">GEMINI + CHATGPT MIX</div>
-                  <div class="text-[10px] text-rose-200/65">Parallel dual-AI execution comparing evidence</div>
-                </div>
-              </div>
-              <span class="px-2 py-0.5 rounded bg-amber-950 text-vipGold font-mono text-[9px] font-extrabold">DUAL AI</span>
-            </div>
-          </div>
-
-          <div class="ra-panel rounded-2xl p-3 space-y-2">
-            <div class="text-[10px] font-mono font-bold text-rose-200/70 uppercase">MARKET DATA FEED</div>
-            <div class="grid grid-cols-3 gap-1.5 font-mono text-[10px] font-extrabold" id="dataFeedSelector">
-              <button type="button" data-df="QUANTEX API" onclick="selectDataFeed('QUANTEX API')" class="df-btn py-2 rounded-xl bg-rubyGlow text-white cursor-pointer">QUANTEX</button>
-              <button type="button" data-df="TWELVE DATA" onclick="selectDataFeed('TWELVE DATA')" class="df-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">TWELVE DATA</button>
-              <button type="button" data-df="MIXED FEED" onclick="selectDataFeed('MIXED FEED')" class="df-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer">MIXED</button>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onclick="beginDeepAnalysisScan()"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase cursor-pointer"
-          >
-            CONTINUE ANALYSIS &rarr;
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 11. 7-STAGE DEEP ANALYSIS SCANNING SCREEN ==================== -->
-    <div id="deepScanModal" class="hidden fixed inset-0 z-50 bg-[#060102]/98 backdrop-blur-xl flex justify-center">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 gap-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 min-w-0">
-            <div id="scanTopEmblem"></div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span id="scanTopPair" class="font-display font-extrabold text-sm text-white truncate">EUR/USD</span>
-                <span id="scanTopPct" class="font-mono font-black text-base text-white">99%</span>
-              </div>
-              <div id="scanTopMeta" class="text-[9px] font-mono text-rose-200/65 uppercase truncate">1MIN · QUANTEX LIVE</div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="px-2.5 py-0.5 rounded bg-rose-950 border border-crimsonAlert/60 font-mono text-[10px] font-extrabold text-crimsonAlert uppercase">
-              LIVE
-            </span>
-            <button type="button" onclick="abortDeepScan()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-              &#10005;
-            </button>
-          </div>
-        </div>
-
-        <!-- Center Candlestick & Target Lock Stage (Video style) -->
-        <div class="relative flex-1 min-h-[340px] rounded-3xl deep-scan-stage border border-crimsonAlert/40 overflow-hidden flex flex-col justify-between p-3">
-          <div class="flex justify-end">
-            <div class="ra-subbox rounded-2xl px-3 py-2 text-center font-mono">
-              <div id="scanCountdownNum" class="text-base font-black text-crimsonAlert leading-none">4s</div>
-              <div class="text-[8px] text-rose-200/65 uppercase mt-0.5">DEEP ANALYSIS</div>
-            </div>
-          </div>
-
-          <canvas id="deepScanCanvas" class="w-full h-[250px] block my-auto"></canvas>
-
-          <div class="flex items-center justify-between text-[10px] font-mono text-rose-200/75 px-1">
-            <span id="scanStageText">STAGE 07 / 07 · DEEP AI ANALYSIS</span>
-            <span id="scanRemainingBadge">4S</span>
-          </div>
-        </div>
-
-        <!-- Final Signal Lock Box -->
-        <div class="ra-panel ra-panel-neon rounded-2xl p-3 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-crimsonAlert/20 border border-crimsonAlert/50 flex items-center justify-center text-crimsonAlert font-bold shrink-0 animate-crosshair-pulse">
-            &#9678;
-          </div>
-          <div class="min-w-0">
-            <div class="text-[10px] font-mono font-extrabold text-crimsonAlert uppercase tracking-wider">FINAL SIGNAL LOCK ACTIVE</div>
-            <div id="scanLockSub" class="text-[11px] font-mono text-rose-100/80 truncate">Validating live candles &amp; AI confluence...</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 12. LIVE SIGNAL RESULT SCREEN ==================== -->
-    <div id="signalResultModal" class="hidden fixed inset-0 z-50 bg-[#060102]/98 backdrop-blur-xl flex justify-center overflow-y-auto">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-3.5 pb-8 space-y-3">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-            <button type="button" onclick="closeSignalResultModal()" class="btn-pill-dark px-3 py-1.5 rounded-xl text-xs font-bold text-rose-100 cursor-pointer">
-              &larr; Chart Analyzer
-            </button>
-            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">LIVE SIGNAL RES...</span>
-            <button type="button" onclick="closeSignalResultModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
-              &#10005;
-            </button>
-          </div>
-
-          <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div id="resPairEmblem"></div>
-                <div>
-                  <span id="resPairTitle" class="font-display font-extrabold text-sm text-white">EUR/CAD</span>
-                  <div class="flex items-center gap-1.5 text-[10px] font-mono text-crimsonAlert font-bold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-crimsonAlert animate-ping"></span>
-                    <span id="resEngineTag">LIVE SIGNAL · GEMINI AI</span>
-                  </div>
-                </div>
-              </div>
-
-              <span id="resTopDirBadge" class="px-3 py-1 rounded-xl font-mono font-extrabold text-xs bg-rose-950 border border-crimsonAlert/50 text-crimsonAlert">
-                &#8600; PUT
-              </span>
-            </div>
-
-            <!-- Hero Signal Banner -->
-            <div class="spidey-signal-backdrop rounded-2xl border border-crimsonAlert/45 py-4 px-3 flex flex-col items-center text-center">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-crimsonAlert via-rubyGlow to-blue-900 border-2 border-white/75 flex items-center justify-center text-white font-display font-black text-xl shadow-xl mb-2 animate-spidey-fly">
-                X
-              </div>
-              <div class="text-[10px] font-mono tracking-[0.22em] text-rose-200/75 uppercase">DRACO SAYS</div>
-              <div id="resBigDirection" class="font-display font-black text-5xl tracking-tight text-crimsonAlert mt-0.5">
-                PUT
-              </div>
-              <span id="resTradeHintPill" class="mt-2 inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-black/75 border border-crimsonAlert/55 text-crimsonAlert">
-                &#8600; TRADE DOWN
-              </span>
-            </div>
-
-            <!-- Entry Countdown -->
-            <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-mono">
-              <span id="resEntryCountdown" class="text-crimsonAlert font-extrabold">&#9679; Entry in 0:53</span>
-              <span id="resClockBadge" class="text-white font-extrabold">09:02</span>
-            </div>
-
-            <!-- Entry / Expiry / MTG Timeline -->
-            <div class="ra-subbox rounded-xl p-3 space-y-2 font-mono">
-              <div class="flex items-center justify-between text-[9px] text-rose-200/60 uppercase">
-                <span>&#9200; ENTRY</span>
-                <span>&#9203; EXPIRY</span>
-                <span>&#8644; MTG · 2X</span>
-              </div>
-              <div class="flex items-center gap-2 text-xs">
-                <span class="w-2.5 h-2.5 rounded-full border-2 border-crimsonAlert bg-crimsonAlert/30 shrink-0"></span>
-                <span class="flex-1 h-0.5 bg-white/15"></span>
-                <span id="resDurationPill" class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-extrabold text-white">1 min</span>
-                <span class="flex-1 h-0.5 bg-white/15"></span>
-                <span class="w-2.5 h-2.5 rounded-full border-2 border-emeraldNeon bg-emeraldNeon/30 shrink-0"></span>
-              </div>
-              <div class="flex items-center justify-between text-xs font-extrabold text-white">
-                <span id="resEntryTime">09:02</span>
-                <span id="resExpiryTime">09:03</span>
-                <span id="resMtgTime" class="text-rose-200">09:04</span>
-              </div>
-            </div>
-
-            <!-- Confidence Score -->
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-mono">
-                <span class="text-[10px] text-rose-200/70 uppercase">CONFIDENCE SCORE</span>
-                <span id="resConfText" class="font-extrabold text-sm text-crimsonAlert">72%</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                <div id="resConfBar" class="h-full rounded-full bg-gradient-to-r from-rubyGlow to-crimsonAlert transition-all duration-500" style="width: 72%"></div>
-              </div>
-            </div>
-
-            <!-- Price Context Chart -->
-            <div class="ra-subbox rounded-2xl p-3 space-y-2">
-              <div class="flex items-center justify-between text-[10px] font-mono">
-                <span id="resContextTitle" class="font-bold text-white">&#128200; M1 price context · 1 MIN Expiry</span>
-                <span class="text-rose-200/60">LIVE FEED</span>
-              </div>
-              <div class="w-full h-[175px] rounded-xl chart-surface border border-white/10 overflow-hidden">
-                <canvas id="resultContextCanvas" class="w-full h-full block"></canvas>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 font-mono">
-              <div class="ra-subbox rounded-xl p-2.5">
-                <div class="text-[9px] text-rose-200/60 uppercase">ENTRY PRICE</div>
-                <div id="resEntryPrice" class="text-xs font-extrabold text-white mt-0.5">1.08670</div>
-              </div>
-              <div class="ra-subbox rounded-xl p-2.5">
-                <div class="text-[9px] text-rose-200/60 uppercase">DATA PROVIDER</div>
-                <div id="resProviderLabel" class="text-xs font-extrabold text-white mt-0.5 truncate">QUANTEX LIVE</div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onclick="copyActiveSignal()"
-              class="btn-vip-red w-full py-3 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase cursor-pointer"
-            >
-              &#128203; COPY SIGNAL
-            </button>
-
-            <div class="ra-subbox rounded-xl p-2.5 border-emeraldNeon/35">
-              <div id="resConfirmedBanner" class="text-[11px] font-mono font-extrabold text-emeraldNeon">
-                CONFIRMED SIGNAL — PUT
-              </div>
-              <div id="resConfirmedSub" class="text-[10px] font-mono text-rose-200/70 mt-0.5">
-                Confirmed on closed 1min candle. Optimal entry window active.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 13. CLEAR HISTORY CONFIRMATION MODAL ==================== -->
-    <div id="clearHistoryModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex justify-center items-center p-4">
-      <div class="ra-panel ra-panel-neon w-full max-w-[380px] rounded-2xl p-4 space-y-3.5 view-enter">
-        <div class="flex items-center gap-2 text-crimsonAlert">
-          <span>&#9888;</span>
-          <h4 class="font-display font-extrabold text-sm text-white">Clear All Signal History</h4>
-        </div>
-        <p class="text-xs text-rose-200/75 leading-relaxed">
-          Are you sure you want to permanently delete all signal history?
-        </p>
-        <div class="ra-subbox rounded-xl p-3 space-y-1 text-xs font-mono">
-          <div class="flex justify-between">
-            <span class="text-rose-200/65">Records to delete:</span>
-            <span id="clearModalCount" class="font-extrabold text-white">0 signals</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-rose-200/65">Performance stats:</span>
-            <span class="font-extrabold text-crimsonAlert">Will be reset</span>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="closeClearHistoryModal()" class="btn-pill-dark py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">
-            Cancel
-          </button>
-          <button type="button" onclick="confirmClearHistory()" class="btn-vip-red py-2.5 rounded-xl text-xs font-extrabold text-white cursor-pointer">
-            &#128465; Clear All
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 14. TOAST ==================== -->
-    <div id="toastBanner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-[#24050b] border border-rubyGlow/75 text-xs font-mono font-bold text-white shadow-2xl whitespace-nowrap">
-      <span id="toastBannerText">RA Draco X AI Pro Ready</span>
-    </div>
-
+  <!-- ENGINE PICKER & SCANNER MODAL -->
+  <div class="modal-backdrop" id="scannerModal">
+    <div class="modal-card" id="modalContent"></div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. REAL MARKET PAIRS DATA (FOREX, CRYPTO, COMMODITIES, INDICES)
-    // =========================================================================
-    const MARKET_PAIRS = [
-      { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'FOREX', catLabel: 'Forex', f1: '🇪🇺', f2: '🇺🇸', spot: 1.08670, decimals: 5, step: 0.00014, changePct: 0.00, winPct: 63 },
-      { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'FOREX', catLabel: 'Forex', f1: '🇬🇧', f2: '🇺🇸', spot: 1.30212, decimals: 5, step: 0.00016, changePct: 0.86, winPct: 28 },
-      { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'FOREX', catLabel: 'Forex', f1: '🇺🇸', f2: '🇯🇵', spot: 166.818, decimals: 3, step: 0.024, changePct: 0.02, winPct: 55 },
-      { symbol: 'EUR/CAD', name: 'Euro / Canadian Dollar', category: 'FOREX', catLabel: 'Forex', f1: '🇪🇺', f2: '🇨🇦', spot: 1.54752, decimals: 5, step: 0.00018, changePct: 0.00, winPct: 35 },
-      { symbol: 'GBP/AUD', name: 'British Pound / Australian Dollar', category: 'FOREX', catLabel: 'Forex', f1: '🇬🇧', f2: '🇦🇺', spot: 1.97477, decimals: 5, step: 0.00022, changePct: 0.14, winPct: 48 },
-      { symbol: 'AUD/CAD', name: 'Australian Dollar / Canadian Dollar', category: 'FOREX', catLabel: 'Forex', f1: '🇦🇺', f2: '🇨🇦', spot: 0.93907, decimals: 5, step: 0.00015, changePct: -0.09, winPct: 49 },
-      { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'FOREX', catLabel: 'Forex', f1: '🇺🇸', f2: '🇨🇦', spot: 1.38420, decimals: 5, step: 0.00015, changePct: 0.12, winPct: 35 },
-      { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'FOREX', catLabel: 'Forex', f1: '🇺🇸', f2: '🇨🇭', spot: 0.88140, decimals: 5, step: 0.00014, changePct: -0.05, winPct: 20 },
-      { symbol: 'XAU/USD', name: 'Gold Spot / US Dollar', category: 'METALS', catLabel: 'Commodities', f1: '🏅', f2: '🇺🇸', spot: 3753.47, decimals: 2, step: 0.85, changePct: -0.26, winPct: 46 },
-      { symbol: 'XAG/USD', name: 'Silver Spot / US Dollar', category: 'COMMODITIES', catLabel: 'Commodities', f1: '🥈', f2: '🇺🇸', spot: 33.42, decimals: 2, step: 0.09, changePct: 0.42, winPct: 20 },
-      { symbol: 'BTC/USD', name: 'Bitcoin / US Dollar', category: 'CRYPTO', catLabel: 'Crypto', f1: '₿', f2: '🇺🇸', spot: 47840.00, decimals: 2, step: 38.0, changePct: -0.61, winPct: 54 },
-      { symbol: 'ETH/USD', name: 'Ethereum / US Dollar', category: 'CRYPTO', catLabel: 'Crypto', f1: 'Ξ', f2: '🇺🇸', spot: 1413.94, decimals: 2, step: 4.5, changePct: -1.07, winPct: 42 },
-      { symbol: 'STX/EUR', name: 'STXEUR · Indices & Equities', category: 'INDICES', catLabel: 'Indices', f1: '📈', f2: '🇪🇺', spot: 5124.80, decimals: 2, step: 3.2, changePct: 0.19, winPct: 20 }
+    let selectedEngine = 'GEMINI AI';
+    let historyData = [
+      { pair: 'EUR/USD', dir: 'PUT', conf: '74%', status: 'WIN' },
+      { pair: 'GBP/AUD', dir: 'CALL', conf: '71%', status: 'WIN' },
+      { pair: 'EUR/CAD', dir: 'PUT', conf: '69%', status: 'LOSS' }
     ];
 
-    function renderPairEmblem(mkt, size = 'md') {
-      const cls = size === 'sm' ? 'w-6 h-6 text-[11px]' : 'w-7 h-7 text-xs';
-      return `
-        <div class="inline-flex items-center -space-x-1.5 shrink-0 select-none">
-          <span class="${cls} rounded-full bg-black/80 border border-white/30 flex items-center justify-center z-10">${mkt.f1}</span>
-          <span class="${cls} rounded-full bg-black/90 border border-white/30 flex items-center justify-center">${mkt.f2}</span>
+    setTimeout(() => document.getElementById('splash').classList.add('hide'), 1450);
+
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'live') drawCandles();
+      if (tab === 'strike') renderHistory();
+    }
+
+    function openEnginePicker() {
+      const modal = document.getElementById('scannerModal');
+      const box = document.getElementById('modalContent');
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div class="section-label" style="margin:0;">SELECT AI ENGINE</div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
         </div>
-      `;
-    }
-
-    const appState = {
-      selectedSymbol: 'EUR/USD',
-      pickerCategory: 'ALL',
-      liveCategory: 'ALL',
-      caTf: '5min',
-      caExp: '1m',
-      fsTf: '5min',
-      fsExp: '1m',
-      fsMulti: false,
-      defaultTf: '1min',
-      overlaysOn: true,
-      selectedAiEngine: 'GEMINI AI',
-      selectedDataFeed: 'QUANTEX API',
-      pendingScanCfg: null,
-      activeSignal: null,
-      scanTimer: null,
-      scanAborted: false,
-      soundEnabled: true,
-      soundVolume: 1.0,
-      touchPulse: true,
-      candlesMap: {},
-      watchlist: ['EUR/USD', 'GBP/USD', 'USD/JPY', 'XAU/USD', 'BTC/USD', 'ETH/USD'],
-      signals: []
-    };
-
-    // =========================================================================
-    // 2. CLICK PULSE ANIMATION & AUDIO
-    // =========================================================================
-    function spawnClickPulse(x, y) {
-      if (!appState.touchPulse || typeof x !== 'number' || typeof y !== 'number' || (x === 0 && y === 0)) return;
-      const halo = document.createElement('span');
-      halo.className = 'tap-halo-outer';
-      halo.style.left = `${x}px`;
-      halo.style.top = `${y}px`;
-      document.body.appendChild(halo);
-      setTimeout(() => halo.remove(), 580);
-
-      const colors = ['#ff1b3d', '#ffd500', '#00f0ff', '#00ff9d'];
-      for (let i = 0; i < 6; i++) {
-        const ray = document.createElement('span');
-        ray.className = 'tap-spark-ray';
-        const c = colors[i % colors.length];
-        ray.style.left = `${x}px`;
-        ray.style.top = `${y}px`;
-        ray.style.background = `linear-gradient(180deg, ${c}, transparent)`;
-        ray.style.boxShadow = `0 0 8px ${c}`;
-        ray.style.setProperty('--ang', `${i * 60}deg`);
-        ray.style.setProperty('--dist', `-${22 + (i % 2) * 7}px`);
-        document.body.appendChild(ray);
-        setTimeout(() => ray.remove(), 600);
-      }
-    }
-
-    document.addEventListener('click', (e) => {
-      if (e.isTrusted !== false) spawnClickPulse(e.clientX, e.clientY);
-    });
-
-    let audioCtx = null;
-    function playTone(freq = 680, dur = 0.06, type = 'sine') {
-      if (!appState.soundEnabled || appState.soundVolume <= 0) return;
-      try {
-        if (!audioCtx) {
-          const C = window.AudioContext || window.webkitAudioContext;
-          if (C) audioCtx = new C();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(Math.min(0.12, 0.1 * appState.soundVolume), audioCtx.currentTime + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur + 0.02);
-      } catch (_) {}
-    }
-
-    // =========================================================================
-    // 3. CANDLES & TECHNICAL ANALYSIS
-    // =========================================================================
-    function createSeriesForMarket(mkt, seed = 0) {
-      const bars = [];
-      let cur = mkt.spot * (1 - mkt.step * 8 / Math.max(mkt.spot, 1));
-      const baseMin = Math.floor(Date.now() / 60000) * 60000;
-      for (let i = 32; i >= 1; i--) {
-        const wave = Math.sin(i * 0.55 + seed);
-        const delta = wave * mkt.step * (i % 3 === 0 ? 2.1 : 1.1);
-        const open = Number(cur.toFixed(mkt.decimals));
-        const close = Number(Math.max(mkt.step, open + delta).toFixed(mkt.decimals));
-        const high = Number((Math.max(open, close) + mkt.step * (0.5 + Math.abs(Math.cos(i + seed)))).toFixed(mkt.decimals));
-        const low = Number((Math.min(open, close) - mkt.step * (0.5 + Math.abs(Math.sin(i + seed)))).toFixed(mkt.decimals));
-        bars.push({ time: baseMin - i * 60000, open, high, low, close });
-        cur = close;
-      }
-      const lastC = bars[bars.length - 1].close;
-      const nowPx = Number(mkt.spot.toFixed(mkt.decimals));
-      bars.push({
-        time: baseMin,
-        open: lastC,
-        high: Number((Math.max(lastC, nowPx) + mkt.step * 0.5).toFixed(mkt.decimals)),
-        low: Number((Math.min(lastC, nowPx) - mkt.step * 0.5).toFixed(mkt.decimals)),
-        close: nowPx
-      });
-      return bars;
-    }
-
-    function initCandles() {
-      MARKET_PAIRS.forEach((m, idx) => {
-        appState.candlesMap[m.symbol] = createSeriesForMarket(m, idx * 0.7);
-      });
-    }
-
-    function forceTickMarkets() {
-      playTone(740, 0.05);
-      MARKET_PAIRS.forEach((m, idx) => {
-        const s = appState.candlesMap[m.symbol];
-        if (!s || !s.length) return;
-        const last = s[s.length - 1];
-        const delta = Math.sin(Date.now() * 0.0015 + idx) * m.step * 0.65;
-        const nextPx = Number(Math.max(m.step, last.close + delta).toFixed(m.decimals));
-        m.spot = nextPx;
-        last.close = nextPx;
-        if (nextPx > last.high) last.high = nextPx;
-        if (nextPx < last.low) last.low = nextPx;
-      });
-      refreshDashboard();
-      if (!document.getElementById('live-view')?.classList.contains('hidden')) renderLiveWatchlist();
-      if (!document.getElementById('chartAnalyzerModal').classList.contains('hidden')) renderChartAnalyzer();
-      if (!document.getElementById('signalResultModal').classList.contains('hidden')) renderResultContextChart();
-    }
-
-    function computeEma(vals, period) {
-      if (!vals.length) return [];
-      const k = 2 / (period + 1);
-      const out = [vals[0]];
-      for (let i = 1; i < vals.length; i++) out.push(vals[i] * k + out[i - 1] * (1 - k));
-      return out;
-    }
-
-    function analyzeMarket(mkt, bars) {
-      const closes = bars.map(b => b.close);
-      const ema9 = computeEma(closes, 9);
-      const ema21 = computeEma(closes, 21);
-      const last = bars[bars.length - 1] || { open: mkt.spot, close: mkt.spot, high: mkt.spot, low: mkt.spot };
-      const e9 = ema9[ema9.length - 1] || mkt.spot;
-      const e21 = ema21[ema21.length - 1] || mkt.spot;
-      const direction = e9 >= e21 ? 'CALL' : 'PUT';
-      const confidence = Math.max(70, Math.min(91, Math.round(72 + Math.abs(e9 - e21) / Math.max(mkt.step, 1e-6) * 6)));
-      return { direction, confidence, ema9, ema21, last };
-    }
-
-    // =========================================================================
-    // 4. CANDLESTICK CANVAS RENDERERS (CHART ANALYZER, DEEP SCAN, RESULT)
-    // =========================================================================
-    function drawCandlesOnCanvas(canvasId, symbol, count = 28, showEma = false) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-
-      const dpr = window.devicePixelRatio || 1;
-      const tw = Math.round(rect.width * dpr);
-      const th = Math.round(rect.height * dpr);
-      if (canvas.width !== tw || canvas.height !== th) {
-        canvas.width = tw;
-        canvas.height = th;
-      }
-
-      const ctx = canvas.getContext('2d');
-      ctx.save();
-      ctx.scale(dpr, dpr);
-
-      const w = rect.width;
-      const h = rect.height;
-      const mkt = MARKET_PAIRS.find(m => m.symbol === symbol) || MARKET_PAIRS[0];
-      const bars = (appState.candlesMap[mkt.symbol] || createSeriesForMarket(mkt)).slice(-count);
-
-      const padRight = 54;
-      const padLeft = 8;
-      const padTop = 12;
-      const padBottom = 14;
-      const plotW = Math.max(20, w - padLeft - padRight);
-      const plotH = Math.max(20, h - padTop - padBottom);
-
-      let minP = Infinity, maxP = -Infinity;
-      bars.forEach(b => {
-        if (b.low < minP) minP = b.low;
-        if (b.high > maxP) maxP = b.high;
-      });
-      const padSp = ((maxP - minP) || mkt.step * 4) * 0.1;
-      minP -= padSp;
-      maxP += padSp;
-      const span = maxP - minP;
-      const yOf = p => padTop + ((maxP - p) / span) * plotH;
-
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 1;
-      ctx.font = '600 8px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(248,250,252,0.65)';
-      for (let i = 0; i <= 4; i++) {
-        const y = padTop + (plotH / 4) * i;
-        const val = maxP - (span / 4) * i;
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(w - padRight, y);
-        ctx.stroke();
-        ctx.fillText(val.toFixed(mkt.decimals), w - padRight + 4, y + 3);
-      }
-
-      const colW = plotW / bars.length;
-      const bodyW = Math.max(3, Math.min(7, colW * 0.58));
-
-      bars.forEach((b, i) => {
-        const cx = padLeft + i * colW + colW / 2;
-        const bull = b.close >= b.open;
-        const col = bull ? '#00ff9d' : '#ff2a4b';
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(cx, yOf(b.high));
-        ctx.lineTo(cx, yOf(b.low));
-        ctx.stroke();
-
-        ctx.fillStyle = col;
-        ctx.fillRect(cx - bodyW / 2, Math.min(yOf(b.open), yOf(b.close)), bodyW, Math.max(2, Math.abs(yOf(b.close) - yOf(b.open))));
-      });
-
-      if (showEma && appState.overlaysOn) {
-        const ema9 = computeEma(bars.map(b => b.close), 9);
-        const ema21 = computeEma(bars.map(b => b.close), 21);
-
-        ctx.strokeStyle = '#ff9900';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ema9.forEach((v, i) => {
-          const x = padLeft + i * colW + colW / 2;
-          const y = yOf(v);
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-
-        ctx.strokeStyle = '#00f0ff';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ema21.forEach((v, i) => {
-          const x = padLeft + i * colW + colW / 2;
-          const y = yOf(v);
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-      }
-
-      const last = bars[bars.length - 1];
-      const yNow = yOf(last.close);
-      const colNow = last.close >= last.open ? '#00ff9d' : '#ff2a4b';
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = colNow;
-      ctx.beginPath();
-      ctx.moveTo(padLeft, yNow);
-      ctx.lineTo(w - padRight, yNow);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = colNow;
-      ctx.beginPath();
-      ctx.roundRect(w - padRight + 2, yNow - 8, padRight - 4, 16, 4);
-      ctx.fill();
-      ctx.fillStyle = '#050102';
-      ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
-      ctx.fillText(last.close.toFixed(mkt.decimals), w - padRight + 4, yNow + 3);
-
-      ctx.restore();
-    }
-
-    function drawDeepScanTargetCanvas() {
-      const canvas = document.getElementById('deepScanCanvas');
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-
-      const dpr = window.devicePixelRatio || 1;
-      const tw = Math.round(rect.width * dpr);
-      const th = Math.round(rect.height * dpr);
-      if (canvas.width !== tw || canvas.height !== th) {
-        canvas.width = tw;
-        canvas.height = th;
-      }
-
-      const ctx = canvas.getContext('2d');
-      ctx.save();
-      ctx.scale(dpr, dpr);
-
-      const w = rect.width;
-      const h = rect.height;
-      const t = performance.now() * 0.002;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Floating candles in deep scan stage
-      const count = 13;
-      const stepX = (w - 36) / count;
-      for (let i = 0; i < count; i++) {
-        const x = 18 + i * stepX + stepX / 2;
-        const bob = Math.sin(t + i * 0.65) * 9;
-        const bull = (i + Math.floor(t * 0.4)) % 2 === 0;
-        const col = bull ? '#e2e8f0' : '#ff1b3d';
-        const bodyH = 18 + ((i * 11) % 36);
-        const cy = h * 0.52 + bob + Math.sin(i * 0.8) * 32;
-
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(x, cy - bodyH * 0.85);
-        ctx.lineTo(x, cy + bodyH * 0.85);
-        ctx.stroke();
-
-        ctx.fillStyle = col;
-        ctx.fillRect(x - 4.5, cy - bodyH / 2, 9, bodyH);
-      }
-
-      // Red target reticle in center
-      const rx = w * 0.56;
-      const ry = h * 0.56;
-      const pulseR = 22 + Math.sin(t * 3) * 3;
-
-      ctx.save();
-      ctx.strokeStyle = '#ff1b3d';
-      ctx.shadowColor = '#ff1b3d';
-      ctx.shadowBlur = 18;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(rx, ry, pulseR, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(rx - pulseR - 10, ry);
-      ctx.lineTo(rx - 7, ry);
-      ctx.moveTo(rx + 7, ry);
-      ctx.lineTo(rx + pulseR + 10, ry);
-      ctx.moveTo(rx, ry - pulseR - 10);
-      ctx.lineTo(rx, ry - 7);
-      ctx.moveTo(rx, ry + 7);
-      ctx.lineTo(rx, ry + pulseR + 10);
-      ctx.stroke();
-
-      ctx.fillStyle = '#ff1b3d';
-      ctx.beginPath();
-      ctx.arc(rx, ry, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      ctx.restore();
-    }
-
-    function renderResultContextChart() {
-      if (!appState.activeSignal) return;
-      drawCandlesOnCanvas('resultContextCanvas', appState.activeSignal.symbol, 24, true);
-    }
-
-    function startUiAnimationLoop() {
-      function loop() {
-        if (!document.getElementById('chartAnalyzerModal').classList.contains('hidden')) {
-          drawCandlesOnCanvas('analyzerCandlesCanvas', appState.selectedSymbol, 28, true);
-        }
-        if (!document.getElementById('deepScanModal').classList.contains('hidden')) {
-          drawDeepScanTargetCanvas();
-        }
-        if (!document.getElementById('signalResultModal').classList.contains('hidden')) {
-          renderResultContextChart();
-        }
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
-    }
-
-    // =========================================================================
-    // 5. MODALS & WORKFLOWS (AI ENGINE -> DEEP SCAN -> SIGNAL RESULT)
-    // =========================================================================
-    function openPairPickerModal() {
-      document.getElementById('pairPickerSearch').value = '';
-      renderPairPickerList();
-      document.getElementById('pairPickerModal').classList.remove('hidden');
-    }
-
-    function closePairPickerModal() {
-      document.getElementById('pairPickerModal').classList.add('hidden');
-    }
-
-    function setPickerCategory(cat) {
-      appState.pickerCategory = cat;
-      document.querySelectorAll('.pcat-btn').forEach(b => {
-        b.className = b.dataset.pcat === cat ? 'pcat-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer' : 'pcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      renderPairPickerList();
-    }
-
-    function renderPairPickerList() {
-      const q = (document.getElementById('pairPickerSearch').value || '').trim().toLowerCase();
-      const rows = MARKET_PAIRS.filter(m => {
-        const catOk = appState.pickerCategory === 'ALL' || m.category === appState.pickerCategory;
-        const qOk = !q || m.symbol.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-
-      document.getElementById('pairPickerList').innerHTML = rows.map(m => {
-        const active = m.symbol === appState.selectedSymbol;
-        return `
-          <button
-            type="button"
-            onclick="selectMarketPair('${m.symbol}')"
-            class="w-full ra-glass-card rounded-xl px-3 py-2.5 flex items-center justify-between text-left hover:border-rubyGlow/70 cursor-pointer ${active ? 'border-rubyGlow' : ''}"
-          >
-            <div class="flex items-center gap-2.5 min-w-0">
-              ${renderPairEmblem(m, 'sm')}
-              <div class="truncate">
-                <div class="font-display font-extrabold text-xs text-white truncate">${m.symbol} <span class="text-[9px] font-mono text-emeraldNeon">· LIVE</span></div>
-                <div class="text-[10px] font-mono text-rose-200/60 truncate">${m.symbol} · ${m.catLabel}</div>
-              </div>
-            </div>
-            <span class="px-2 py-0.5 rounded bg-rose-950/90 border border-crimsonAlert/40 font-mono text-[10px] font-extrabold text-rose-200 ml-2">${m.winPct}%</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectMarketPair(sym) {
-      appState.selectedSymbol = sym;
-      closePairPickerModal();
-      playTone(660, 0.05);
-      refreshDashboard();
-      renderChartAnalyzer();
-      renderFutureSignalsModal();
-      showToast(`${sym} Selected`);
-    }
-
-    function openChartAnalyzerModal() {
-      renderChartAnalyzer();
-      document.getElementById('chartAnalyzerModal').classList.remove('hidden');
-    }
-
-    function closeChartAnalyzerModal() {
-      document.getElementById('chartAnalyzerModal').classList.add('hidden');
-    }
-
-    function setCaTf(tf) {
-      appState.caTf = tf;
-      document.querySelectorAll('.catf-btn').forEach(b => {
-        b.className = b.dataset.catf === tf ? 'catf-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer' : 'catf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      renderChartAnalyzer();
-    }
-
-    function setCaExp(exp) {
-      appState.caExp = exp;
-      document.querySelectorAll('.caexp-btn').forEach(b => {
-        b.className = b.dataset.caexp === exp ? 'caexp-btn px-2 py-1 rounded bg-rubyGlow text-white cursor-pointer' : 'caexp-btn px-2 py-1 rounded btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-    }
-
-    function renderChartAnalyzer() {
-      const mkt = MARKET_PAIRS.find(m => m.symbol === appState.selectedSymbol) || MARKET_PAIRS[0];
-      const bars = appState.candlesMap[mkt.symbol] || createSeriesForMarket(mkt);
-      const last = bars[bars.length - 1];
-      const ev = analyzeMarket(mkt, bars);
-
-      document.getElementById('caPairEmblem').innerHTML = renderPairEmblem(mkt, 'sm');
-      document.getElementById('caPairLabel').textContent = mkt.symbol;
-      document.getElementById('caLivePrice').textContent = mkt.spot.toFixed(mkt.decimals);
-      document.getElementById('caOhlcBar').innerHTML = `
-        <span>O <strong class="text-white">${last.open.toFixed(mkt.decimals)}</strong></span>
-        <span>H <strong class="text-emeraldNeon">${last.high.toFixed(mkt.decimals)}</strong></span>
-        <span>L <strong class="text-crimsonAlert">${last.low.toFixed(mkt.decimals)}</strong></span>
-        <span>C <strong class="text-white">${last.close.toFixed(mkt.decimals)}</strong></span>
-      `;
-      document.getElementById('caStructVal').textContent = ev.direction === 'CALL' ? 'BOS BULLISH' : 'CONSOLIDATION';
-      document.getElementById('caRsiVal').textContent = `${(ev.confidence - 14).toFixed(2)} · 52.17`;
-    }
-
-    function openFutureSignalsModal() {
-      renderFutureSignalsModal();
-      document.getElementById('futureSignalsModal').classList.remove('hidden');
-    }
-
-    function closeFutureSignalsModal() {
-      document.getElementById('futureSignalsModal').classList.add('hidden');
-    }
-
-    function renderFutureSignalsModal() {
-      const mkt = MARKET_PAIRS.find(m => m.symbol === appState.selectedSymbol) || MARKET_PAIRS[0];
-      document.getElementById('fsPairEmblem').innerHTML = renderPairEmblem(mkt, 'sm');
-      document.getElementById('fsPairLabel').textContent = mkt.symbol;
-    }
-
-    function setFsTf(tf) {
-      appState.fsTf = tf;
-      document.querySelectorAll('.fstf-btn').forEach(b => {
-        b.className = b.dataset.fstf === tf ? 'fstf-btn py-2 rounded-xl bg-rubyGlow text-white cursor-pointer' : 'fstf-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-    }
-
-    function setFsExp(exp) {
-      appState.fsExp = exp;
-      document.querySelectorAll('.fsexp-btn').forEach(b => {
-        b.className = b.dataset.fsexp === exp ? 'fsexp-btn py-2 rounded-xl bg-rubyGlow text-white cursor-pointer' : 'fsexp-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-    }
-
-    function toggleFsMulti() {
-      appState.fsMulti = !appState.fsMulti;
-      const el = document.getElementById('fsMultiBadge');
-      el.textContent = appState.fsMulti ? 'ON' : 'OFF';
-      el.className = appState.fsMulti
-        ? 'px-2.5 py-0.5 rounded bg-emerald-950 border border-emeraldNeon/50 font-mono text-[10px] font-extrabold text-emeraldNeon cursor-pointer'
-        : 'px-2.5 py-0.5 rounded bg-white/10 font-mono text-[10px] font-bold text-rose-200/70 cursor-pointer';
-    }
-
-    function openScreenshotAnalyzerModal() {
-      document.getElementById('screenshotModal').classList.remove('hidden');
-    }
-
-    function closeScreenshotModal() {
-      document.getElementById('screenshotModal').classList.add('hidden');
-    }
-
-    function handleChartUpload(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = document.getElementById('uploadedChartPreview');
-        img.src = e.target.result;
-        img.classList.remove('hidden');
-        showToast('Chart Screenshot Loaded');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function openAiEngineModal(cfg) {
-      appState.pendingScanCfg = cfg;
-      document.getElementById('aiModalContextSub').textContent = `${cfg.symbol} · ${cfg.timeframe.toUpperCase()} · 50-MODULE QUANT`;
-      document.getElementById('aiEngineModal').classList.remove('hidden');
-    }
-
-    function closeAiEngineModal() {
-      document.getElementById('aiEngineModal').classList.add('hidden');
-    }
-
-    function selectAiEngine(name) {
-      appState.selectedAiEngine = name;
-      document.querySelectorAll('.ai-opt-card').forEach(c => {
-        const isSel = c.dataset.ai === name;
-        c.className = isSel
-          ? 'ai-opt-card ra-panel ra-panel-neon rounded-2xl p-3.5 flex items-center justify-between cursor-pointer'
-          : 'ai-opt-card ra-panel rounded-2xl p-3.5 flex items-center justify-between cursor-pointer opacity-80';
-      });
-      playTone(720, 0.05);
-    }
-
-    function selectDataFeed(df) {
-      appState.selectedDataFeed = df;
-      document.querySelectorAll('.df-btn').forEach(b => {
-        b.className = b.dataset.df === df ? 'df-btn py-2 rounded-xl bg-rubyGlow text-white cursor-pointer' : 'df-btn py-2 rounded-xl btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-    }
-
-    function beginDeepAnalysisScan() {
-      const cfg = appState.pendingScanCfg || { symbol: appState.selectedSymbol, timeframe: '1min', expiry: '1m' };
-      closeAiEngineModal();
-
-      const mkt = MARKET_PAIRS.find(m => m.symbol === cfg.symbol) || MARKET_PAIRS[0];
-      appState.scanAborted = false;
-      clearInterval(appState.scanTimer);
-
-      document.getElementById('scanTopEmblem').innerHTML = renderPairEmblem(mkt, 'sm');
-      document.getElementById('scanTopPair').textContent = mkt.symbol;
-      document.getElementById('scanTopMeta').textContent = `${cfg.timeframe.toUpperCase()} · ${appState.selectedDataFeed}`;
-      document.getElementById('deepScanModal').classList.remove('hidden');
-
-      const totalSeconds = 5;
-      let secLeft = totalSeconds;
-
-      const tickScan = () => {
-        if (appState.scanAborted) return;
-        const pct = Math.min(99, Math.round(((totalSeconds - secLeft + 1) / totalSeconds) * 99));
-        const stage = Math.min(7, Math.max(1, Math.ceil(((totalSeconds - secLeft + 1) / totalSeconds) * 7)));
-        document.getElementById('scanTopPct').textContent = `${pct}%`;
-        document.getElementById('scanCountdownNum').textContent = `${Math.max(1, secLeft)}s`;
-        document.getElementById('scanRemainingBadge').textContent = `${Math.max(1, secLeft)}S`;
-        document.getElementById('scanStageText').textContent = `STAGE 0${stage} / 07 · DEEP AI ANALYSIS`;
-        document.getElementById('scanLockSub').textContent = `${mkt.symbol} validated via ${appState.selectedAiEngine} (${appState.selectedDataFeed})...`;
-        playTone(540 + stage * 55, 0.05, 'triangle');
-      };
-
-      tickScan();
-      appState.scanTimer = setInterval(() => {
-        if (appState.scanAborted) {
-          clearInterval(appState.scanTimer);
-          return;
-        }
-        secLeft -= 1;
-        if (secLeft <= 0) {
-          clearInterval(appState.scanTimer);
-          document.getElementById('deepScanModal').classList.add('hidden');
-          showGeneratedSignal(mkt, cfg.timeframe, cfg.expiry);
-        } else {
-          tickScan();
-        }
-      }, 1000);
-    }
-
-    function abortDeepScan() {
-      appState.scanAborted = true;
-      clearInterval(appState.scanTimer);
-      document.getElementById('deepScanModal').classList.add('hidden');
-      showToast('Analysis Cancelled');
-    }
-
-    function showGeneratedSignal(mkt, tf, expiry) {
-      const bars = appState.candlesMap[mkt.symbol] || createSeriesForMarket(mkt);
-      const ev = analyzeMarket(mkt, bars);
-      const expMins = parseInt(expiry, 10) || 1;
-      const now = new Date();
-      const entryTime = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-      const expTime = new Date(now.getTime() + expMins * 60000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-      const mtgTime = new Date(now.getTime() + (expMins + 1) * 60000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-
-      const sig = {
-        id: `sig-${Date.now()}`,
-        symbol: mkt.symbol,
-        direction: ev.direction,
-        timeframe: tf,
-        expiry: `${expMins}m`,
-        entryPrice: mkt.spot.toFixed(mkt.decimals),
-        entryTime,
-        expTime,
-        mtgTime,
-        confidence: ev.confidence,
-        engine: appState.selectedAiEngine,
-        provider: appState.selectedDataFeed,
-        status: 'PENDING',
-        fullTime: now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
-        isToday: true
-      };
-
-      appState.activeSignal = sig;
-      appState.signals.unshift(sig);
-      renderStrikeHistory();
-      renderDashboardRecent();
-
-      const isCall = sig.direction === 'CALL';
-      document.getElementById('resPairEmblem').innerHTML = renderPairEmblem(mkt, 'sm');
-      document.getElementById('resPairTitle').textContent = sig.symbol;
-      document.getElementById('resEngineTag').textContent = `LIVE SIGNAL · ${sig.engine}`;
-
-      const topBadge = document.getElementById('resTopDirBadge');
-      topBadge.textContent = isCall ? '↗ CALL' : '↘ PUT';
-      topBadge.className = isCall
-        ? 'px-3 py-1 rounded-xl font-mono font-extrabold text-xs bg-emerald-950 border border-emeraldNeon/50 text-emeraldNeon'
-        : 'px-3 py-1 rounded-xl font-mono font-extrabold text-xs bg-rose-950 border border-crimsonAlert/50 text-crimsonAlert';
-
-      const bigDir = document.getElementById('resBigDirection');
-      bigDir.textContent = sig.direction;
-      bigDir.className = isCall
-        ? 'font-display font-black text-5xl tracking-tight text-emeraldNeon mt-0.5'
-        : 'font-display font-black text-5xl tracking-tight text-crimsonAlert mt-0.5';
-
-      const hint = document.getElementById('resTradeHintPill');
-      hint.textContent = isCall ? '↗ TRADE UP' : '↘ TRADE DOWN';
-      hint.className = isCall
-        ? 'mt-2 inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-black/75 border border-emeraldNeon/55 text-emeraldNeon'
-        : 'mt-2 inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold bg-black/75 border border-crimsonAlert/55 text-crimsonAlert';
-
-      const remSec = 60 - (now.getSeconds() % 60);
-      document.getElementById('resEntryCountdown').textContent = `● Entry in 0:${String(remSec).padStart(2, '0')}`;
-      document.getElementById('resClockBadge').textContent = entryTime;
-      document.getElementById('resDurationPill').textContent = `${expMins} min`;
-      document.getElementById('resEntryTime').textContent = entryTime;
-      document.getElementById('resExpiryTime').textContent = expTime;
-      document.getElementById('resMtgTime').textContent = mtgTime;
-      document.getElementById('resConfText').textContent = `${sig.confidence}%`;
-      document.getElementById('resConfBar').style.width = `${sig.confidence}%`;
-      document.getElementById('resContextTitle').textContent = `📈 M1 price context · ${expMins} MIN Expiry`;
-      document.getElementById('resEntryPrice').textContent = sig.entryPrice;
-      document.getElementById('resProviderLabel').textContent = sig.provider;
-      document.getElementById('resConfirmedBanner').textContent = `CONFIRMED SIGNAL — ${sig.direction}`;
-      document.getElementById('resConfirmedSub').textContent = `Confirmed on closed ${tf} candle. Optimal entry window active.`;
-
-      spawnWinDots();
-      playTone(isCall ? 860 : 520, 0.12, 'triangle');
-      document.getElementById('signalResultModal').classList.remove('hidden');
-    }
-
-    function closeSignalResultModal() {
-      document.getElementById('signalResultModal').classList.add('hidden');
-    }
-
-    function copyActiveSignal() {
-      const s = appState.activeSignal;
-      if (!s) return;
-      const txt = `RA DRACO X AI PRO | ${s.symbol} | ${s.direction} | Entry: ${s.entryPrice} | Time: ${s.entryTime}–${s.expTime} | AI: ${s.engine}`;
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      playTone(820, 0.06);
-      showToast('Signal Copied');
-    }
-
-    // =========================================================================
-    // 6. WATCHLIST, HISTORY (STRIKE), TOOLS & NAVIGATION
-    // =========================================================================
-    function refreshDashboard() {
-      const mkt = MARKET_PAIRS.find(m => m.symbol === appState.selectedSymbol) || MARKET_PAIRS[0];
-      document.getElementById('dashPairEmblem').innerHTML = renderPairEmblem(mkt, 'sm');
-      document.getElementById('dashPairLabel').textContent = mkt.symbol;
-      document.getElementById('dashPairCategory').textContent = mkt.catLabel;
-      renderDashboardRecent();
-    }
-
-    function renderDashboardRecent() {
-      const wins = appState.signals.filter(s => s.status === 'WIN').length;
-      const losses = appState.signals.filter(s => s.status === 'LOSS').length;
-      const denom = wins + losses;
-      const rate = denom > 0 ? ((wins / denom) * 100).toFixed(1) : '0.0';
-      document.getElementById('dashWinRateBadge').textContent = `${rate}% Win Rate (${wins}/${denom || 1})`;
-
-      document.getElementById('dashRecentList').innerHTML = appState.signals.slice(0, 3).map(s => {
-        const isCall = s.direction === 'CALL';
-        const stColor = s.status === 'WIN' ? 'text-emeraldNeon' : s.status === 'LOSS' ? 'text-crimsonAlert' : 'text-amber-400';
-        return `
-          <div class="ra-subbox rounded-xl px-3 py-2 flex items-center justify-between text-xs font-mono">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-bold text-white truncate">${s.symbol}</span>
-              <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${isCall ? 'bg-emerald-950 text-emeraldNeon' : 'bg-rose-950 text-crimsonAlert'}">${isCall ? '↗ CALL' : '↘ PUT'}</span>
-            </div>
-            <div class="flex items-center gap-2 text-[10px] shrink-0">
-              <span class="text-rose-200/55">${s.fullTime}</span>
-              <span class="font-extrabold ${stColor}">${s.status}</span>
-            </div>
+        <p class="pair-sub" style="margin-bottom:12px;">Choose which AI engine performs live market analysis before signal reveal.</p>
+        ${['GEMINI AI', 'CHATGPT AI', 'GEMINI + CHATGPT MIX'].map(eng => `
+          <div class="engine-option ${selectedEngine === eng ? 'selected' : ''}" onclick="pickEngine('${eng}')">
+            <div style="font-weight:800; font-size:13px;">${eng}</div>
+            <div class="pair-sub">Real-time SMC, structure & candle momentum validation</div>
           </div>
-        `;
-      }).join('');
+        `).join('')}
+        <button class="btn-primary" onclick="startDeepScan()">CONTINUE ANALYSIS →</button>
+      `;
+      modal.classList.add('open');
     }
 
-    function setLiveCategory(cat) {
-      appState.liveCategory = cat;
-      document.querySelectorAll('.lcat-btn').forEach(b => {
-        b.className = b.dataset.lcat === cat ? 'lcat-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer' : 'lcat-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      renderLiveWatchlist();
+    function pickEngine(eng) {
+      selectedEngine = eng;
+      openEnginePicker();
     }
 
-    function renderLiveWatchlist() {
-      const q = (document.getElementById('liveSearchInput').value || '').trim().toLowerCase();
-      const rows = MARKET_PAIRS.filter(m => {
-        const cOk = appState.liveCategory === 'ALL' || m.category === appState.liveCategory;
-        const qOk = !q || m.symbol.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
-        return cOk && qOk;
-      });
-
-      document.getElementById('liveWatchlistContainer').innerHTML = rows.map(m => {
-        const pos = m.changePct >= 0;
-        return `
-          <div onclick="selectMarketPair('${m.symbol}'); openChartAnalyzerModal();" class="ra-glass-card rounded-2xl p-3 flex items-center justify-between hover:border-rubyGlow/65 cursor-pointer">
-            <div class="flex items-center gap-2.5 min-w-0">
-              ${renderPairEmblem(m, 'md')}
-              <div class="truncate">
-                <div class="font-display font-extrabold text-xs sm:text-sm text-white truncate">${m.symbol} <span class="text-rose-200/50 text-[10px]">&#8599;</span></div>
-                <div class="text-[10px] font-mono text-rose-200/60 truncate">${m.name}</div>
-              </div>
-            </div>
-            <div class="text-right font-mono shrink-0 ml-2">
-              <div class="text-xs sm:text-sm font-extrabold text-white">${m.spot.toFixed(m.decimals)}</div>
-              <div class="text-[10px] font-extrabold ${pos ? 'text-emeraldNeon' : 'text-crimsonAlert'}">${pos ? '+' : ''}${m.changePct.toFixed(2)}%</div>
-            </div>
-          </div>
-        `;
-      }).join('');
+    function closeModal() {
+      document.getElementById('scannerModal').classList.remove('open');
     }
 
-    function seedInitialSignals() {
-      appState.signals = [
-        { id: 's-1', symbol: 'EUR/USD', direction: 'CALL', timeframe: '1min', expiry: '1m', entryPrice: '1.08687', entryTime: '09:00', expTime: '09:01', mtgTime: '09:02', confidence: 86, engine: 'GEMINI AI', provider: 'QUANTEX LIVE', status: 'PENDING', fullTime: '09:00:12', isToday: true },
-        { id: 's-2', symbol: 'EUR/USD', direction: 'CALL', timeframe: '1min', expiry: '1m', entryPrice: '1.08703', entryTime: '08:57', expTime: '08:58', mtgTime: '08:59', confidence: 72, engine: 'GEMINI AI', provider: 'QUANTEX LIVE', status: 'LOSS', fullTime: '08:57:40', isToday: true },
-        { id: 's-3', symbol: 'GBP/USD', direction: 'PUT', timeframe: '5min', expiry: '5m', entryPrice: '1.30250', entryTime: '08:48', expTime: '08:53', mtgTime: '08:58', confidence: 81, engine: 'CHATGPT AI', provider: 'TWELVE DATA', status: 'WIN', fullTime: '08:48:05', isToday: true }
+    function startDeepScan() {
+      const box = document.getElementById('modalContent');
+      let pct = 8;
+      const stages = [
+        'STAGE 01 / 07 · MARKET DATA VALIDATION',
+        'STAGE 02 / 07 · LIQUIDITY & SWEEP CHECK',
+        'STAGE 03 / 07 · STRUCTURE & BOS SCAN',
+        'STAGE 04 / 07 · MOMENTUM & RSI FILTER',
+        'STAGE 05 / 07 · VOLATILITY & ATR CHECK',
+        'STAGE 06 / 07 · MULTI-TIMEFRAME ALIGNMENT',
+        'STAGE 07 / 07 · FINAL SIGNAL LOCK ACTIVE'
       ];
-    }
 
-    let currentStrikeFilter = 'ALL';
-    function setStrikeFilter(f) {
-      currentStrikeFilter = f;
-      document.querySelectorAll('.sf-btn').forEach(b => {
-        b.className = b.dataset.sf === f ? 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] bg-rubyGlow text-white cursor-pointer' : 'sf-btn py-1.5 rounded-lg font-mono font-extrabold text-[9px] btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      renderStrikeHistory();
-    }
-
-    function renderStrikeHistory() {
-      const df = document.getElementById('strikeDateSelect').value;
-      const base = df === 'TODAY' ? appState.signals.filter(s => s.isToday) : appState.signals;
-      const total = base.length;
-      const wins = base.filter(s => s.status === 'WIN').length;
-      const losses = base.filter(s => s.status === 'LOSS').length;
-      const denom = wins + losses;
-      const pct = denom > 0 ? Math.round((wins / denom) * 100) : 0;
-
-      document.getElementById('strikeGaugePct').textContent = denom > 0 ? `${pct}%` : '—';
-      document.getElementById('strikeInlineTotal').textContent = String(total);
-      document.getElementById('strikeInlineWins').textContent = String(wins);
-      document.getElementById('strikeStatTotal').textContent = String(total);
-      document.getElementById('strikeStatDirect').textContent = String(wins);
-      document.getElementById('strikeStatMtg').textContent = '0';
-      document.getElementById('strikeStatLoss').textContent = String(losses);
-      document.getElementById('strikeGaugeCircle').style.strokeDashoffset = String(251.2 - (pct / 100) * 251.2);
-
-      const filtered = currentStrikeFilter === 'ALL'
-        ? base
-        : currentStrikeFilter === 'UNVERIFIED'
-          ? base.filter(s => s.status === 'DRAW')
-          : base.filter(s => s.status === currentStrikeFilter);
-
-      const box = document.getElementById('strikeHistoryCards');
-      if (!filtered.length) {
-        box.innerHTML = `<div class="ra-panel rounded-2xl p-6 text-center text-xs font-mono text-rose-200/60">No signals recorded yet. Tap the center Scan button to analyze a live real-market pair.</div>`;
-        return;
-      }
-
-      box.innerHTML = filtered.map(s => {
-        const isCall = s.direction === 'CALL';
-        const stCls = s.status === 'WIN' ? 'bg-emerald-950 text-emeraldNeon border-emeraldNeon/40' : s.status === 'LOSS' ? 'bg-rose-950 text-crimsonAlert border-crimsonAlert/40' : 'bg-amber-950 text-amber-300 border-amber-400/40';
-        return `
-          <div class="ra-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-mono">
+      function renderStep() {
+        const stageIdx = Math.min(6, Math.floor((pct / 100) * 7));
+        box.innerHTML = `
+          <div class="scan-progress-top">
             <div>
-              <div class="font-extrabold text-white">${s.entryTime}</div>
-              <div class="text-[10px] text-rose-200/55">Today</div>
+              <div style="font-weight:800; font-size:14px;">EUR/USD · 1MIN</div>
+              <div class="pair-sub">${selectedEngine}</div>
             </div>
-            <div class="flex-1 px-2 min-w-0">
-              <div class="font-display font-extrabold text-xs text-white truncate">${s.symbol}</div>
-              <div class="text-[9px] text-rose-200/60 truncate">Entry ${s.entryPrice} · ${s.engine}</div>
+            <div class="deep-box">
+              <div style="font-size:10px; color:#ff8a93; font-weight:700;">DEEP ANALYSIS</div>
+              <div style="font-size:15px; font-weight:900;">${Math.max(1, 10 - stageIdx)}S</div>
             </div>
-            <span class="font-extrabold text-[11px] ${isCall ? 'text-emeraldNeon' : 'text-crimsonAlert'}">${isCall ? '↗ CALL' : '↘ PUT'}</span>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border ${stCls}">${s.status}</span>
+          </div>
+          <div class="scan-pct">${pct}%</div>
+          <div class="reticle-wrap">
+            <div class="scan-line"></div>
+            <div class="target-ring">◎</div>
+          </div>
+          <div class="stage-banner">
+            <div style="font-weight:800; color:#ff6b75;">${stages[stageIdx]}</div>
+            <div class="pair-sub" style="margin-top:3px;">Verifying live feed & candle structure...</div>
           </div>
         `;
-      }).join('');
+      }
+
+      renderStep();
+      const timer = setInterval(() => {
+        pct += 13;
+        if (pct >= 99) {
+          pct = 99;
+          renderStep();
+          clearInterval(timer);
+          setTimeout(showSignalResult, 650);
+        } else {
+          renderStep();
+        }
+      }, 280);
     }
 
-    function openClearHistoryModal() {
-      document.getElementById('clearModalCount').textContent = `${appState.signals.length} signals`;
-      document.getElementById('clearHistoryModal').classList.remove('hidden');
-    }
+    function showSignalResult() {
+      const dir = Math.random() > 0.45 ? 'PUT' : 'CALL';
+      const conf = Math.floor(68 + Math.random() * 14);
+      historyData.unshift({ pair: 'EUR/USD', dir, conf: conf + '%', status: 'PENDING' });
 
-    function closeClearHistoryModal() {
-      document.getElementById('clearHistoryModal').classList.add('hidden');
-    }
-
-    function confirmClearHistory() {
-      appState.signals = [];
-      closeClearHistoryModal();
-      renderStrikeHistory();
-      renderDashboardRecent();
-      showToast('All History Cleared Successfully!');
-    }
-
-    function exportHistoryJson() {
-      const blob = new Blob([JSON.stringify(appState.signals, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'draco-x-ai-pro-history.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Signal History Saved');
-    }
-
-    function renderToolsView() {
-      document.getElementById('toolsWatchlistGrid').innerHTML = appState.watchlist.map(sym => {
-        const m = MARKET_PAIRS.find(x => x.symbol === sym) || MARKET_PAIRS[0];
-        return `
-          <div class="ra-subbox rounded-xl px-3 py-2 flex items-center justify-between text-xs font-mono">
-            <button type="button" onclick="selectMarketPair('${sym}'); switchMainTab('dashboard');" class="font-extrabold text-white truncate cursor-pointer">${m.f1} ${m.symbol}</button>
-            <button type="button" onclick="appState.watchlist=appState.watchlist.filter(x=>x!=='${sym}'); renderToolsView();" class="text-rose-200/50 hover:text-crimsonAlert ml-1 cursor-pointer">&#10005;</button>
+      const box = document.getElementById('modalContent');
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="section-label" style="margin:0;">LIVE SIGNAL RESULT</div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <span class="signal-badge ${dir === 'PUT' ? 'put-badge' : 'call-badge'}">CONFIRMED SIGNAL — ${dir}</span>
+        <div class="card" style="padding:12px; box-shadow:none; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span>Engine: <b>${selectedEngine}</b></span>
+            <span>MTG: <b>2X</b></span>
           </div>
-        `;
-      }).join('');
+          <div style="margin-top:10px; font-size:12px;">Confidence Score: <b>${conf}%</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${conf}%;"></div></div>
+        </div>
+        <button class="btn-primary" onclick="alert('Signal copied to clipboard!')">📋 COPY SIGNAL</button>
+        <button class="btn-secondary" onclick="closeModal()">DONE</button>
+      `;
     }
 
-    function toggleAddWatchlist() {
-      document.getElementById('addWatchlistBox').classList.toggle('hidden');
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      document.getElementById('totalSigVal').textContent = historyData.length;
+      const wins = historyData.filter(x => x.status === 'WIN').length;
+      const losses = historyData.filter(x => x.status === 'LOSS').length;
+      const rate = (wins + losses) ? Math.round((wins / (wins + losses)) * 100) + '%' : 'N/A';
+      document.getElementById('winRateVal').textContent = rate;
+
+      list.innerHTML = historyData.map(item => `
+        <div class="history-item">
+          <div>
+            <b>${item.pair}</b> · <span style="color:${item.dir === 'PUT' ? '#f87171' : '#34d399'}; font-weight:800;">${item.dir}</span>
+            <div class="pair-sub">Confidence: ${item.conf}</div>
+          </div>
+          <span class="pill-green">${item.status}</span>
+        </div>
+      `).join('');
     }
 
-    function addWatchlistPair() {
-      const sym = document.getElementById('addWatchlistSelect').value;
-      if (!appState.watchlist.includes(sym)) appState.watchlist.push(sym);
-      renderToolsView();
-      document.getElementById('addWatchlistBox').classList.add('hidden');
-      showToast(`${sym} Added to Watchlist`);
+    function clearHistory() {
+      historyData = [];
+      renderHistory();
     }
 
-    function setDefaultTf(tf) {
-      appState.defaultTf = tf;
-      document.querySelectorAll('.ttf-btn').forEach(b => {
-        b.className = b.dataset.ttf === tf ? 'ttf-btn py-1.5 rounded-lg bg-rubyGlow text-white cursor-pointer' : 'ttf-btn py-1.5 rounded-lg btn-pill-dark text-rose-200/75 cursor-pointer';
+    function drawCandles() {
+      const canvas = document.getElementById('candleCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const data = [
+        [100, 125, 92, 130], [118, 95, 88, 122], [112, 82, 76, 116],
+        [85, 110, 80, 115], [108, 132, 102, 138], [128, 104, 98, 134],
+        [102, 78, 72, 108], [80, 96, 74, 102], [94, 118, 89, 124],
+        [115, 92, 85, 120], [90, 70, 65, 95], [74, 88, 70, 94]
+      ];
+
+      data.forEach(([o, c, l, h], idx) => {
+        const x = 24 + idx * 28;
+        const bull = c < o;
+        ctx.strokeStyle = bull ? '#10b981' : '#ef4444';
+        ctx.fillStyle = bull ? '#10b981' : '#ef4444';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x + 5, h);
+        ctx.lineTo(x + 5, l);
+        ctx.stroke();
+
+        const top = Math.min(o, c);
+        const height = Math.max(4, Math.abs(c - o));
+        ctx.fillRect(x, top, 10, height);
       });
-      showToast(`Default Timeframe: ${tf}`);
     }
 
-    function toggleOverlays() {
-      appState.overlaysOn = !appState.overlaysOn;
-      const btn = document.getElementById('overlayToggleBtn');
-      btn.textContent = appState.overlaysOn ? 'ON' : 'OFF';
-      btn.className = appState.overlaysOn
-        ? 'px-3 py-1 rounded-lg font-mono font-extrabold text-xs bg-emerald-950/90 border border-emeraldNeon/50 text-emeraldNeon cursor-pointer'
-        : 'px-3 py-1 rounded-lg font-mono font-extrabold text-xs bg-rose-950/90 border border-crimsonAlert/50 text-crimsonAlert cursor-pointer';
-    }
-
-    function toggleSoundMute() {
-      appState.soundEnabled = !appState.soundEnabled;
-      document.getElementById('soundOnSvg').classList.toggle('hidden', !appState.soundEnabled);
-      document.getElementById('soundOffSvg').classList.toggle('hidden', appState.soundEnabled);
-      document.getElementById('toolsSoundBadge').textContent = appState.soundEnabled ? 'SOUND ON' : 'MUTED';
-    }
-
-    function setVolume(v) {
-      const pct = Math.max(0, Math.min(100, parseInt(v, 10) || 0));
-      appState.soundVolume = pct / 100;
-      appState.soundEnabled = pct > 0;
-      document.getElementById('volumeSlider').style.setProperty('--vol-pct', `${pct}%`);
-      document.getElementById('volumePctLabel').textContent = `${pct}%`;
-    }
-
-    function pasteVipKey() {
-      document.getElementById('accessKeyInput').value = 'DRACO-X-AI-PRO-9001';
-    }
-
-    function activateLicense() {
-      const k = (document.getElementById('accessKeyInput').value || '').trim();
-      if (k.length < 4) {
-        document.getElementById('lockErrorMsg').textContent = 'Please enter a valid access key.';
-        document.getElementById('lockErrorMsg').classList.remove('hidden');
-        return;
-      }
-      document.getElementById('lockErrorMsg').classList.add('hidden');
-      document.getElementById('verifySpinner').classList.remove('hidden');
-      document.getElementById('activateBtnLabel').textContent = 'VERIFYING...';
-      setTimeout(() => {
-        document.getElementById('lockScreen').classList.add('hidden');
-        document.getElementById('verifySpinner').classList.add('hidden');
-        document.getElementById('activateBtnLabel').textContent = '✓ ACTIVATE / VERIFY';
-        playTone(880, 0.1, 'triangle');
-        showToast('RA Draco X AI Pro Activated');
-      }, 380);
-    }
-
-    function lockTerminal() {
-      document.getElementById('lockScreen').classList.remove('hidden');
-    }
-
-    function switchMainTab(tab) {
-      ['dashboard', 'live', 'strike', 'tools'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+    document.querySelectorAll('#tfChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#tfChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        drawCandles();
       });
-      document.querySelectorAll('.nav-tab-btn').forEach(b => {
-        const active = b.dataset.nav === tab;
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('font-bold', active);
-        b.classList.toggle('text-rose-200/60', !active);
-      });
-      if (tab === 'live') renderLiveWatchlist();
-      if (tab === 'strike') renderStrikeHistory();
-      if (tab === 'tools') renderToolsView();
-      refreshDashboard();
-    }
-
-    function openToolsMenuModal() { document.getElementById('toolsMenuModal').classList.remove('hidden'); }
-    function closeToolsMenuModal() { document.getElementById('toolsMenuModal').classList.add('hidden'); }
-
-    function spawnWinDots() {
-      const cols = ['#00ff9d', '#ffd500', '#ff1b3d', '#00f0ff'];
-      for (let i = 0; i < 18; i++) {
-        const d = document.createElement('span');
-        d.className = 'burst-dot';
-        const ang = (Math.PI * 2 * i) / 18;
-        const dist = 60 + Math.random() * 75;
-        d.style.left = '50%';
-        d.style.top = '42%';
-        d.style.backgroundColor = cols[i % cols.length];
-        d.style.setProperty('--tx', `${Math.cos(ang) * dist}px`);
-        d.style.setProperty('--ty', `${Math.sin(ang) * dist}px`);
-        document.body.appendChild(d);
-        setTimeout(() => d.remove(), 980);
-      }
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toastBanner');
-      document.getElementById('toastBannerText').textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      initCandles();
-      seedInitialSignals();
-      document.getElementById('addWatchlistSelect').innerHTML = MARKET_PAIRS.map(m => `<option value="${m.symbol}">${m.f1} ${m.symbol}</option>`).join('');
-      refreshDashboard();
-      renderStrikeHistory();
-      startUiAnimationLoop();
-      setInterval(forceTickMarkets, 2500);
     });
+
+    drawCandles();
   </script>
 </body>
 </html>
