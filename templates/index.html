@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RA DRACO AI PRO — Real Market &amp; OTC Signal Terminal</title>
+  <title>RA DRACO AI PRO — OTC &amp; Future Signal Terminal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,21 +19,21 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            crimsonBase: '#120406',
-            obsidianDeep: '#070102',
-            rubyGlow: '#ff1e42',
-            rubyDark: '#8e0b1f',
+            crimsonBase: '#140307',
+            obsidianDeep: '#060103',
+            rubyGlow: '#ff1744',
+            rubyDark: '#88061c',
             emeraldNeon: '#00ff9d',
-            crimsonAlert: '#ff2a55',
-            cyberCyan: '#00f0ff',
-            vipGold: '#ffd500',
-            violetGlow: '#b55cff',
+            crimsonAlert: '#ff2454',
+            cyberCyan: '#00f5ff',
+            vipGold: '#ffd600',
+            violetGlow: '#c04cff',
           },
           animation: {
-            'float-emblem': 'floatEmblem 3.2s ease-in-out infinite',
-            'shimmer-bar': 'shimmerBar 2.2s linear infinite',
-            'spin-slow': 'spin 8s linear infinite',
-            'spidey-fly': 'spideyFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'float-emblem': 'floatEmblem 3.6s ease-in-out infinite',
+            'shimmer-bar': 'shimmerBar 2.4s linear infinite',
+            'spin-slow': 'spin 10s linear infinite',
+            'spidey-fly': 'spideyFly 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           },
           keyframes: {
             floatEmblem: {
@@ -45,8 +45,8 @@
               '100%': { transform: 'translateX(220%)' },
             },
             spideyFly: {
-              '0%': { transform: 'translate(-95px, -85px) scale(0.45) rotate(-24deg)', opacity: '0' },
-              '65%': { transform: 'translate(6px, 4px) scale(1.06) rotate(5deg)', opacity: '1' },
+              '0%': { transform: 'translate(-95px, -85px) scale(0.45) rotate(-22deg)', opacity: '0' },
+              '65%': { transform: 'translate(6px, 4px) scale(1.05) rotate(4deg)', opacity: '1' },
               '100%': { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', opacity: '1' },
             },
           },
@@ -63,7 +63,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #050102;
+      background-color: #050103;
       color: #f8fafc;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
@@ -72,70 +72,70 @@
 
     .desktop-aura {
       background:
-        radial-gradient(circle at 12% 12%, rgba(255, 30, 66, 0.48) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(181, 92, 255, 0.32) 0%, transparent 45%),
-        radial-gradient(circle at 50% 42%, rgba(0, 240, 255, 0.18) 0%, transparent 55%),
-        #050102;
+        radial-gradient(circle at 14% 12%, rgba(255, 23, 68, 0.52) 0%, transparent 45%),
+        radial-gradient(circle at 86% 85%, rgba(192, 76, 255, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 50% 42%, rgba(0, 245, 255, 0.2) 0%, transparent 55%),
+        #050103;
     }
 
     .terminal-shell {
       position: relative;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.52) 0%, rgba(34, 4, 14, 0.98) 40%, #070102 100%);
+        radial-gradient(circle at 50% 0%, rgba(255, 23, 68, 0.56) 0%, rgba(38, 4, 16, 0.98) 40%, #060103 100%);
       box-shadow:
         0 0 110px rgba(0, 0, 0, 0.98),
-        0 0 0 1px rgba(255, 42, 85, 0.52);
+        0 0 0 1px rgba(255, 36, 84, 0.56);
     }
 
     .ra-panel {
       position: relative;
-      background: linear-gradient(165deg, rgba(78, 10, 25, 0.95) 0%, rgba(18, 2, 7, 0.99) 100%);
-      border: 1px solid rgba(255, 86, 120, 0.42);
+      background: linear-gradient(165deg, rgba(88, 10, 28, 0.96) 0%, rgba(16, 2, 7, 0.99) 100%);
+      border: 1px solid rgba(255, 92, 128, 0.45);
       box-shadow:
         0 14px 34px -8px rgba(0, 0, 0, 0.92),
-        inset 0 1px 0 0 rgba(255, 195, 208, 0.25);
+        inset 0 1px 0 0 rgba(255, 200, 214, 0.28);
       backdrop-filter: blur(18px);
     }
 
     .ra-panel-neon {
-      border-color: rgba(255, 42, 85, 0.78);
+      border-color: rgba(255, 36, 84, 0.85);
       box-shadow:
-        0 14px 42px -8px rgba(0, 0, 0, 0.96),
-        0 0 36px rgba(255, 30, 66, 0.42),
-        inset 0 1px 0 0 rgba(255, 210, 220, 0.32);
+        0 14px 44px -8px rgba(0, 0, 0, 0.96),
+        0 0 38px rgba(255, 23, 68, 0.46),
+        inset 0 1px 0 0 rgba(255, 215, 225, 0.35);
     }
 
     .ra-glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(42, 7, 17, 0.85) 45%, rgba(11, 2, 5, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(48, 7, 19, 0.88) 45%, rgba(11, 2, 5, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+        0 10px 26px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(20px);
     }
 
     .ra-dark-glass-picker {
-      background: linear-gradient(175deg, rgba(16, 19, 32, 0.96) 0%, rgba(7, 8, 15, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      background: linear-gradient(175deg, rgba(16, 20, 36, 0.97) 0%, rgba(7, 8, 16, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(24px);
     }
 
     .ra-subbox {
-      background: rgba(10, 2, 4, 0.92);
-      border: 1px solid rgba(255, 75, 108, 0.34);
-      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.75);
+      background: rgba(9, 2, 5, 0.93);
+      border: 1px solid rgba(255, 80, 115, 0.36);
+      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.78);
     }
 
     .btn-vip-red {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #ff1e42 0%, #e0072b 52%, #ff3b63 100%);
-      border: 1px solid rgba(255, 175, 190, 0.75);
+      background: linear-gradient(135deg, #ff1744 0%, #e50032 52%, #ff406e 100%);
+      border: 1px solid rgba(255, 180, 196, 0.78);
       box-shadow:
-        0 6px 34px rgba(255, 30, 66, 0.78),
-        0 0 26px rgba(255, 30, 66, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        0 6px 36px rgba(255, 23, 68, 0.82),
+        0 0 28px rgba(255, 23, 68, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
       transition: all 0.18s ease;
     }
     .btn-vip-red::after {
@@ -143,7 +143,7 @@
       position: absolute;
       inset: 0;
       width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
       transform: skewX(-22deg);
       animation: shimmerBar 2.5s ease-in-out infinite;
       pointer-events: none;
@@ -152,35 +152,35 @@
     .btn-vip-red:active { transform: scale(0.97); }
 
     .btn-pill-dark {
-      background: rgba(20, 4, 9, 0.94);
-      border: 1px solid rgba(255, 80, 112, 0.35);
+      background: rgba(20, 4, 9, 0.95);
+      border: 1px solid rgba(255, 84, 118, 0.38);
       transition: all 0.16s ease;
     }
     .btn-pill-dark:hover {
-      background: rgba(54, 9, 19, 0.98);
-      border-color: rgba(255, 105, 135, 0.65);
+      background: rgba(58, 9, 21, 0.98);
+      border-color: rgba(255, 112, 142, 0.68);
     }
     .btn-pill-dark:active { transform: scale(0.96); }
 
     .center-scan-btn {
-      background: radial-gradient(circle at 35% 30%, #ff5277 0%, #e0072b 62%, #7c0416 100%);
-      border: 2px solid rgba(255, 195, 208, 0.85);
+      background: radial-gradient(circle at 35% 30%, #ff5c82 0%, #e50032 62%, #7c0416 100%);
+      border: 2px solid rgba(255, 200, 214, 0.88);
       box-shadow:
-        0 0 34px rgba(255, 30, 66, 0.95),
-        0 0 60px rgba(255, 30, 66, 0.42),
-        inset 0 1px 4px rgba(255, 255, 255, 0.5);
+        0 0 36px rgba(255, 23, 68, 0.95),
+        0 0 64px rgba(255, 23, 68, 0.45),
+        inset 0 1px 4px rgba(255, 255, 255, 0.55);
       transition: transform 0.18s ease;
     }
     .center-scan-btn:hover { transform: scale(1.07); }
     .center-scan-btn:active { transform: scale(0.94); }
 
     .quotex-chart-surface {
-      background: linear-gradient(180deg, #0b0712 0%, #06030a 100%);
+      background: linear-gradient(180deg, #090d1a 0%, #050710 100%);
     }
 
     .pulse-scan-stage {
       background:
-        radial-gradient(circle at 50% 45%, rgba(255, 30, 66, 0.22) 0%, rgba(12, 4, 18, 0.96) 62%, #050209 100%);
+        radial-gradient(circle at 50% 45%, rgba(0, 245, 255, 0.18) 0%, rgba(255, 23, 68, 0.18) 42%, rgba(8, 5, 16, 0.98) 78%, #050209 100%);
     }
 
     .spidey-signal-backdrop {
@@ -196,7 +196,7 @@
       appearance: none;
       height: 6px;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #ff1e42 var(--vol-pct, 100%), rgba(255, 255, 255, 0.14) var(--vol-pct, 100%));
+      background: linear-gradient(90deg, #ff1744 var(--vol-pct, 100%), rgba(255, 255, 255, 0.14) var(--vol-pct, 100%));
       outline: none;
     }
     input[type="range"].vip-slider::-webkit-slider-thumb {
@@ -205,53 +205,53 @@
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      background: #ff1e42;
+      background: #ff1744;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(255, 30, 66, 0.9);
+      box-shadow: 0 0 12px rgba(255, 23, 68, 0.9);
       cursor: pointer;
     }
 
     .view-enter {
-      animation: viewFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: viewFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes viewFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* High-craft Click-Only Touch Animation */
+    /* Click-Only High-Craft Animation */
     .tap-halo-outer {
       position: fixed;
-      width: 46px;
-      height: 46px;
-      margin-left: -23px;
-      margin-top: -23px;
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
       border-radius: 9999px;
-      border: 2px solid #00f0ff;
+      border: 2px solid #00f5ff;
       box-shadow:
-        0 0 18px #00f0ff,
-        0 0 32px rgba(255, 30, 66, 0.75),
-        inset 0 0 12px rgba(0, 255, 157, 0.65);
+        0 0 20px #00f5ff,
+        0 0 36px rgba(255, 23, 68, 0.8),
+        inset 0 0 12px rgba(0, 255, 157, 0.7);
       pointer-events: none;
       z-index: 95;
-      animation: tapHaloExpand 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: tapHaloExpand 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes tapHaloExpand {
       0% { transform: scale(0.2); opacity: 1; }
-      60% { border-color: #ffd500; opacity: 0.9; }
-      100% { transform: scale(1.55); opacity: 0; }
+      55% { border-color: #ffd600; opacity: 0.95; }
+      100% { transform: scale(1.6); opacity: 0; }
     }
 
     .tap-spark-ray {
       position: fixed;
       width: 4px;
-      height: 14px;
+      height: 15px;
       margin-left: -2px;
-      margin-top: -7px;
+      margin-top: -7.5px;
       border-radius: 9999px;
       pointer-events: none;
       z-index: 96;
-      animation: tapSparkShoot 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: tapSparkShoot 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes tapSparkShoot {
       0% {
@@ -280,7 +280,7 @@
 
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: rgba(10, 2, 4, 0.5); }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 30, 66, 0.55); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 23, 68, 0.55); border-radius: 9999px; }
   </style>
 </head>
 <body class="desktop-aura flex justify-center min-h-screen text-slate-100 selection:bg-rubyGlow selection:text-white">
@@ -297,15 +297,15 @@
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16271f] border border-emeraldNeon/45 text-emeraldNeon text-[11px] font-bold tracking-wide">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            VIP ACTIVE
+            KEY READY
           </span>
         </div>
 
         <div class="my-auto py-5 flex flex-col items-center">
           <div class="relative mb-4 animate-float-emblem flex items-center justify-center">
-            <div class="absolute -inset-3.5 rounded-full border border-dashed border-rubyGlow/65 animate-spin-slow"></div>
-            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-rubyGlow via-cyberCyan to-violetGlow opacity-50 blur-xl animate-pulse"></div>
-            <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-b from-[#33060f] via-[#140206] to-[#080102] border border-rubyGlow/75 flex flex-col items-center justify-center overflow-hidden shadow-2xl">
+            <div class="absolute -inset-3.5 rounded-full border border-dashed border-rubyGlow/70 animate-spin-slow"></div>
+            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-rubyGlow via-cyberCyan to-violetGlow opacity-55 blur-xl animate-pulse"></div>
+            <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-b from-[#33060f] via-[#140206] to-[#080102] border border-rubyGlow/80 flex flex-col items-center justify-center overflow-hidden shadow-2xl">
               <span class="font-display font-black text-2xl tracking-tight text-white">RA</span>
               <span class="text-[8px] font-mono font-bold tracking-[0.2em] text-cyberCyan uppercase">DRACO AI</span>
             </div>
@@ -315,7 +315,7 @@
             RA DRACO AI PRO
           </h1>
           <p class="text-xs text-rose-200/75 text-center mt-1 font-medium">
-            Real Market Terminal · OTC Signal Engine · Vision AI
+            OTC Signal Engine · Future Batch Terminal
           </p>
 
           <div class="ra-panel ra-panel-neon w-full rounded-2xl p-5 mt-6 space-y-4">
@@ -326,16 +326,16 @@
                 </svg>
                 <span class="text-[11px] font-extrabold tracking-[0.14em] uppercase">License Verification</span>
               </div>
-              <span class="text-[10px] font-mono text-cyberCyan bg-black/50 px-2.5 py-1 rounded-lg border border-cyberCyan/25">
-                VIP SESSION
+              <span class="text-[10px] font-mono text-emeraldNeon bg-black/50 px-2.5 py-1 rounded-lg border border-emeraldNeon/30">
+                PRE-FILLED
               </span>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label for="accessKeyInput" class="text-xs text-rose-100/85 font-medium">Enter Access Key</label>
+                <label for="accessKeyInput" class="text-xs text-rose-100/85 font-medium">Access Key</label>
                 <button type="button" onclick="pasteVipKey()" class="text-[11px] font-mono font-bold text-cyberCyan hover:text-emeraldNeon underline decoration-dotted cursor-pointer">
-                  Paste VIP Key
+                  Reset VIP Key
                 </button>
               </div>
 
@@ -361,7 +361,7 @@
               <svg id="verifySpinner" class="hidden w-4 h-4 animate-spin" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
               </svg>
-              <span id="activateBtnLabel">ACTIVATE / VERIFY</span>
+              <span id="activateBtnLabel">ACTIVE</span>
             </button>
           </div>
         </div>
@@ -376,7 +376,7 @@
     <!-- ==================== 2. TOP TERMINAL HEADER ==================== -->
     <header class="sticky top-0 z-30 bg-[#0b0204]/92 backdrop-blur-xl border-b border-rubyGlow/35 px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rubyGlow via-crimsonAlert to-rubyDark flex items-center justify-center font-display font-black text-xs text-white shadow-[0_0_18px_rgba(255,30,66,0.85)] shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rubyGlow via-crimsonAlert to-rubyDark flex items-center justify-center font-display font-black text-xs text-white shadow-[0_0_18px_rgba(255,23,68,0.88)] shrink-0">
           RA
         </div>
         <span class="font-display font-extrabold text-xs sm:text-sm tracking-tight text-white uppercase truncate">
@@ -402,7 +402,7 @@
 
         <span id="topFeedStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#13261e] border border-emeraldNeon/50 text-emeraldNeon text-[10px] font-extrabold tracking-wider uppercase">
           <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon animate-ping"></span>
-          <span id="topFeedStatusText">LIVE</span>
+          <span id="topFeedStatusText">ACTIVE</span>
         </span>
       </div>
     </header>
@@ -410,18 +410,18 @@
     <!-- ==================== 3. MAIN WORKSPACE VIEWS ==================== -->
     <main class="relative z-10 flex-1 px-3.5 pt-3.5 pb-24">
 
-      <!-- ---------- VIEW A: DASHBOARD ---------- -->
+      <!-- ---------- VIEW A: DASHBOARD (OTC SIGNAL + FUTURE SIGNAL FLOW) ---------- -->
       <section id="view-dashboard" class="view-enter space-y-3.5">
         <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3">
           <div class="flex items-start gap-3">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#3d0712] to-[#130206] border border-rubyGlow/70 flex flex-col items-center justify-center shrink-0">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#420714] to-[#130206] border border-rubyGlow/75 flex flex-col items-center justify-center shrink-0">
               <span class="font-display font-black text-sm text-white leading-none">RA</span>
               <span class="text-[7px] font-mono font-bold text-cyberCyan mt-0.5">DRACO</span>
             </div>
             <div class="min-w-0">
               <h2 class="font-display font-extrabold text-base tracking-tight text-white uppercase">WELCOME DRACO PRO</h2>
-              <p class="text-[11px] text-rose-200/70 leading-snug mt-0.5">
-                Real Market Terminal, OTC Signal Engine, Future Batch &amp; Vision AI.
+              <p class="text-[11px] text-rose-200/75 leading-snug mt-0.5">
+                OTC Signal Generator · Future Signal Batch · 10s Slow Scan
               </p>
             </div>
           </div>
@@ -430,113 +430,60 @@
             <span class="text-rose-200/75 font-medium">Member Access</span>
             <span class="font-mono font-extrabold text-emeraldNeon tracking-wide flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse"></span>
-              VIP ACTIVE
+              ACTIVE · VIP ACCESS
             </span>
           </div>
-
-          <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-7 h-7 rounded-lg bg-crimsonAlert/20 border border-crimsonAlert/45 flex items-center justify-center text-crimsonAlert shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              </span>
-              <div class="truncate">
-                <div class="text-xs font-bold text-white">AI Trading Engine</div>
-                <div id="engineStatusLine" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">PULSE ENGINE + OHLC BB · READY</div>
-              </div>
-            </div>
-            <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping shrink-0"></span>
-          </div>
         </div>
 
-        <!-- REAL MARKET SIGNAL GENERATOR -->
+        <!-- OTC SIGNAL SYSTEM -->
         <div class="ra-panel ra-panel-neon rounded-2xl p-4 space-y-3.5">
           <div class="flex items-center justify-between">
-            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">REAL MARKET SIGNAL GENERATOR</span>
-            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-mono text-cyberCyan font-bold">SPOT LIVE</span>
-          </div>
-
-          <button
-            type="button"
-            onclick="openPairPickerModal('REAL')"
-            class="ra-glass-card w-full rounded-xl px-3.5 py-3 flex items-center justify-between gap-2 hover:border-cyberCyan/65 transition cursor-pointer text-left"
-          >
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div id="dashRealFlag" class="shrink-0"></div>
-              <div class="min-w-0">
-                <div class="text-[9px] font-mono font-bold text-cyberCyan/85 uppercase">SELECTED REAL PAIR</div>
-                <div id="dashRealPairLabel" class="font-display font-extrabold text-sm text-white truncate">EUR/USD · Forex</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="dashRealSpotPrice" class="font-mono text-xs font-extrabold text-emeraldNeon">1.08666</span>
-              <span class="text-rose-200/70 text-xs">&#9662;</span>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onclick="startDeepAiScan({ symbol: appState.selectedSymbol, marketType: 'REAL', timeframe: appState.chartTf, expiry: appState.chartExpiry, source: 'DASHBOARD' })"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>GENERATE SIGNAL</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="openChartAnalyzer()"
-            class="btn-pill-dark w-full py-3 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>&#128200; CHART ANALYZER</span>
-          </button>
-        </div>
-
-        <!-- OTC 1-MIN SIGNAL GENERATOR -->
-        <div class="ra-panel rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">OTC MARKET SIGNAL</span>
+            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">OTC SIGNAL SYSTEM</span>
             <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-vipGold/50 text-[10px] font-mono text-vipGold font-extrabold">OTC · 1 MIN</span>
           </div>
 
           <button
             type="button"
             onclick="openPairPickerModal('OTC')"
-            class="ra-glass-card w-full rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 hover:border-vipGold/65 transition cursor-pointer text-left"
+            class="ra-glass-card w-full rounded-xl px-3.5 py-3 flex items-center justify-between gap-2 hover:border-vipGold/70 transition cursor-pointer text-left"
           >
             <div class="flex items-center gap-2.5 min-w-0">
               <div id="dashOtcFlag" class="shrink-0"></div>
               <div class="min-w-0">
-                <div class="text-[9px] font-mono font-bold text-vipGold/85 uppercase">OTC PAIR TARGET</div>
-                <div id="dashOtcPairLabel" class="font-display font-extrabold text-sm text-white truncate">USD/BDT (OTC)</div>
+                <div class="text-[9px] font-mono font-bold text-vipGold/90 uppercase">OTC PAIR TARGET</div>
+                <div id="dashOtcPairLabel" class="font-display font-extrabold text-sm text-white truncate">AUD/USD (OTC)</div>
               </div>
             </div>
             <div class="text-right font-mono shrink-0">
-              <div id="dashOtcPrice" class="text-xs font-extrabold text-emeraldNeon">119.65</div>
+              <div id="dashOtcPrice" class="text-xs font-extrabold text-emeraldNeon">0.65751</div>
               <div class="text-[9px] font-bold text-vipGold">1M EXPIRY</div>
             </div>
           </button>
 
           <button
             type="button"
-            onclick="startDeepAiScan({ symbol: appState.dashOtcSymbol, marketType: 'OTC', timeframe: '1min', expiry: '1m', source: 'OTC' })"
-            class="btn-vip-red w-full py-3 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase cursor-pointer"
+            onclick="startSlowScan({ symbol: appState.dashOtcSymbol, marketType: 'OTC', timeframe: '1min', expiry: '1m', source: 'OTC' })"
+            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase cursor-pointer"
           >
-            &#9889; GENERATE OTC SIGNAL (1 MIN)
+            &#9889; GENERATE OTC SIGNAL
           </button>
         </div>
 
-        <!-- AI SCREENSHOT ANALYSIS CARD -->
+        <!-- FUTURE SIGNAL SYSTEM -->
         <div class="ra-panel rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">AI SCREENSHOT ANALYSIS</span>
-            <span class="text-[11px] font-mono text-cyberCyan font-semibold">Vision AI</span>
+            <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">FUTURE SIGNAL SYSTEM</span>
+            <span class="px-2 py-0.5 rounded-md bg-cyan-950/80 border border-cyberCyan/50 text-[10px] font-mono text-cyberCyan font-extrabold">1–20 BATCH</span>
           </div>
+          <p class="text-[11px] text-rose-200/70 leading-snug">
+            Generate scheduled future signals across OTC &amp; market pairs with timeframe and trend control.
+          </p>
           <button
             type="button"
-            onclick="openScreenshotModal()"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
+            onclick="openFutureGeneratorModal()"
+            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>&#128247; OPEN SCREENSHOT ANALYZER</span>
+            <span>&#128337; OPEN FUTURE SIGNALS</span>
           </button>
         </div>
 
@@ -555,158 +502,12 @@
         </div>
       </section>
 
-      <!-- ---------- VIEW B: REAL CHART ANALYZER (OHLC + BOLLINGER BANDS) ---------- -->
-      <section id="view-chart" class="hidden view-enter space-y-3">
-        <div class="flex items-center justify-between gap-1.5">
-          <button
-            type="button"
-            onclick="switchMainTab('dashboard')"
-            class="btn-pill-dark px-3 py-2 rounded-xl text-xs font-bold text-rose-100 flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>&larr;</span>
-            <span>Dashboard</span>
-          </button>
-
-          <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase">OHLC + BOLLINGER CHART</span>
-
-          <button
-            type="button"
-            onclick="forceRefreshMarketFeed()"
-            aria-label="Refresh Chart"
-            class="btn-pill-dark w-9 h-9 rounded-xl flex items-center justify-center text-rose-100 cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          </button>
-        </div>
-
-        <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onclick="openPairPickerModal('REAL')"
-              class="ra-glass-card flex items-center gap-2 rounded-xl px-2.5 py-2 min-w-0 flex-1 cursor-pointer text-left"
-            >
-              <div id="chartPairFlag" class="shrink-0"></div>
-              <span id="chartPairTitle" class="font-display font-extrabold text-xs text-white truncate">EUR/USD</span>
-              <span class="text-[10px] text-rose-200/60 ml-auto">&#9662;</span>
-            </button>
-
-            <div class="text-right font-mono shrink-0">
-              <div id="chartLiveSpot" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">1.08666</div>
-              <div id="chartFeedBadge" class="text-[9px] font-bold text-emeraldNeon">+0.00% LIVE FEED</div>
-            </div>
-          </div>
-
-          <!-- Timeframe Pills -->
-          <div class="grid grid-cols-5 gap-1.5" id="chartTfRow">
-            <button type="button" data-ctf="1min" onclick="setChartTimeframe('1min')" class="ctf-btn py-1.5 rounded-lg font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">1min</button>
-            <button type="button" data-ctf="5min" onclick="setChartTimeframe('5min')" class="ctf-btn py-1.5 rounded-lg font-mono font-extrabold text-[11px] bg-rubyGlow text-white shadow-[0_0_12px_rgba(255,30,66,0.55)] cursor-pointer">5min</button>
-            <button type="button" data-ctf="15min" onclick="setChartTimeframe('15min')" class="ctf-btn py-1.5 rounded-lg font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">15min</button>
-            <button type="button" data-ctf="30min" onclick="setChartTimeframe('30min')" class="ctf-btn py-1.5 rounded-lg font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">30min</button>
-            <button type="button" data-ctf="1h" onclick="setChartTimeframe('1h')" class="ctf-btn py-1.5 rounded-lg font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">1h</button>
-          </div>
-
-          <!-- Expiry Row -->
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" id="chartExpRow">
-            <span class="text-[9px] font-mono font-bold text-rose-200/60 uppercase mr-0.5 shrink-0">EXPIRY</span>
-            <button type="button" data-cexp="1m" onclick="setChartExpiry('1m')" class="cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] bg-white/15 border border-white/30 text-white shrink-0 cursor-pointer">1m</button>
-            <button type="button" data-cexp="3m" onclick="setChartExpiry('3m')" class="cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] btn-pill-dark text-rose-200/70 shrink-0 cursor-pointer">3m</button>
-            <button type="button" data-cexp="5m" onclick="setChartExpiry('5m')" class="cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] btn-pill-dark text-rose-200/70 shrink-0 cursor-pointer">5m</button>
-            <button type="button" data-cexp="10m" onclick="setChartExpiry('10m')" class="cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] btn-pill-dark text-rose-200/70 shrink-0 cursor-pointer">10m</button>
-            <button type="button" data-cexp="15m" onclick="setChartExpiry('15m')" class="cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] btn-pill-dark text-rose-200/70 shrink-0 cursor-pointer">15m</button>
-            <button type="button" data-cexp="30m" onclick="setChartExpiry('30m')" class="cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] btn-pill-dark text-rose-200/70 shrink-0 cursor-pointer">30m</button>
-          </div>
-
-          <!-- Live OHLC Strip -->
-          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#080203] border border-white/[0.08] text-[10px] font-mono">
-            <span id="ohlcTime" class="text-rose-200/65">UTC</span>
-            <span><span class="text-rose-200/55">O</span> <strong id="ohlcO" class="text-white">1.08710</strong></span>
-            <span><span class="text-rose-200/55">H</span> <strong id="ohlcH" class="text-emeraldNeon">1.08717</strong></span>
-            <span><span class="text-rose-200/55">L</span> <strong id="ohlcL" class="text-crimsonAlert">1.08692</strong></span>
-            <span><span class="text-rose-200/55">C</span> <strong id="ohlcC" class="text-emeraldNeon">1.08709</strong></span>
-          </div>
-
-          <!-- Zoom & BB Sync Controls -->
-          <div class="flex items-center justify-between gap-1.5">
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="adjustChartZoom(-5)" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">+</button>
-              <button type="button" onclick="adjustChartZoom(5)" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">&minus;</button>
-              <button type="button" onclick="resetChartZoom()" class="btn-pill-dark w-7 h-7 rounded-lg font-mono font-bold text-xs text-white cursor-pointer">&#8634;</button>
-            </div>
-
-            <div class="flex items-center gap-1.5 text-[9px] font-mono">
-              <span class="px-2 py-1 rounded-md bg-cyan-950/70 border border-cyberCyan/45 text-cyberCyan font-extrabold">
-                OHLC + BB (20,2)
-              </span>
-              <span id="nextCandleTimerPill" class="px-2 py-1 rounded-md bg-amber-950/60 border border-vipGold/40 text-vipGold font-extrabold">
-                CANDLE IN 42s
-              </span>
-            </div>
-          </div>
-
-          <!-- OHLC + Bollinger Bands Candlestick Canvas -->
-          <div class="relative w-full h-[275px] rounded-xl quotex-chart-surface border border-crimsonAlert/40 overflow-hidden">
-            <canvas id="realAnalyzerCanvas" class="w-full h-full block"></canvas>
-          </div>
-        </div>
-
-        <!-- Technical Metric Grid -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">Structure / Higher TF</div>
-            <div id="metricStructure" class="font-display font-extrabold text-xs text-white mt-1 uppercase">CHOCH BEARISH</div>
-            <div id="metricHtf" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">HTF: BEARISH</div>
-          </div>
-
-          <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">RSI(14) / Bollinger</div>
-            <div id="metricRsiStoch" class="font-mono font-extrabold text-xs text-white mt-1">40.2 · MID</div>
-            <div id="metricMacdLine" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">MACD: -0.00003</div>
-          </div>
-
-          <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">EMA 9 / 21</div>
-            <div id="metricEmaBias" class="font-display font-extrabold text-xs text-crimsonAlert mt-1 uppercase">BEARISH</div>
-            <div id="metricEmaVals" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">9:1.08700 · 21:1.08708</div>
-          </div>
-
-          <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">Signal / Feed</div>
-            <div id="metricPattern" class="font-display font-extrabold text-xs text-white mt-1 truncate">PUT · 78%</div>
-            <div id="metricFeedOrigin" class="text-[10px] font-mono text-rose-200/55 mt-0.5 truncate">Live FX + Tick Stream</div>
-          </div>
-
-          <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">Support</div>
-            <div id="metricSupport" class="font-mono font-extrabold text-sm text-emeraldNeon mt-1">1.08669</div>
-          </div>
-
-          <div class="ra-panel rounded-xl p-3">
-            <div class="text-[10px] font-mono text-rose-200/65">Resistance</div>
-            <div id="metricResistance" class="font-mono font-extrabold text-sm text-crimsonAlert mt-1">1.08741</div>
-          </div>
-        </div>
-
-        <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 text-center space-y-2">
-          <button
-            type="button"
-            onclick="startDeepAiScan({ symbol: appState.selectedSymbol, marketType: 'REAL', timeframe: appState.chartTf, expiry: appState.chartExpiry, source: 'CHART' })"
-            class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>&#9889; ANALYZE SIGNAL</span>
-          </button>
-          <p class="text-[10px] text-rose-200/65">
-            Live pulse scan &amp; Spidey trade lock.
-          </p>
-        </div>
-      </section>
-
-      <!-- ---------- VIEW C: LIVE REAL MARKETS WATCHLIST ---------- -->
+      <!-- ---------- VIEW B: LIVE MARKETS WATCHLIST ---------- -->
       <section id="view-live" class="hidden view-enter space-y-3.5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="font-display font-extrabold text-xl tracking-tight text-white uppercase">LIVE REAL MARKETS</h2>
-            <p class="text-[10px] font-mono text-rose-200/65 uppercase">TAP ANY PAIR TO LAUNCH CHART · LIVE STREAM</p>
+            <h2 class="font-display font-extrabold text-xl tracking-tight text-white uppercase">MARKETS WATCHLIST</h2>
+            <p class="text-[10px] font-mono text-rose-200/65 uppercase">TAP ANY PAIR TO SET ACTIVE OTC TARGET</p>
           </div>
           <button
             type="button"
@@ -725,23 +526,16 @@
               id="liveSearchInput"
               type="text"
               oninput="renderLiveMarketsList()"
-              placeholder="Search real markets (EUR/USD, BTC/USD, XAU)..."
+              placeholder="Search markets (AUD/USD, USD/BDT, EUR/USD)..."
               class="w-full bg-[#090204] border border-crimsonAlert/30 focus:border-rubyGlow rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-rose-200/40 outline-none transition"
             />
-          </div>
-
-          <div class="grid grid-cols-4 gap-1.5" id="liveCategoryRow">
-            <button type="button" data-cat="ALL" onclick="setLiveCategory('ALL')" class="lcat-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] bg-rubyGlow text-white cursor-pointer">ALL</button>
-            <button type="button" data-cat="FOREX" onclick="setLiveCategory('FOREX')" class="lcat-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer">FOREX</button>
-            <button type="button" data-cat="CRYPTO" onclick="setLiveCategory('CRYPTO')" class="lcat-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer">CRYPTO</button>
-            <button type="button" data-cat="METALS" onclick="setLiveCategory('METALS')" class="lcat-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer">METALS</button>
           </div>
         </div>
 
         <div id="liveMarketsContainer" class="space-y-2.5"></div>
       </section>
 
-      <!-- ---------- VIEW D: LIVE SIGNAL HISTORY (STRIKE) ---------- -->
+      <!-- ---------- VIEW C: LIVE SIGNAL HISTORY (STRIKE) ---------- -->
       <section id="view-strike" class="hidden view-enter space-y-3.5">
         <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -751,7 +545,7 @@
               </div>
               <div class="min-w-0">
                 <div class="font-display font-extrabold text-sm text-white truncate">DRACO AI</div>
-                <div class="text-[10px] font-mono text-rose-200/65 uppercase">REAL &amp; OTC TERMINAL</div>
+                <div class="text-[10px] font-mono text-rose-200/65 uppercase">OTC &amp; FUTURE TERMINAL</div>
                 <div class="text-[10px] font-mono text-emeraldNeon font-bold">&#9679; Authorized Member</div>
               </div>
             </div>
@@ -763,7 +557,7 @@
                 class="bg-[#090204] border border-crimsonAlert/40 rounded-lg px-2 py-1.5 text-[10px] font-mono font-bold text-white outline-none cursor-pointer"
               >
                 <option value="ALL">All Dates</option>
-                <option value="TODAY">08/12/2026</option>
+                <option value="TODAY">09/12/2026</option>
               </select>
               <button
                 type="button"
@@ -870,11 +664,11 @@
         <div id="strikeCardsList" class="space-y-2.5"></div>
       </section>
 
-      <!-- ---------- VIEW E: TRADING TOOLS & MANAGEMENT ---------- -->
+      <!-- ---------- VIEW D: TRADING TOOLS & MANAGEMENT ---------- -->
       <section id="view-tools" class="hidden view-enter space-y-3.5">
         <div>
           <h2 class="font-display font-extrabold text-xl tracking-tight text-white uppercase">TRADING TOOLS</h2>
-          <p class="text-[11px] text-rose-200/65">Watchlist, indicators, click FX &amp; license settings</p>
+          <p class="text-[11px] text-rose-200/65">Watchlist, click animation &amp; license settings</p>
         </div>
 
         <div class="ra-panel rounded-2xl p-4 space-y-3">
@@ -896,21 +690,10 @@
         </div>
 
         <div class="ra-panel rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-bold text-white">Default Timeframe</div>
-          <div class="grid grid-cols-4 gap-1.5" id="toolsDefaultTfRow">
-            <button type="button" data-dtf="1min" onclick="setDefaultTimeframe('1min')" class="dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">1min</button>
-            <button type="button" data-dtf="5min" onclick="setDefaultTimeframe('5min')" class="dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] bg-rubyGlow text-white cursor-pointer">5min</button>
-            <button type="button" data-dtf="15min" onclick="setDefaultTimeframe('15min')" class="dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">15min</button>
-            <button type="button" data-dtf="30min" onclick="setDefaultTimeframe('30min')" class="dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">30min</button>
-            <button type="button" data-dtf="1h" onclick="setDefaultTimeframe('1h')" class="dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">1h</button>
-            <button type="button" data-dtf="4h" onclick="setDefaultTimeframe('4h')" class="dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">4h</button>
-            <button type="button" data-dtf="1day" onclick="setDefaultTimeframe('1day')" class="dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer">1day</button>
-          </div>
-
           <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between">
             <div>
               <div class="text-xs font-bold text-white">Click Pulse Animation</div>
-              <div class="text-[10px] font-mono text-rose-200/60">Triggers strictly on click/tap point</div>
+              <div class="text-[10px] font-mono text-rose-200/60">Triggers strictly on exact click point</div>
             </div>
             <button
               id="touchGlassSwitchBtn"
@@ -920,6 +703,16 @@
             >
               ON
             </button>
+          </div>
+
+          <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-white">Slow Motion Scan</div>
+              <div class="text-[10px] font-mono text-rose-200/60">10-second smooth scan cycle</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-mono font-extrabold text-xs bg-cyan-950/80 border border-cyberCyan/50 text-cyberCyan">
+              10S SLOW
+            </span>
           </div>
         </div>
 
@@ -979,14 +772,14 @@
 
       <button type="button" data-nav="live" onclick="switchMainTab('live')" class="nav-tab-btn flex flex-col items-center gap-0.5 py-1 text-rose-200/60 hover:text-white transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
-        <span class="text-[10px] font-medium">Live</span>
+        <span class="text-[10px] font-medium">Markets</span>
       </button>
 
       <div class="flex justify-center">
         <button
           type="button"
           onclick="openToolsMenuModal()"
-          aria-label="Open Tools Menu"
+          aria-label="Open Menu"
           class="center-scan-btn -mt-5 w-[52px] h-[52px] rounded-2xl flex items-center justify-center text-white cursor-pointer"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -998,7 +791,7 @@
 
       <button type="button" data-nav="strike" onclick="switchMainTab('strike')" class="nav-tab-btn relative flex flex-col items-center gap-0.5 py-1 text-rose-200/60 hover:text-white transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
-        <span class="text-[10px] font-medium">Strike</span>
+        <span class="text-[10px] font-medium">History</span>
         <span id="navPendingBadge" class="hidden absolute top-0.5 right-3 w-2 h-2 rounded-full bg-vipGold animate-ping"></span>
       </button>
 
@@ -1012,7 +805,7 @@
     <div id="toolsMenuModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex justify-center items-center p-4">
       <div class="ra-panel ra-panel-neon w-full max-w-[420px] rounded-3xl p-4 space-y-3.5 view-enter">
         <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <span class="font-display font-extrabold text-xs tracking-widest text-rose-200/80 uppercase">TOOLS MENU</span>
+          <span class="font-display font-extrabold text-xs tracking-widest text-rose-200/80 uppercase">QUICK MENU</span>
           <button type="button" onclick="closeToolsMenuModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
             &#10005;
           </button>
@@ -1022,35 +815,27 @@
           <button type="button" onclick="closeToolsMenuModal(); openFutureGeneratorModal();" class="ra-glass-card hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
             <div class="w-8 h-8 rounded-lg bg-crimsonAlert/20 text-crimsonAlert flex items-center justify-center mb-2 font-bold">&#9889;</div>
             <div class="font-display font-extrabold text-xs text-white">Future Signals</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Rule-Based · 1–20 Batch</div>
+            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Batch · 1–20 Trades</div>
           </button>
 
-          <button type="button" onclick="closeToolsMenuModal(); openScreenshotModal();" class="ra-glass-card hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
-            <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center mb-2 font-bold">&#128444;</div>
-            <div class="font-display font-extrabold text-xs text-white">AI Chart Analyzer</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Screenshot Vision Scan</div>
+          <button type="button" onclick="closeToolsMenuModal(); startSlowScan({ symbol: appState.dashOtcSymbol, marketType: 'OTC', timeframe: '1min', expiry: '1m', source: 'OTC' });" class="ra-glass-card hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emeraldNeon flex items-center justify-center mb-2 font-bold">&#9678;</div>
+            <div class="font-display font-extrabold text-xs text-white">OTC 1m Scan</div>
+            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">10s Slow Motion</div>
           </button>
 
           <button type="button" onclick="closeToolsMenuModal(); switchMainTab('strike');" class="ra-glass-card hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
             <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-vipGold flex items-center justify-center mb-2 font-bold">&#128337;</div>
             <div class="font-display font-extrabold text-xs text-white">Signal History</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Win rate &amp; trade logs</div>
+            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Win rate &amp; logs</div>
           </button>
 
           <button type="button" onclick="closeToolsMenuModal(); switchMainTab('tools');" class="ra-glass-card hover:border-rubyGlow/60 rounded-2xl p-3.5 text-left transition cursor-pointer">
             <div class="w-8 h-8 rounded-lg bg-crimsonAlert/20 text-crimsonAlert flex items-center justify-center mb-2 font-bold">&#9881;</div>
             <div class="font-display font-extrabold text-xs text-white">Management</div>
-            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Watchlist, sound &amp; lock</div>
+            <div class="text-[10px] text-rose-200/60 mt-0.5 leading-snug">Watchlist &amp; lock</div>
           </button>
         </div>
-
-        <button
-          type="button"
-          onclick="closeToolsMenuModal(); openChartAnalyzer();"
-          class="btn-vip-red w-full py-3.5 rounded-xl font-display font-extrabold text-xs tracking-wider text-white uppercase flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>&#128200; OPEN OHLC + BOLLINGER CHART</span>
-        </button>
       </div>
     </div>
 
@@ -1059,8 +844,8 @@
       <div class="ra-dark-glass-picker w-full max-w-[430px] max-h-[82vh] rounded-3xl p-4 flex flex-col gap-3 view-enter">
         <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
           <div>
-            <div id="pickerSubtitle" class="text-[9px] font-mono font-bold text-cyberCyan uppercase">SELECT REAL MARKET PAIR</div>
-            <h3 id="pickerTitle" class="font-display font-extrabold text-sm text-white uppercase">CHOOSE MARKET PAIR</h3>
+            <div class="text-[9px] font-mono font-bold text-vipGold uppercase">OTC MARKET · 1 MIN EXPIRY</div>
+            <h3 class="font-display font-extrabold text-sm text-white uppercase">CHOOSE OTC PAIR</h3>
           </div>
           <button type="button" onclick="closePairPickerModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs cursor-pointer">
             &#10005;
@@ -1071,7 +856,7 @@
           id="pairPickerSearch"
           type="text"
           oninput="renderPairPickerList()"
-          placeholder="Search pair (EUR/USD, USD/BDT, BTC/USD)..."
+          placeholder="Search OTC pair (AUD/USD, USD/BDT, EUR/USD)..."
           class="w-full bg-black/65 border border-white/15 focus:border-cyberCyan rounded-xl px-3 py-2 text-xs font-mono text-white placeholder-rose-200/40 outline-none"
         />
 
@@ -1096,15 +881,15 @@
           <div class="ra-panel rounded-2xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-mono font-bold text-rose-200/75 uppercase">1. Market Mode &amp; Pair</span>
-              <span id="fgSelectedMarketBadge" class="text-[10px] font-mono font-extrabold text-emeraldNeon">REAL MARKET</span>
+              <span id="fgSelectedMarketBadge" class="text-[10px] font-mono font-extrabold text-emeraldNeon">OTC MARKET</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <button id="fgTabOtcBtn" type="button" onclick="setFgMarketMode('OTC')" class="py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] uppercase btn-pill-dark text-rose-200/75 cursor-pointer">
+              <button id="fgTabOtcBtn" type="button" onclick="setFgMarketMode('OTC')" class="py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] uppercase bg-rubyGlow text-white cursor-pointer">
                 ALL OTC MARKETS
               </button>
-              <button id="fgTabRealBtn" type="button" onclick="setFgMarketMode('REAL')" class="py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] uppercase bg-rubyGlow text-white cursor-pointer">
-                ALL REAL MARKETS
+              <button id="fgTabRealBtn" type="button" onclick="setFgMarketMode('REAL')" class="py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] uppercase btn-pill-dark text-rose-200/75 cursor-pointer">
+                ALL INDEX MARKETS
               </button>
             </div>
 
@@ -1179,97 +964,7 @@
       </div>
     </div>
 
-    <!-- ==================== 8. AI SCREENSHOT ANALYZER MODAL ==================== -->
-    <div id="screenshotModal" class="hidden fixed inset-0 z-50 bg-[#070102]/95 backdrop-blur-xl flex justify-center">
-      <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 gap-3">
-        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <div>
-            <div class="text-[9px] font-mono font-extrabold text-cyberCyan uppercase">VISION SCANNER</div>
-            <h3 class="font-display font-extrabold text-base text-white uppercase">AI CHART ANALYZER</h3>
-          </div>
-          <button type="button" onclick="closeScreenshotModal()" class="w-8 h-8 rounded-xl btn-pill-dark flex items-center justify-center text-white text-xs cursor-pointer">
-            &#10005;
-          </button>
-        </div>
-
-        <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono font-bold text-rose-200/80 uppercase">Chart Screenshot</span>
-            <div class="flex items-center gap-1.5">
-              <span id="visionBiasBadge" class="px-2 py-0.5 rounded bg-white/10 text-[9px] font-mono font-extrabold text-cyberCyan">NO IMAGE</span>
-              <button id="clearScreenshotBtn" type="button" onclick="clearUploadedScreenshot()" class="hidden px-2 py-0.5 rounded bg-crimsonAlert/20 border border-crimsonAlert/45 text-[9px] font-mono font-bold text-crimsonAlert uppercase cursor-pointer">
-                Clear
-              </button>
-            </div>
-          </div>
-
-          <input id="chartFileInput" type="file" accept="image/*" class="hidden" onchange="handleChartImageSelected(event)" />
-          <input id="chartCameraInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleChartImageSelected(event)" />
-
-          <div
-            onclick="if(document.getElementById('screenshotPreviewBox').classList.contains('hidden')) document.getElementById('chartFileInput').click();"
-            class="rounded-xl border border-dashed border-cyberCyan/40 bg-[#080205] p-3 cursor-pointer"
-          >
-            <div id="screenshotEmptyState" class="py-4 flex flex-col items-center justify-center text-center gap-1">
-              <div class="text-xl text-cyberCyan">&#128202;</div>
-              <div class="text-xs font-display font-extrabold text-white">Tap to Upload Chart Screenshot</div>
-              <div class="text-[10px] font-mono text-rose-200/60">Analyzes candle dominance &amp; live indicators</div>
-            </div>
-
-            <div id="screenshotPreviewBox" class="hidden space-y-2">
-              <img id="screenshotPreviewImg" src="" alt="Uploaded Chart" class="w-full h-36 object-contain rounded-lg bg-black/90" />
-              <div class="grid grid-cols-3 gap-1.5 text-[9px] font-mono">
-                <div class="ra-subbox rounded-lg px-2 py-1">
-                  <span class="text-rose-200/55 block">FILE</span>
-                  <span id="screenshotFileLabel" class="text-cyberCyan font-bold truncate block">chart.png</span>
-                </div>
-                <div class="ra-subbox rounded-lg px-2 py-1">
-                  <span class="text-rose-200/55 block">GREEN / RED</span>
-                  <span id="visionColorRatio" class="text-emeraldNeon font-bold block">50% / 50%</span>
-                </div>
-                <div class="ra-subbox rounded-lg px-2 py-1">
-                  <span class="text-rose-200/55 block">OPTICAL BIAS</span>
-                  <span id="visionOpticalBias" class="text-vipGold font-bold block">BALANCED</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="document.getElementById('chartFileInput').click()" class="btn-vip-red py-2.5 rounded-xl text-xs font-extrabold text-white cursor-pointer">
-              &#128228; Upload Image
-            </button>
-            <button type="button" onclick="document.getElementById('chartCameraInput').click()" class="btn-pill-dark py-2.5 rounded-xl text-xs font-extrabold text-white cursor-pointer">
-              &#128247; Camera
-            </button>
-          </div>
-        </div>
-
-        <div class="ra-panel rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono font-bold text-rose-200/75 uppercase">Target Pair &amp; Expiry</span>
-            <span id="ssLivePairQuote" class="text-[10px] font-mono font-extrabold text-emeraldNeon">1.08666</span>
-          </div>
-          <select id="ssPairSelect" onchange="onScreenshotPairChange(this.value)" class="w-full bg-[#090204] border border-crimsonAlert/35 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white outline-none"></select>
-          <div class="grid grid-cols-4 gap-1.5" id="ssExpiryRow">
-            <button type="button" data-ssexp="1m" onclick="setSsExpiry('1m')" class="ssexp-btn py-1.5 rounded-lg font-mono font-extrabold text-xs bg-rubyGlow text-white cursor-pointer">1m</button>
-            <button type="button" data-ssexp="3m" onclick="setSsExpiry('3m')" class="ssexp-btn py-1.5 rounded-lg font-mono font-extrabold text-xs btn-pill-dark text-rose-200/75 cursor-pointer">3m</button>
-            <button type="button" data-ssexp="5m" onclick="setSsExpiry('5m')" class="ssexp-btn py-1.5 rounded-lg font-mono font-extrabold text-xs btn-pill-dark text-rose-200/75 cursor-pointer">5m</button>
-            <button type="button" data-ssexp="15m" onclick="setSsExpiry('15m')" class="ssexp-btn py-1.5 rounded-lg font-mono font-extrabold text-xs btn-pill-dark text-rose-200/75 cursor-pointer">15m</button>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onclick="runScreenshotScan()"
-          class="btn-vip-red w-full py-3.5 rounded-2xl font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase cursor-pointer"
-        >
-          &#9678; RUN AI SCAN
-        </button>
-      </div>
-    </div>
-
-    <!-- ==================== 9. HIGH-COLOR PULSE SCANNING MODAL (VIDEO_1 STYLE) ==================== -->
+    <!-- ==================== 8. 10-SECOND SLOW-MOTION SCANNING MODAL (NO CHART) ==================== -->
     <div id="scanProgressModal" class="hidden fixed inset-0 z-50 bg-[#050209]/98 backdrop-blur-xl flex justify-center">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 gap-3.5">
         <!-- Top Header -->
@@ -1278,10 +973,10 @@
             <div id="scanModalFlag" class="shrink-0"></div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span id="scanModalPair" class="font-display font-extrabold text-base text-white truncate">USD/BDT (OTC)</span>
-                <span id="scanMarketBadge" class="px-2 py-0.5 rounded bg-cyberCyan/20 border border-cyberCyan/60 font-mono font-extrabold text-[9px] text-cyberCyan uppercase">OTC</span>
+                <span id="scanModalPair" class="font-display font-extrabold text-base text-white truncate">AUD/USD (OTC)</span>
+                <span id="scanMarketBadge" class="px-2 py-0.5 rounded bg-amber-950/90 border border-vipGold/70 font-mono font-extrabold text-[9px] text-vipGold uppercase">OTC</span>
               </div>
-              <div id="scanModalSub" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">PULSE ENGINE · LIVE</div>
+              <div id="scanModalSub" class="text-[10px] font-mono text-emeraldNeon font-bold truncate">SLOW MOTION SCAN · 10S</div>
             </div>
           </div>
 
@@ -1290,11 +985,10 @@
           </button>
         </div>
 
-        <!-- High-Color ECG Pulse Waveform Stage (No Chart Shown) -->
-        <div class="relative flex-1 min-h-[260px] rounded-3xl pulse-scan-stage border border-cyberCyan/45 shadow-[0_0_40px_rgba(0,240,255,0.2),0_0_55px_rgba(255,30,66,0.28)] overflow-hidden flex flex-col justify-between p-3.5">
-          <canvas id="scanPulseCanvas" class="w-full h-[185px] block my-auto"></canvas>
+        <!-- Slow-Motion High-Color Waveform Stage (Chart Never Shown Here) -->
+        <div class="relative flex-1 min-h-[270px] rounded-3xl pulse-scan-stage border border-cyberCyan/50 shadow-[0_0_45px_rgba(0,245,255,0.22),0_0_60px_rgba(255,23,68,0.32)] overflow-hidden flex flex-col justify-between p-3.5">
+          <canvas id="scanPulseCanvas" class="w-full h-[195px] block my-auto"></canvas>
 
-          <!-- Video-Style Status Label + Percentage + Progress Bar -->
           <div class="space-y-2 pt-2">
             <div class="flex items-center justify-between font-mono text-xs">
               <span id="scanStepHeadline" class="font-extrabold text-white tracking-wide">Connecting feed</span>
@@ -1303,22 +997,21 @@
             <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
               <div
                 id="scanProgressBarFill"
-                class="h-full rounded-full bg-gradient-to-r from-emeraldNeon via-vipGold to-rubyGlow shadow-[0_0_16px_#00ff9d] transition-all duration-150"
+                class="h-full rounded-full bg-gradient-to-r from-cyberCyan via-emeraldNeon to-rubyGlow shadow-[0_0_16px_#00f5ff] transition-all duration-200"
                 style="width: 10%"
               ></div>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Engine Status Card -->
         <div class="ra-panel ra-panel-neon rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs font-mono">
-          <span id="scanStepSubtext" class="text-rose-100/85 truncate">Syncing live market stream...</span>
-          <span class="text-vipGold font-extrabold shrink-0">DRACO PULSE</span>
+          <span id="scanStepSubtext" class="text-rose-100/85 truncate">Slow-motion market wave scan in progress...</span>
+          <span class="text-vipGold font-extrabold shrink-0">10S SCAN</span>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 10. LIVE SIGNAL RESULT CARD (OHLC + BOLLINGER BANDS + SPIDEY FLY) ==================== -->
+    <!-- ==================== 9. LIVE SIGNAL RESULT CARD (QUOTEX 1M CANDLES + BOLLINGER BANDS) ==================== -->
     <div id="liveSignalResultModal" class="hidden fixed inset-0 z-50 bg-[#070102]/96 backdrop-blur-xl flex justify-center overflow-y-auto">
       <div class="terminal-shell w-full max-w-[460px] min-h-screen flex flex-col justify-between p-4 pb-8 space-y-3.5">
         <div class="flex items-center justify-between">
@@ -1337,12 +1030,12 @@
               <div id="sigResFlag"></div>
               <div>
                 <div class="flex items-center gap-1.5">
-                  <span id="sigResPair" class="font-display font-extrabold text-sm text-white">EUR/USD</span>
-                  <span id="sigResStatePill" class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emeraldNeon/40 font-mono font-extrabold text-[9px] text-emeraldNeon">CONFIRMED</span>
+                  <span id="sigResPair" class="font-display font-extrabold text-sm text-white">AUD/USD (OTC)</span>
+                  <span id="sigResStatePill" class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emeraldNeon/40 font-mono font-extrabold text-[9px] text-emeraldNeon">92% PAYOUT</span>
                 </div>
                 <div class="flex items-center gap-1.5 text-[10px] font-mono text-rose-300 mt-0.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-crimsonAlert animate-ping"></span>
-                  <span>LIVE SIGNAL · RA DRACO AI</span>
+                  <span>1M CANDLE · RA DRACO AI</span>
                 </div>
               </div>
             </div>
@@ -1352,16 +1045,16 @@
             </span>
           </div>
 
-          <!-- Spidey Photo Background + Flying Spidey Entry on CALL / PUT -->
+          <!-- Spidey Photo Backdrop + Flying Entry on CALL / PUT -->
           <div id="sigResHeroBox" class="spidey-signal-backdrop rounded-2xl border border-crimsonAlert/50 py-4 px-3 flex flex-col items-center text-center">
             <img
               id="sigResSpideyFlyImg"
               src="https://i.postimg.cc/Y9yLVtcb/IMG-20261208-160014.jpg"
               alt="Spider-Man Signal Lock"
-              class="w-16 h-16 rounded-2xl object-cover border-2 border-white/75 shadow-[0_0_26px_rgba(255,30,66,0.9)] mb-2 animate-spidey-fly"
+              class="w-16 h-16 rounded-2xl object-cover border-2 border-white/75 shadow-[0_0_26px_rgba(255,23,68,0.9)] mb-2 animate-spidey-fly"
             />
             <div class="text-[10px] font-mono tracking-[0.2em] text-rose-100/80 uppercase drop-shadow">DRACO SAYS</div>
-            <div id="sigResHeroDir" class="font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.8)] mt-0.5">
+            <div id="sigResHeroDir" class="font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,36,84,0.8)] mt-0.5">
               PUT
             </div>
             <div class="mt-2">
@@ -1371,10 +1064,11 @@
             </div>
           </div>
 
+          <!-- Entry / Expiry / Payout Bar -->
           <div class="ra-subbox rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-mono">
-            <span class="text-crimsonAlert font-bold flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-crimsonAlert animate-ping"></span>
-              <span id="sigResEntryCountdown">Entry in 00:40</span>
+            <span class="text-cyberCyan font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyberCyan animate-ping"></span>
+              <span id="sigResEntryCountdown">1M CANDLE IN 00:45s</span>
             </span>
             <span id="sigResExpiryClock" class="text-white font-extrabold">--:--</span>
           </div>
@@ -1383,61 +1077,57 @@
             <div class="flex items-center justify-between text-[9px] text-rose-200/65 uppercase">
               <span>&#9200; ENTRY</span>
               <span>&#9203; EXPIRY</span>
-              <span>&#8600; MTG · 2X</span>
+              <span>&#128176; PAYOUT</span>
             </div>
             <div class="flex items-center gap-2 text-xs">
-              <span class="w-3 h-3 rounded-full border-2 border-crimsonAlert bg-crimsonAlert/20 shrink-0"></span>
+              <span class="w-3 h-3 rounded-full border-2 border-cyberCyan bg-cyberCyan/20 shrink-0"></span>
               <span class="flex-1 h-0.5 bg-white/15"></span>
               <span id="sigResDurationBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-extrabold text-white">1 min</span>
               <span class="flex-1 h-0.5 bg-white/15"></span>
-              <span class="w-3 h-3 rounded-full border-2 border-crimsonAlert bg-crimsonAlert/20 shrink-0"></span>
-              <span class="flex-1 h-0.5 bg-white/15"></span>
-              <span class="w-3 h-3 rounded-full border-2 border-crimsonAlert bg-crimsonAlert/20 shrink-0"></span>
+              <span class="w-3 h-3 rounded-full border-2 border-emeraldNeon bg-emeraldNeon/20 shrink-0"></span>
             </div>
             <div class="flex items-center justify-between text-xs font-extrabold text-white">
               <span id="sigResEntryTime">--:--</span>
               <span id="sigResExpiryTime">--:--</span>
-              <span id="sigResMtgTime" class="text-rose-200/75">--:--</span>
+              <span id="sigResMtgTime" class="text-emeraldNeon">92%</span>
+            </div>
+          </div>
+
+          <!-- Quotex-Style 26-Candle Chart + Bollinger Bands + ZigZag + RSI/EMA Strip -->
+          <div class="ra-subbox rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span id="sigResPriceContextTitle" class="font-bold text-white">AUD/USD (OTC) · M1</span>
+              <span id="sigResBbTag" class="text-cyberCyan font-bold">BB (20,2) · 1M SYNC</span>
+            </div>
+            <div class="w-full h-[195px] rounded-xl quotex-chart-surface border border-cyberCyan/30 overflow-hidden">
+              <canvas id="signalContextCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Indicators & Levels Summary (Screenshot Inspired) -->
+            <div class="grid grid-cols-3 gap-1.5 pt-1 text-[10px] font-mono">
+              <div class="rounded-lg bg-black/55 px-2 py-1.5">
+                <span class="text-rose-200/55 block text-[8px]">RSI (14) / EMA</span>
+                <span id="sigResRsiEma" class="text-vipGold font-extrabold">38.4 · BEAR</span>
+              </div>
+              <div class="rounded-lg bg-black/55 px-2 py-1.5">
+                <span class="text-rose-200/55 block text-[8px]">SUP / RES</span>
+                <span id="sigResSupRes" class="text-emeraldNeon font-extrabold">0.6569 / 0.6584</span>
+              </div>
+              <div class="rounded-lg bg-black/55 px-2 py-1.5 text-right">
+                <span class="text-rose-200/55 block text-[8px]">ENTRY PRICE</span>
+                <span id="sigResEntryPrice" class="text-white font-extrabold">0.65751</span>
+              </div>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs font-mono">
               <span class="text-rose-200/70 uppercase text-[10px]">CONFIDENCE SCORE</span>
-              <span id="sigResConfScore" class="font-extrabold text-sm text-crimsonAlert">70%</span>
+              <span id="sigResConfScore" class="font-extrabold text-sm text-emeraldNeon">87%</span>
             </div>
             <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-              <div id="sigResConfBar" class="h-full rounded-full bg-gradient-to-r from-crimsonAlert via-rubyGlow to-emeraldNeon transition-all duration-500" style="width: 70%"></div>
+              <div id="sigResConfBar" class="h-full rounded-full bg-gradient-to-r from-cyberCyan via-emeraldNeon to-vipGold transition-all duration-500" style="width: 87%"></div>
             </div>
-          </div>
-
-          <!-- OHLC + Bollinger Bands Chart Matched to Real Market -->
-          <div class="ra-subbox rounded-2xl p-3 space-y-2">
-            <div class="flex items-center justify-between text-[10px] font-mono">
-              <span id="sigResPriceContextTitle" class="font-bold text-white">OHLC + Bollinger Bands</span>
-              <span class="text-cyberCyan font-bold">BB (20,2)</span>
-            </div>
-            <div class="w-full h-[170px] rounded-xl quotex-chart-surface border border-cyberCyan/25 overflow-hidden">
-              <canvas id="signalContextCanvas" class="w-full h-full block"></canvas>
-            </div>
-            <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[10px] font-mono">
-              <div>
-                <div class="text-rose-200/55 uppercase">ENTRY PRICE</div>
-                <div id="sigResEntryPrice" class="font-extrabold text-xs text-white mt-0.5">1.08666</div>
-              </div>
-              <div class="text-right">
-                <div class="text-rose-200/55 uppercase">DATA PROVIDER</div>
-                <div id="sigResProvider" class="font-extrabold text-xs text-emeraldNeon mt-0.5">LIVE STREAM</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ra-subbox rounded-2xl p-3 space-y-2">
-            <div class="flex items-center justify-between text-[10px] font-mono">
-              <span class="font-extrabold text-white uppercase">TRIGGERED RULES</span>
-              <span id="sigResRuleCountBadge" class="text-cyberCyan font-bold">0 RULES</span>
-            </div>
-            <div id="sigResReasonsList" class="space-y-1.5 text-[11px]"></div>
           </div>
 
           <button
@@ -1449,7 +1139,7 @@
           </button>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="closeSignalResultModal(); startDeepAiScan({ symbol: appState.activeSignal.symbol, marketType: appState.activeSignal.marketType, timeframe: appState.activeSignal.timeframe, expiry: appState.activeSignal.expiry, source: 'RESCAN' });" class="btn-pill-dark py-2.5 rounded-xl font-mono font-extrabold text-[10px] text-white uppercase cursor-pointer">
+            <button type="button" onclick="closeSignalResultModal(); startSlowScan({ symbol: appState.activeSignal.symbol, marketType: appState.activeSignal.marketType, timeframe: '1min', expiry: appState.activeSignal.expiry, source: 'RESCAN' });" class="btn-pill-dark py-2.5 rounded-xl font-mono font-extrabold text-[10px] text-white uppercase cursor-pointer">
               &#8635; NEW SCAN
             </button>
             <button type="button" onclick="closeSignalResultModal(); switchMainTab('strike');" class="btn-vip-red py-2.5 rounded-xl font-mono font-extrabold text-[10px] text-white uppercase cursor-pointer">
@@ -1460,7 +1150,7 @@
       </div>
     </div>
 
-    <!-- ==================== 11. CLEAR HISTORY CONFIRMATION MODAL ==================== -->
+    <!-- ==================== 10. CLEAR HISTORY CONFIRMATION MODAL ==================== -->
     <div id="clearHistoryModal" class="hidden fixed inset-0 z-50 bg-[#070102]/90 backdrop-blur-md flex justify-center items-center p-4">
       <div class="ra-panel ra-panel-neon w-full max-w-[380px] rounded-2xl p-4 space-y-3.5 view-enter">
         <div class="flex items-center gap-2 text-crimsonAlert">
@@ -1491,7 +1181,7 @@
       </div>
     </div>
 
-    <!-- ==================== 12. TOAST NOTIFICATION ==================== -->
+    <!-- ==================== 11. TOAST NOTIFICATION ==================== -->
     <div id="toastBanner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-[#24060c] border border-rubyGlow/75 text-xs font-mono font-bold text-white shadow-2xl whitespace-nowrap">
       <span id="toastBannerText">RA Draco AI Ready</span>
     </div>
@@ -1500,50 +1190,36 @@
 
   <script>
     // =========================================================================
-    // 1. MARKETS (REAL STREAM vs OTC STREAM + DUAL COUNTRY FLAGS)
+    // 1. MARKETS DATA (OTC & INDEX PAIRS)
     // =========================================================================
     const SPIDEY_PHOTO_URL = 'https://i.postimg.cc/Y9yLVtcb/IMG-20261208-160014.jpg';
 
-    const REAL_MARKETS = [
-      { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇪🇺', quoteFlag: '🇺🇸', baseCode: 'EU', quoteCode: 'US', spot: 1.08666, decimals: 5, step: 0.00008, changePct: -0.13, erPair: { quote: 'EUR', invert: true } },
-      { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇬🇧', quoteFlag: '🇺🇸', baseCode: 'GB', quoteCode: 'US', spot: 1.29475, decimals: 5, step: 0.00010, changePct: -0.24, erPair: { quote: 'GBP', invert: true } },
-      { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇺🇸', quoteFlag: '🇯🇵', baseCode: 'US', quoteCode: 'JP', spot: 154.720, decimals: 3, step: 0.014, changePct: +0.18, erPair: { quote: 'JPY', invert: false } },
-      { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇦🇺', quoteFlag: '🇺🇸', baseCode: 'AU', quoteCode: 'US', spot: 0.65420, decimals: 5, step: 0.00008, changePct: +0.11, erPair: { quote: 'AUD', invert: true } },
-      { symbol: 'AUD/CAD', name: 'Australian Dollar / Canadian Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇦🇺', quoteFlag: '🇨🇦', baseCode: 'AU', quoteCode: 'CA', spot: 0.90845, decimals: 5, step: 0.00009, changePct: +0.06 },
-      { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇺🇸', quoteFlag: '🇨🇦', baseCode: 'US', quoteCode: 'CA', spot: 1.38910, decimals: 5, step: 0.00009, changePct: -0.09, erPair: { quote: 'CAD', invert: false } },
-      { symbol: 'EUR/JPY', name: 'Euro / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseFlag: '🇪🇺', quoteFlag: '🇯🇵', baseCode: 'EU', quoteCode: 'JP', spot: 167.260, decimals: 3, step: 0.016, changePct: +0.07 },
-      { symbol: 'GBP/JPY', name: 'British Pound / Japanese Yen', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseFlag: '🇬🇧', quoteFlag: '🇯🇵', baseCode: 'GB', quoteCode: 'JP', spot: 200.320, decimals: 3, step: 0.018, changePct: -0.15 },
-      { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live Cross Stream', baseFlag: '🇪🇺', quoteFlag: '🇬🇧', baseCode: 'EU', quoteCode: 'GB', spot: 0.83495, decimals: 5, step: 0.00006, changePct: +0.08 },
-      { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'FOREX', marketType: 'REAL', sourceLabel: 'Live FX + Tick Stream', baseFlag: '🇺🇸', quoteFlag: '🇨🇭', baseCode: 'US', quoteCode: 'CH', spot: 0.88125, decimals: 5, step: 0.00008, changePct: +0.06, erPair: { quote: 'CHF', invert: false } },
-      { symbol: 'XAU/USD', name: 'Gold Spot / US Dollar', category: 'METALS', marketType: 'REAL', sourceLabel: 'Live Metals Stream', baseFlag: '🏅', quoteFlag: '🇺🇸', baseCode: 'AU', quoteCode: 'US', spot: 2742.65, decimals: 2, step: 0.42, changePct: +0.64 },
-      { symbol: 'XAG/USD', name: 'Silver Spot / US Dollar', category: 'METALS', marketType: 'REAL', sourceLabel: 'Live Metals Stream', baseFlag: '🥈', quoteFlag: '🇺🇸', baseCode: 'AG', quoteCode: 'US', spot: 32.845, decimals: 3, step: 0.018, changePct: +0.48 },
-      { symbol: 'BTC/USD', name: 'Bitcoin / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: '₿', quoteFlag: '🇺🇸', baseCode: 'BTC', quoteCode: 'US', spot: 94280.50, decimals: 2, step: 16.5, changePct: +1.85, binanceSymbol: 'BTCUSDT' },
-      { symbol: 'ETH/USD', name: 'Ethereum / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: 'Ξ', quoteFlag: '🇺🇸', baseCode: 'ETH', quoteCode: 'US', spot: 3348.20, decimals: 2, step: 1.85, changePct: +1.12, binanceSymbol: 'ETHUSDT' },
-      { symbol: 'SOL/USD', name: 'Solana / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: '◎', quoteFlag: '🇺🇸', baseCode: 'SOL', quoteCode: 'US', spot: 214.65, decimals: 2, step: 0.24, changePct: +2.45, binanceSymbol: 'SOLUSDT' },
-      { symbol: 'XRP/USD', name: 'Ripple / US Dollar', category: 'CRYPTO', marketType: 'REAL', sourceLabel: 'Live Crypto Stream', baseFlag: '✕', quoteFlag: '🇺🇸', baseCode: 'XRP', quoteCode: 'US', spot: 1.4825, decimals: 4, step: 0.0018, changePct: +3.18, binanceSymbol: 'XRPUSDT' }
+    const OTC_MARKETS = [
+      { symbol: 'AUD/USD (OTC)', name: 'Australian Dollar / US Dollar', category: 'OTC', marketType: 'OTC', baseFlag: '🇦🇺', quoteFlag: '🇺🇸', spot: 0.65751, decimals: 5, step: 0.00012, payout: 92, changePct: -0.18 },
+      { symbol: 'USD/BDT (OTC)', name: 'US Dollar / Bangladeshi Taka', category: 'OTC', marketType: 'OTC', baseFlag: '🇺🇸', quoteFlag: '🇧🇩', spot: 119.65, decimals: 2, step: 0.05, payout: 93, changePct: +0.22 },
+      { symbol: 'EUR/USD (OTC)', name: 'Euro / US Dollar', category: 'OTC', marketType: 'OTC', baseFlag: '🇪🇺', quoteFlag: '🇺🇸', spot: 1.08420, decimals: 5, step: 0.00014, payout: 91, changePct: +0.14 },
+      { symbol: 'GBP/USD (OTC)', name: 'British Pound / US Dollar', category: 'OTC', marketType: 'OTC', baseFlag: '🇬🇧', quoteFlag: '🇺🇸', spot: 1.29540, decimals: 5, step: 0.00015, payout: 92, changePct: -0.11 },
+      { symbol: 'USD/JPY (OTC)', name: 'US Dollar / Japanese Yen', category: 'OTC', marketType: 'OTC', baseFlag: '🇺🇸', quoteFlag: '🇯🇵', spot: 154.820, decimals: 3, step: 0.022, payout: 90, changePct: +0.26 },
+      { symbol: 'USD/BRL (OTC)', name: 'US Dollar / Brazilian Real', category: 'OTC', marketType: 'OTC', baseFlag: '🇺🇸', quoteFlag: '🇧🇷', spot: 5.7840, decimals: 4, step: 0.0018, payout: 94, changePct: -0.19 },
+      { symbol: 'USD/INR (OTC)', name: 'US Dollar / Indian Rupee', category: 'OTC', marketType: 'OTC', baseFlag: '🇺🇸', quoteFlag: '🇮🇳', spot: 84.425, decimals: 3, step: 0.012, payout: 91, changePct: +0.09 },
+      { symbol: 'USD/PKR (OTC)', name: 'US Dollar / Pakistani Rupee', category: 'OTC', marketType: 'OTC', baseFlag: '🇺🇸', quoteFlag: '🇵🇰', spot: 278.15, decimals: 2, step: 0.08, payout: 90, changePct: +0.15 },
+      { symbol: 'EUR/GBP (OTC)', name: 'Euro / British Pound', category: 'OTC', marketType: 'OTC', baseFlag: '🇪🇺', quoteFlag: '🇬🇧', spot: 0.83510, decimals: 5, step: 0.00010, payout: 92, changePct: +0.07 },
+      { symbol: 'AUD/CAD (OTC)', name: 'Australian Dollar / Canadian Dollar', category: 'OTC', marketType: 'OTC', baseFlag: '🇦🇺', quoteFlag: '🇨🇦', spot: 0.90845, decimals: 5, step: 0.00012, payout: 91, changePct: +0.08 }
     ];
 
-    const OTC_MARKETS = [
-      { symbol: 'USD/BDT (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇧🇩', baseCode: 'US', quoteCode: 'BD', spot: 119.65, decimals: 2, step: 0.04, changePct: +0.19 },
-      { symbol: 'EUR/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇪🇺', quoteFlag: '🇺🇸', baseCode: 'EU', quoteCode: 'US', spot: 1.08245, decimals: 5, step: 0.00010, changePct: +0.12 },
-      { symbol: 'GBP/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇬🇧', quoteFlag: '🇺🇸', baseCode: 'GB', quoteCode: 'US', spot: 1.29610, decimals: 5, step: 0.00011, changePct: -0.08 },
-      { symbol: 'USD/JPY (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇯🇵', baseCode: 'US', quoteCode: 'JP', spot: 154.940, decimals: 3, step: 0.016, changePct: +0.24 },
-      { symbol: 'USD/BRL (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇧🇷', baseCode: 'US', quoteCode: 'BR', spot: 5.7840, decimals: 4, step: 0.0015, changePct: -0.14 },
-      { symbol: 'USD/INR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇮🇳', baseCode: 'US', quoteCode: 'IN', spot: 84.425, decimals: 3, step: 0.008, changePct: +0.09 },
-      { symbol: 'USD/PKR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇵🇰', baseCode: 'US', quoteCode: 'PK', spot: 278.15, decimals: 2, step: 0.06, changePct: +0.15 },
-      { symbol: 'USD/PHP (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇵🇭', baseCode: 'US', quoteCode: 'PH', spot: 58.62, decimals: 2, step: 0.03, changePct: -0.05 },
-      { symbol: 'USD/TRY (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇹🇷', baseCode: 'US', quoteCode: 'TR', spot: 34.78, decimals: 2, step: 0.04, changePct: +0.18 },
-      { symbol: 'USD/ZAR (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇺🇸', quoteFlag: '🇿🇦', baseCode: 'US', quoteCode: 'ZA', spot: 17.92, decimals: 2, step: 0.03, changePct: -0.11 },
-      { symbol: 'AUD/CAD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🇦🇺', quoteFlag: '🇨🇦', baseCode: 'AU', quoteCode: 'CA', spot: 0.90845, decimals: 5, step: 0.00009, changePct: +0.06 },
-      { symbol: 'XAU/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '🏅', quoteFlag: '🇺🇸', baseCode: 'AU', quoteCode: 'US', spot: 2748.90, decimals: 2, step: 0.50, changePct: +0.52 },
-      { symbol: 'BTC/USD (OTC)', category: 'OTC', marketType: 'OTC', sourceLabel: 'OTC Market · Live', baseFlag: '₿', quoteFlag: '🇺🇸', baseCode: 'BTC', quoteCode: 'US', spot: 94510.00, decimals: 2, step: 18.0, changePct: +1.40 }
+    const INDEX_MARKETS = [
+      { symbol: 'EUR/USD INDEX', name: 'Euro Index', category: 'INDEX', marketType: 'REAL', baseFlag: '🇪🇺', quoteFlag: '📊', spot: 1.08666, decimals: 5, step: 0.00013, payout: 90, changePct: -0.13 },
+      { symbol: 'GBP/USD INDEX', name: 'Pound Index', category: 'INDEX', marketType: 'REAL', baseFlag: '🇬🇧', quoteFlag: '📊', spot: 1.29475, decimals: 5, step: 0.00014, payout: 89, changePct: -0.24 },
+      { symbol: 'USD/JPY INDEX', name: 'Yen Index', category: 'INDEX', marketType: 'REAL', baseFlag: '🇯🇵', quoteFlag: '📊', spot: 154.720, decimals: 3, step: 0.020, payout: 88, changePct: +0.18 },
+      { symbol: 'GOLD SPOT INDEX', name: 'Gold Index', category: 'INDEX', marketType: 'REAL', baseFlag: '🏅', quoteFlag: '📊', spot: 2742.65, decimals: 2, step: 0.65, payout: 91, changePct: +0.64 },
+      { symbol: 'CRYPTO INDEX', name: 'Crypto Index', category: 'INDEX', marketType: 'REAL', baseFlag: '₿', quoteFlag: '📊', spot: 94280.50, decimals: 2, step: 24.0, payout: 90, changePct: +1.85 }
     ];
 
     const FG_TIMEFRAMES = ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '1h', '2h', '4h', '12h', '24h'];
 
     function renderDualPairEmblem(mkt, size = 'md') {
-      const f1 = mkt.baseFlag || mkt.baseCode || 'FX';
-      const f2 = mkt.quoteFlag || mkt.quoteCode || 'US';
+      const f1 = mkt.baseFlag || 'FX';
+      const f2 = mkt.quoteFlag || 'US';
       const boxCls = size === 'sm' ? 'w-6 h-6 text-xs rounded-full' : 'w-7 h-7 text-sm rounded-full';
       return `
         <div class="inline-flex items-center -space-x-2 select-none shrink-0">
@@ -1554,40 +1230,31 @@
     }
 
     const appState = {
-      selectedSymbol: 'EUR/USD',
-      dashOtcSymbol: 'USD/BDT (OTC)',
-      pickerMode: 'REAL',
+      dashOtcSymbol: 'AUD/USD (OTC)',
       activeTab: 'dashboard',
-      chartTf: '5min',
-      chartExpiry: '1m',
-      chartZoom: 28,
       touchGlassEnabled: true,
-      defaultTimeframe: '5min',
-      fgMarketMode: 'REAL',
-      fgSelectedSymbol: 'EUR/USD',
+      fgMarketMode: 'OTC',
+      fgSelectedSymbol: 'AUD/USD (OTC)',
       fgTimeframe: '1m',
       fgTrendFilter: 'AUTO',
       fgTradeCount: 5,
       fgGeneratedBatch: [],
-      ssExpiry: '1m',
-      liveCategory: 'ALL',
       strikeFilter: 'ALL',
       historyDateFilter: 'ALL',
-      watchlist: ['EUR/USD', 'GBP/USD', 'USD/JPY', 'XAU/USD', 'BTC/USD', 'ETH/USD'],
+      watchlist: ['AUD/USD (OTC)', 'USD/BDT (OTC)', 'EUR/USD (OTC)', 'GBP/USD (OTC)', 'USD/JPY (OTC)', 'USD/BRL (OTC)'],
       soundEnabled: true,
       soundVolume: 1.0,
-      candlesBySymbol: {},
       otcCandlesBySymbol: {},
+      indexCandlesBySymbol: {},
       currentMinuteBucket: Math.floor(Date.now() / 60000),
       activeSignal: null,
       scanCancelled: false,
-      uploadedChartName: '',
-      visionAnalysis: null,
+      currentScanRatio: 0.1,
       signals: []
     };
 
     // =========================================================================
-    // 2. CLICK-ONLY HIGH-CRAFT TOUCH ANIMATION (NO SCROLL OR RANDOM SPOTS)
+    // 2. CLICK-ONLY ANIMATION (STRICTLY ON CLICK POINT, NEVER ON SCROLL)
     // =========================================================================
     function spawnClickPulseAnimation(x, y) {
       if (!appState.touchGlassEnabled) return;
@@ -1598,29 +1265,28 @@
       halo.style.left = `${x}px`;
       halo.style.top = `${y}px`;
       document.body.appendChild(halo);
-      setTimeout(() => halo.remove(), 620);
+      setTimeout(() => halo.remove(), 650);
 
-      const rayColors = ['#00f0ff', '#ff1e42', '#00ff9d', '#ffd500', '#b55cff'];
+      const rayColors = ['#00f5ff', '#ff1744', '#00ff9d', '#ffd600', '#c04cff'];
       const rays = 8;
       for (let i = 0; i < rays; i++) {
         const spark = document.createElement('span');
         spark.className = 'tap-spark-ray';
-        const deg = (360 / rays) * i + 22;
-        const dist = -(24 + (i % 3) * 8);
+        const deg = (360 / rays) * i + 20;
+        const dist = -(25 + (i % 3) * 8);
         const col = rayColors[i % rayColors.length];
         spark.style.left = `${x}px`;
         spark.style.top = `${y}px`;
         spark.style.background = `linear-gradient(180deg, ${col}, transparent)`;
-        spark.style.boxShadow = `0 0 10px ${col}`;
+        spark.style.boxShadow = `0 0 11px ${col}`;
         spark.style.setProperty('--ang', `${deg}deg`);
         spark.style.setProperty('--dist', `${dist}px`);
         document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 660);
+        setTimeout(() => spark.remove(), 690);
       }
     }
 
     function bindClickOnlyAnimation() {
-      // Strictly 'click' event so scroll/touchmove/phantom touches never trigger
       document.addEventListener('click', (e) => {
         if (e.isTrusted === false) return;
         spawnClickPulseAnimation(e.clientX, e.clientY);
@@ -1638,7 +1304,7 @@
     }
 
     // =========================================================================
-    // 3. AUDIO & INDICATORS (EMA, RSI, MACD, BOLLINGER BANDS)
+    // 3. AUDIO & TECHNICAL CALCULATIONS (EMA, RSI, BOLLINGER BANDS)
     // =========================================================================
     let audioCtx = null;
     function getAudioContext() {
@@ -1708,250 +1374,158 @@
         if (diff >= 0) gains += diff; else losses += Math.abs(diff);
       }
       if (losses === 0) return gains > 0 ? 72 : 50;
-      return Number((100 - 100 / (1 + (gains / len) / (losses / len))).toFixed(2));
-    }
-
-    function computeMACD(closes) {
-      const ema12 = computeEMA(closes, 12);
-      const ema26 = computeEMA(closes, 26);
-      const macdLine = ema12.map((v, i) => v - ema26[i]);
-      const sigLine = computeEMA(macdLine, 9);
-      const last = closes.length - 1;
-      return { macd: macdLine[last] || 0, hist: (macdLine[last] || 0) - (sigLine[last] || 0) };
+      return Number((100 - 100 / (1 + (gains / len) / (losses / len))).toFixed(1));
     }
 
     function getTimeframeIntervalMs(tf) {
-      const clean = String(tf || '5min').toLowerCase();
+      const clean = String(tf || '1m').toLowerCase();
       const map = {
-        '1min': 60000, '1m': 60000, '2m': 120000, '3m': 180000,
-        '5min': 300000, '5m': 300000, '10m': 600000,
-        '15min': 900000, '15m': 900000, '30min': 1800000, '30m': 1800000,
-        '1h': 3600000, '2h': 7200000, '4h': 14400000, '12h': 43200000,
-        '1day': 86400000, '24h': 86400000
+        '1m': 60000, '2m': 120000, '3m': 180000, '5m': 300000,
+        '10m': 600000, '15m': 900000, '30m': 1800000, '1h': 3600000,
+        '2h': 7200000, '4h': 14400000, '12h': 43200000, '24h': 86400000
       };
-      return map[clean] || 300000;
+      return map[clean] || 60000;
     }
 
-    function aggregateCandles(baseBars, tf) {
-      if (!baseBars || !baseBars.length) return [];
-      const intervalMs = getTimeframeIntervalMs(tf);
-      if (intervalMs <= 60000) return baseBars;
-      const map = new Map();
-      for (const b of baseBars) {
-        const key = Math.floor(b.time / intervalMs) * intervalMs;
-        const cur = map.get(key);
-        if (!cur) map.set(key, { time: key, open: b.open, high: b.high, low: b.low, close: b.close });
-        else {
-          cur.high = Math.max(cur.high, b.high);
-          cur.low = Math.min(cur.low, b.low);
-          cur.close = b.close;
-        }
-      }
-      return Array.from(map.values());
-    }
-
-    function evaluateMarketRules(mkt, series, options = {}) {
+    function evaluateMarketRules(mkt, series) {
       const bars = series && series.length ? series : [];
       const closes = bars.map(b => b.close);
       const lastBar = bars[bars.length - 1] || { open: mkt.spot, high: mkt.spot, low: mkt.spot, close: mkt.spot };
-      const prevBar = bars[bars.length - 2] || lastBar;
       const spot = lastBar.close || mkt.spot;
 
       const ema9 = computeEMA(closes, 9).slice(-1)[0] || spot;
       const ema21 = computeEMA(closes, 21).slice(-1)[0] || spot;
       const rsiVal = computeRSI(closes, 14);
-      const macdInfo = computeMACD(closes);
       const bb = computeBollingerBands(closes, 20, 2);
-      const bbUp = bb.upper.slice(-1)[0] || spot;
       const bbMid = bb.mid.slice(-1)[0] || spot;
-      const bbLo = bb.lower.slice(-1)[0] || spot;
 
-      const lookback = bars.slice(-22);
-      const support = lookback.length ? Math.min(...lookback.map(b => b.low)) : spot - mkt.step * 5;
-      const resistance = lookback.length ? Math.max(...lookback.map(b => b.high)) : spot + mkt.step * 5;
+      const lookback = bars.slice(-24);
+      const support = lookback.length ? Math.min(...lookback.map(b => b.low)) : spot - mkt.step * 6;
+      const resistance = lookback.length ? Math.max(...lookback.map(b => b.high)) : spot + mkt.step * 6;
 
-      const callRules = [];
-      const putRules = [];
       let callPts = 0, putPts = 0;
-
-      if (ema9 > ema21) { callPts += 26; callRules.push({ title: 'EMA 9 > EMA 21', detail: `${ema9.toFixed(mkt.decimals)} > ${ema21.toFixed(mkt.decimals)}` }); }
-      else { putPts += 26; putRules.push({ title: 'EMA 9 < EMA 21', detail: `${ema9.toFixed(mkt.decimals)} < ${ema21.toFixed(mkt.decimals)}` }); }
-
-      if (spot >= bbMid) { callPts += 18; callRules.push({ title: 'Bollinger Mid/Upper', detail: `Mid ${bbMid.toFixed(mkt.decimals)}` }); }
-      else { putPts += 18; putRules.push({ title: 'Bollinger Mid/Lower', detail: `Mid ${bbMid.toFixed(mkt.decimals)}` }); }
-
-      if (macdInfo.hist >= 0) { callPts += 16; callRules.push({ title: 'MACD Momentum Up', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` }); }
-      else { putPts += 16; putRules.push({ title: 'MACD Momentum Down', detail: `Hist ${macdInfo.hist.toFixed(mkt.decimals)}` }); }
-
-      if (options.visionData) {
-        const v = options.visionData;
-        const item = { title: `Vision Scan (${v.bias})`, detail: `Green ${v.greenPct}% · Red ${v.redPct}%` };
-        if (v.bias === 'BULLISH') { callPts += 12; callRules.push(item); }
-        else if (v.bias === 'BEARISH') { putPts += 12; putRules.push(item); }
-      }
+      if (ema9 > ema21) callPts += 28; else putPts += 28;
+      if (spot >= bbMid) callPts += 20; else putPts += 20;
+      if (lastBar.close >= lastBar.open) callPts += 16; else putPts += 16;
 
       const direction = callPts > putPts ? 'CALL' : putPts > callPts ? 'PUT' : (lastBar.close >= lastBar.open ? 'CALL' : 'PUT');
-      const activeRules = direction === 'CALL' ? callRules : putRules;
-      const confidence = Math.max(45, Math.min(94, Math.round(52 + Math.abs(callPts - putPts) * 0.55 + activeRules.length * 4)));
-
-      const bbZone = spot >= bbUp * 0.999 ? 'UPPER' : spot <= bbLo * 1.001 ? 'LOWER' : (spot >= bbMid ? 'MID+' : 'MID-');
+      const confidence = Math.max(76, Math.min(93, Math.round(78 + Math.abs(callPts - putPts) * 0.25)));
 
       return {
         direction,
         confidence,
-        signalState: 'CONFIRMED',
-        activeRules,
         rsiVal,
-        bbZone,
-        macd: macdInfo.macd,
-        ema9, ema21,
-        support, resistance,
-        structureLabel: direction === 'CALL'
-          ? (lastBar.close > prevBar.high ? 'CHOCH BULLISH' : 'BULLISH BIAS')
-          : (lastBar.close < prevBar.low ? 'CHOCH BEARISH' : 'BEARISH BIAS')
+        emaBias: ema9 >= ema21 ? 'BULL' : 'BEAR',
+        support,
+        resistance
       };
     }
 
     // =========================================================================
-    // 4. EXACT STREAM-MATCHED CANDLE ENGINE
+    // 4. 1-MINUTE CANDLE GENERATOR (QUOTEX 26 CANDLES + ZIGZAG + BOLLINGER)
     // =========================================================================
-    function buildInitialSeries(mkt, seed = 0) {
+    function buildQuotexSeries(mkt, seed = 0) {
       const list = [];
-      let cur = mkt.spot - mkt.step * 10;
+      let cur = mkt.spot;
       const now = Date.now();
-      for (let i = 45; i >= 1; i--) {
-        const t = now - i * 60000;
-        const move = Math.sin(i * 0.45 + mkt.symbol.length + seed) * mkt.step * 1.8;
+      const baseMinute = Math.floor(now / 60000) * 60000;
+
+      for (let i = 32; i >= 1; i--) {
+        const t = baseMinute - i * 60000;
+        const wave = Math.sin(i * 0.52 + seed) * mkt.step * 2.4 + Math.cos(i * 1.15 + seed) * mkt.step * 1.3;
         const open = Number(cur.toFixed(mkt.decimals));
-        const close = Number((open + move).toFixed(mkt.decimals));
-        const high = Number((Math.max(open, close) + mkt.step * 1.1).toFixed(mkt.decimals));
-        const low = Number((Math.min(open, close) - mkt.step * 1.1).toFixed(mkt.decimals));
+        const close = Number((open + wave).toFixed(mkt.decimals));
+        const wickUp = (0.5 + Math.abs(Math.sin(i * 0.8 + seed)) * 1.4) * mkt.step;
+        const wickDn = (0.5 + Math.abs(Math.cos(i * 0.9 + seed)) * 1.4) * mkt.step;
+        const high = Number((Math.max(open, close) + wickUp).toFixed(mkt.decimals));
+        const low = Number((Math.min(open, close) - wickDn).toFixed(mkt.decimals));
         list.push({ time: t, open, high, low, close });
         cur = close;
       }
+
+      // Current 1-minute candle aligned with mkt.spot
       const prevClose = list[list.length - 1].close;
+      const nowPx = Number(mkt.spot.toFixed(mkt.decimals));
       list.push({
-        time: now,
+        time: baseMinute,
         open: prevClose,
-        high: Number((Math.max(prevClose, mkt.spot) + mkt.step * 0.4).toFixed(mkt.decimals)),
-        low: Number((Math.min(prevClose, mkt.spot) - mkt.step * 0.4).toFixed(mkt.decimals)),
-        close: Number(mkt.spot.toFixed(mkt.decimals))
+        high: Number((Math.max(prevClose, nowPx) + mkt.step * 0.65).toFixed(mkt.decimals)),
+        low: Number((Math.min(prevClose, nowPx) - mkt.step * 0.65).toFixed(mkt.decimals)),
+        close: nowPx
       });
       return list;
     }
 
     function initAllSeries() {
-      REAL_MARKETS.forEach((m, idx) => { appState.candlesBySymbol[m.symbol] = buildInitialSeries(m, idx * 0.45); });
-      OTC_MARKETS.forEach((o, idx) => { appState.otcCandlesBySymbol[o.symbol] = buildInitialSeries(o, idx * 0.7 + 2); });
+      OTC_MARKETS.forEach((m, idx) => {
+        appState.otcCandlesBySymbol[m.symbol] = buildQuotexSeries(m, idx * 0.65);
+      });
+      INDEX_MARKETS.forEach((m, idx) => {
+        appState.indexCandlesBySymbol[m.symbol] = buildQuotexSeries(m, idx * 0.85 + 3);
+      });
     }
 
-    function applyExactStreamQuote(seriesMap, mkt, exactSpot, isExternalStream = false) {
-      const px = Number(exactSpot.toFixed(mkt.decimals));
-      if (!isFinite(px) || px <= 0) return;
-      mkt.spot = px;
-      if (isExternalStream) mkt.hasExternalStream = true;
-
-      const series = seriesMap[mkt.symbol];
-      if (!series || !series.length) return;
+    // Updates 1 new candle every 1 minute (60,000ms) and smooth intra-minute tick
+    function stepMinuteAndTicks() {
       const nowBucket = Math.floor(Date.now() / 60000);
-      const last = series[series.length - 1];
-
-      if (nowBucket > appState.currentMinuteBucket) {
-        series.push({
-          time: nowBucket * 60000,
-          open: last.close,
-          high: Number(Math.max(last.close, px).toFixed(mkt.decimals)),
-          low: Number(Math.min(last.close, px).toFixed(mkt.decimals)),
-          close: px
-        });
-        if (series.length > 120) series.shift();
-      } else {
-        last.close = px;
-        if (px > last.high) last.high = px;
-        if (px < last.low) last.low = px;
-      }
-    }
-
-    function connectBinanceWebSocket() {
-      try {
-        const streams = REAL_MARKETS.filter(m => m.binanceSymbol).map(m => `${m.binanceSymbol.toLowerCase()}@trade`).join('/');
-        if (!streams || typeof WebSocket === 'undefined') return;
-        const ws = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
-        ws.onmessage = (evt) => {
-          try {
-            const d = JSON.parse(evt.data)?.data;
-            if (!d?.s || !d?.p) return;
-            const mkt = REAL_MARKETS.find(m => m.binanceSymbol === d.s);
-            if (mkt) applyExactStreamQuote(appState.candlesBySymbol, mkt, parseFloat(d.p), true);
-          } catch (_) {}
-        };
-      } catch (_) {}
-    }
-
-    async function fetchLiveFeeds() {
-      try {
-        const cryptoList = REAL_MARKETS.filter(m => m.binanceSymbol);
-        if (cryptoList.length) {
-          const q = encodeURIComponent(JSON.stringify(cryptoList.map(c => c.binanceSymbol)));
-          const r = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${q}`);
-          if (r.ok) {
-            const arr = await r.json();
-            arr.forEach(item => {
-              const target = REAL_MARKETS.find(m => m.binanceSymbol === item.symbol);
-              if (target && item.lastPrice) {
-                target.changePct = parseFloat(item.priceChangePercent) || target.changePct;
-                applyExactStreamQuote(appState.candlesBySymbol, target, parseFloat(item.lastPrice), true);
-              }
-            });
-          }
-        }
-      } catch (_) {}
-
-      try {
-        const fxRes = await fetch('https://open.er-api.com/v6/latest/USD');
-        if (fxRes.ok) {
-          const fxJson = await fxRes.json();
-          if (fxJson?.rates) {
-            REAL_MARKETS.forEach(mkt => {
-              if (mkt.erPair && fxJson.rates[mkt.erPair.quote]) {
-                const rate = fxJson.rates[mkt.erPair.quote];
-                applyExactStreamQuote(appState.candlesBySymbol, mkt, mkt.erPair.invert ? (1 / rate) : rate, true);
-              }
-            });
-          }
-        }
-      } catch (_) {}
-
-      refreshAllDisplays();
-    }
-
-    function stepLiveTicks() {
-      const nowBucket = Math.floor(Date.now() / 60000);
-      if (nowBucket !== appState.currentMinuteBucket) {
+      const isNewMinute = nowBucket > appState.currentMinuteBucket;
+      if (isNewMinute) {
         appState.currentMinuteBucket = nowBucket;
       }
 
-      REAL_MARKETS.forEach((m) => {
-        if (!m.hasExternalStream) {
-          applyExactStreamQuote(appState.candlesBySymbol, m, m.spot, false);
-        }
-      });
+      const updatePool = (pool, map) => {
+        pool.forEach((m, idx) => {
+          const series = map[m.symbol];
+          if (!series || !series.length) return;
+          const last = series[series.length - 1];
+
+          if (isNewMinute) {
+            const dirStep = ((nowBucket + idx) % 3 === 0 ? -1 : 1) * mktStepJitter(m, nowBucket + idx);
+            const openPx = last.close;
+            const closePx = Number(Math.max(m.step * 2, openPx + dirStep).toFixed(m.decimals));
+            const highPx = Number((Math.max(openPx, closePx) + m.step * 0.8).toFixed(m.decimals));
+            const lowPx = Number((Math.min(openPx, closePx) - m.step * 0.8).toFixed(m.decimals));
+            m.spot = closePx;
+            series.push({ time: nowBucket * 60000, open: openPx, high: highPx, low: lowPx, close: closePx });
+            if (series.length > 90) series.shift();
+          } else {
+            const micro = Math.sin(Date.now() * 0.002 + idx) * m.step * 0.25;
+            const px = Number(Math.max(m.step * 2, last.open + micro).toFixed(m.decimals));
+            m.spot = px;
+            last.close = px;
+            if (px > last.high) last.high = px;
+            if (px < last.low) last.low = px;
+          }
+        });
+      };
+
+      updatePool(OTC_MARKETS, appState.otcCandlesBySymbol);
+      updatePool(INDEX_MARKETS, appState.indexCandlesBySymbol);
+
+      if (isNewMinute) {
+        showToast('1m Candle Updated');
+      }
 
       verifyDueSignals();
       refreshAllDisplays();
       if (appState.activeTab === 'live') renderLiveMarketsList();
     }
 
+    function mktStepJitter(m, seed) {
+      const s = Math.sin(seed * 1.37 + m.symbol.length);
+      return s * m.step * 1.9;
+    }
+
     function forceRefreshMarketFeed() {
       playTerminalTone(740, 0.06);
-      fetchLiveFeeds();
-      showToast('Live Stream Synced');
+      stepMinuteAndTicks();
+      showToast('OTC Feed Refreshed');
     }
 
     // =========================================================================
-    // 5. OHLC + BOLLINGER BANDS RENDERER & HIGH-COLOR PULSE WAVEFORM
+    // 5. QUOTEX 26-CANDLE + ZIGZAG + BOLLINGER BANDS CANVAS & SLOW SCAN WAVE
     // =========================================================================
-    function renderOhlcBollingerChart(canvasId, symbol, marketType = 'REAL', options = {}) {
+    function renderQuotexBollingerResultChart(canvasId, symbol, marketType = 'OTC', options = {}) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -1971,14 +1545,15 @@
 
       const w = rect.width;
       const h = rect.height;
-      const pool = marketType === 'OTC' ? OTC_MARKETS : REAL_MARKETS;
-      const map = marketType === 'OTC' ? appState.otcCandlesBySymbol : appState.candlesBySymbol;
+      const pool = marketType === 'REAL' ? INDEX_MARKETS : OTC_MARKETS;
+      const map = marketType === 'REAL' ? appState.indexCandlesBySymbol : appState.otcCandlesBySymbol;
       const mkt = pool.find(m => m.symbol === symbol) || pool[0];
-      const fullSeries = aggregateCandles(map[mkt.symbol] || [], appState.chartTf);
-      const allCloses = fullSeries.map(b => b.close);
-      const bbFull = computeBollingerBands(allCloses, 20, 2);
+      const fullSeries = map[mkt.symbol] || buildQuotexSeries(mkt);
+      const closes = fullSeries.map(b => b.close);
+      const bbFull = computeBollingerBands(closes, 20, 2);
 
-      const count = options.count || appState.chartZoom || 28;
+      // 26 small/medium Quotex candles
+      const count = options.count || 26;
       const startIdx = Math.max(0, fullSeries.length - count);
       const bars = fullSeries.slice(startIdx);
       const bbUp = bbFull.upper.slice(startIdx);
@@ -1990,9 +1565,9 @@
         return;
       }
 
-      const padRight = options.compact ? 54 : 64;
+      const padRight = 56;
       const padLeft = 8;
-      const padTop = 16;
+      const padTop = 14;
       const padBottom = 18;
       const plotW = Math.max(20, w - padLeft - padRight);
       const plotH = Math.max(20, h - padTop - padBottom);
@@ -2004,14 +1579,10 @@
         if (bbLo[idx] !== undefined && bbLo[idx] < minP) minP = bbLo[idx];
         if (bbUp[idx] !== undefined && bbUp[idx] > maxP) maxP = bbUp[idx];
       });
-      if (options.entryPrice) {
-        minP = Math.min(minP, options.entryPrice);
-        maxP = Math.max(maxP, options.entryPrice);
-      }
 
       const sp = (maxP - minP) || (mkt.step * 4);
-      minP -= sp * 0.07;
-      maxP += sp * 0.07;
+      minP -= sp * 0.08;
+      maxP += sp * 0.08;
       const totalSp = maxP - minP;
       const yOf = (p) => padTop + ((maxP - p) / totalSp) * plotH;
 
@@ -2020,11 +1591,11 @@
       // Grid & Right Price Scale
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
-      ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(248, 250, 252, 0.68)';
+      ctx.font = '600 8px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.65)';
       ctx.textAlign = 'left';
 
-      const rows = options.compact ? 3 : 5;
+      const rows = 4;
       for (let i = 0; i <= rows; i++) {
         const y = padTop + (plotH / rows) * i;
         const val = maxP - (totalSp / rows) * i;
@@ -2038,24 +1609,22 @@
       const colW = plotW / bars.length;
       const xOf = (idx) => padLeft + idx * colW + colW / 2;
 
-      // Bollinger Bands Shaded Channel
+      // Bollinger Bands Channel Fill
       ctx.save();
       ctx.beginPath();
       bars.forEach((_, idx) => {
-        const x = xOf(idx);
-        const y = yOf(bbUp[idx]);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const x = xOf(idx), y = yOf(bbUp[idx]);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       for (let idx = bars.length - 1; idx >= 0; idx--) {
         ctx.lineTo(xOf(idx), yOf(bbLo[idx]));
       }
       ctx.closePath();
-      ctx.fillStyle = 'rgba(0, 240, 255, 0.10)';
+      ctx.fillStyle = 'rgba(0, 245, 255, 0.11)';
       ctx.fill();
 
-      // Upper Band (Cyan)
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.85)';
+      // Upper BB (Cyan)
+      ctx.strokeStyle = 'rgba(0, 245, 255, 0.88)';
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       bars.forEach((_, idx) => {
@@ -2064,10 +1633,10 @@
       });
       ctx.stroke();
 
-      // Middle Band (Gold Dashed)
-      ctx.setLineDash([4, 3]);
-      ctx.strokeStyle = 'rgba(255, 213, 0, 0.85)';
-      ctx.lineWidth = 1.15;
+      // Middle BB (Gold)
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(255, 214, 0, 0.85)';
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
       bars.forEach((_, idx) => {
         const x = xOf(idx), y = yOf(bbMid[idx]);
@@ -2076,8 +1645,8 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Lower Band (Violet / Magenta)
-      ctx.strokeStyle = 'rgba(181, 92, 255, 0.85)';
+      // Lower BB (Violet)
+      ctx.strokeStyle = 'rgba(192, 76, 255, 0.88)';
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       bars.forEach((_, idx) => {
@@ -2087,17 +1656,17 @@
       ctx.stroke();
       ctx.restore();
 
-      // OHLC Candlesticks (Open/Close body + High/Low wick + subtle Open tick)
-      const bodyW = Math.max(3, Math.min(11, colW * 0.65));
+      // Candlesticks (Quotex Green/Red)
+      const bodyW = Math.max(3, Math.min(8, colW * 0.62));
       bars.forEach((b, idx) => {
         const cx = xOf(idx);
         const bull = b.close >= b.open;
-        const col = bull ? '#00ff9d' : '#ff2a55';
+        const col = bull ? '#00ff9d' : '#ff2454';
         const yO = yOf(b.open);
         const yC = yOf(b.close);
 
         ctx.strokeStyle = col;
-        ctx.lineWidth = 1.35;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(cx, yOf(b.high));
         ctx.lineTo(cx, yOf(b.low));
@@ -2107,34 +1676,42 @@
         ctx.fillRect(cx - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(2, Math.abs(yC - yO)));
       });
 
-      // Current Live Price Line & Badge
-      const lastB = bars[bars.length - 1];
-      const yNow = yOf(lastB.close);
-      const tagCol = lastB.close >= lastB.open ? '#00ff9d' : '#ff2a55';
-
+      // ZigZag Swing Line connecting every 3rd bar peak/trough
       ctx.save();
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = tagCol;
+      ctx.strokeStyle = 'rgba(255, 214, 0, 0.72)';
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.moveTo(padLeft, yNow);
-      ctx.lineTo(w - padRight, yNow);
+      let zigStarted = false;
+      for (let i = 0; i < bars.length; i += 3) {
+        const useHigh = (i / 3) % 2 === 0;
+        const px = xOf(i);
+        const py = yOf(useHigh ? bars[i].high : bars[i].low);
+        if (!zigStarted) { ctx.moveTo(px, py); zigStarted = true; }
+        else ctx.lineTo(px, py);
+      }
+      const lastIdx = bars.length - 1;
+      ctx.lineTo(xOf(lastIdx), yOf(bars[lastIdx].close));
       ctx.stroke();
       ctx.restore();
+
+      // Live Price Marker & Tag
+      const lastB = bars[bars.length - 1];
+      const yNow = yOf(lastB.close);
+      const tagCol = lastB.close >= lastB.open ? '#00ff9d' : '#ff2454';
 
       ctx.fillStyle = tagCol;
       ctx.beginPath();
       ctx.roundRect(w - padRight + 2, yNow - 8, padRight - 4, 16, 4);
       ctx.fill();
 
-      ctx.fillStyle = '#050102';
-      ctx.font = 'bold 8px "JetBrains Mono", monospace';
-      ctx.textAlign = 'left';
+      ctx.fillStyle = '#050103';
+      ctx.font = 'bold 7.5px "JetBrains Mono", monospace';
       ctx.fillText(lastB.close.toFixed(mkt.decimals), w - padRight + 4, yNow + 3);
 
       ctx.restore();
     }
 
-    function renderHighColorPulseWave(canvasId, progressRatio) {
+    function renderSlowMotionWave(canvasId) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -2155,65 +1732,63 @@
       const w = rect.width;
       const h = rect.height;
       const midY = h * 0.52;
-      const t = performance.now() * 0.0065;
+      // Slow-motion phase multiplier (0.0024 for smooth slow motion)
+      const t = performance.now() * 0.0024;
 
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle horizontal baseline
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(8, midY);
-      ctx.lineTo(w - 8, midY);
+      ctx.moveTo(10, midY);
+      ctx.lineTo(w - 10, midY);
       ctx.stroke();
 
-      // ECG / Heartbeat Pulse Function
-      function pulseOffset(x) {
-        const phase = ((x / Math.max(120, w)) * 3.2 - t) % 1;
+      function slowPulseY(x) {
+        const phase = ((x / Math.max(120, w)) * 2.6 - t) % 1;
         const p = phase < 0 ? phase + 1 : phase;
-        const amp = Math.min(h * 0.42, 68);
-        if (p > 0.14 && p < 0.22) return -amp * 0.22 * Math.sin(((p - 0.14) / 0.08) * Math.PI);
-        if (p >= 0.22 && p < 0.27) return amp * 0.28 * ((p - 0.22) / 0.05);
-        if (p >= 0.27 && p < 0.34) return -amp * 1.05 * Math.sin(((p - 0.27) / 0.07) * Math.PI);
-        if (p >= 0.34 && p < 0.40) return amp * 0.45 * Math.sin(((p - 0.34) / 0.06) * Math.PI);
-        if (p >= 0.48 && p < 0.58) return -amp * 0.34 * Math.sin(((p - 0.48) / 0.10) * Math.PI);
-        return Math.sin(x * 0.04 + t * 2) * 1.5;
+        const amp = Math.min(h * 0.4, 64);
+        if (p > 0.14 && p < 0.22) return -amp * 0.24 * Math.sin(((p - 0.14) / 0.08) * Math.PI);
+        if (p >= 0.22 && p < 0.27) return amp * 0.3 * ((p - 0.22) / 0.05);
+        if (p >= 0.27 && p < 0.35) return -amp * 1.05 * Math.sin(((p - 0.27) / 0.08) * Math.PI);
+        if (p >= 0.35 && p < 0.42) return amp * 0.45 * Math.sin(((p - 0.35) / 0.07) * Math.PI);
+        if (p >= 0.50 && p < 0.60) return -amp * 0.35 * Math.sin(((p - 0.50) / 0.10) * Math.PI);
+        return Math.sin(x * 0.035 + t * 1.5) * 1.4;
       }
 
       const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, '#00f0ff');
-      grad.addColorStop(0.32, '#00ff9d');
-      grad.addColorStop(0.65, '#ffd500');
-      grad.addColorStop(1, '#ff1e42');
+      grad.addColorStop(0, '#00f5ff');
+      grad.addColorStop(0.35, '#00ff9d');
+      grad.addColorStop(0.68, '#ffd600');
+      grad.addColorStop(1, '#ff1744');
 
       ctx.save();
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 3.2;
-      ctx.shadowColor = '#00ff9d';
-      ctx.shadowBlur = 18;
+      ctx.lineWidth = 3.4;
+      ctx.shadowColor = '#00f5ff';
+      ctx.shadowBlur = 20;
       ctx.beginPath();
       for (let x = 10; x <= w - 14; x += 2) {
-        const y = midY + pulseOffset(x);
+        const y = midY + slowPulseY(x);
         if (x === 10) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
       ctx.restore();
 
-      // Glowing Leading Pulse Node on Right
       const headX = w - 22;
-      const headY = midY + pulseOffset(headX);
+      const headY = midY + slowPulseY(headX);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(0, 255, 157, 0.55)';
+      ctx.strokeStyle = 'rgba(255, 214, 0, 0.65)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(headX, headY, 11 + Math.sin(t * 2.5) * 3, 0, Math.PI * 2);
+      ctx.arc(headX, headY, 12 + Math.sin(t * 2.2) * 2.5, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.fillStyle = '#00ff9d';
       ctx.shadowColor = '#00ff9d';
-      ctx.shadowBlur = 20;
+      ctx.shadowBlur = 22;
       ctx.beginPath();
       ctx.arc(headX, headY, 5.5, 0, Math.PI * 2);
       ctx.fill();
@@ -2224,17 +1799,12 @@
 
     function startCanvasLoop() {
       function frame() {
-        if (appState.activeTab === 'chart') {
-          renderOhlcBollingerChart('realAnalyzerCanvas', appState.selectedSymbol, 'REAL', { count: appState.chartZoom });
-        }
         if (!document.getElementById('scanProgressModal').classList.contains('hidden')) {
-          renderHighColorPulseWave('scanPulseCanvas', appState.currentScanRatio || 0.2);
+          renderSlowMotionWave('scanPulseCanvas');
         }
         if (!document.getElementById('liveSignalResultModal').classList.contains('hidden') && appState.activeSignal) {
-          renderOhlcBollingerChart('signalContextCanvas', appState.activeSignal.symbol, appState.activeSignal.marketType || 'REAL', {
-            compact: true,
-            count: 22,
-            entryPrice: appState.activeSignal.entryNum
+          renderQuotexBollingerResultChart('signalContextCanvas', appState.activeSignal.symbol, appState.activeSignal.marketType || 'OTC', {
+            count: 26
           });
         }
         requestAnimationFrame(frame);
@@ -2243,7 +1813,7 @@
     }
 
     // =========================================================================
-    // 6. PULSE SCANNING (VIDEO_1 STYLE) & SPIDEY SIGNAL RESULT
+    // 6. 10-SECOND SLOW SCAN & SIGNAL RESULT
     // =========================================================================
     let scanTimerInterval = null;
 
@@ -2254,45 +1824,40 @@
       showToast('Scan Cancelled');
     }
 
-    function startDeepAiScan(cfg) {
+    function startSlowScan(cfg) {
       appState.scanCancelled = false;
       clearInterval(scanTimerInterval);
 
       const isOtc = cfg.marketType === 'OTC';
-      const pool = isOtc ? OTC_MARKETS : REAL_MARKETS;
+      const pool = isOtc ? OTC_MARKETS : INDEX_MARKETS;
       const mkt = pool.find(m => m.symbol === cfg.symbol) || pool[0];
-      const totalMs = 7500;
-
-      appState.scanModalSymbol = mkt.symbol;
-      appState.scanModalMarketType = mkt.marketType;
-      appState.currentScanRatio = 0.08;
+      const totalMs = 10000; // ~10 seconds slow motion scan
 
       document.getElementById('scanModalFlag').innerHTML = renderDualPairEmblem(mkt, 'md');
       document.getElementById('scanModalPair').textContent = mkt.symbol;
       const mBadge = document.getElementById('scanMarketBadge');
-      mBadge.textContent = isOtc ? 'OTC' : 'REAL';
+      mBadge.textContent = isOtc ? 'OTC' : 'INDEX';
       mBadge.className = isOtc
         ? 'px-2 py-0.5 rounded bg-amber-950/90 border border-vipGold/70 font-mono font-extrabold text-[9px] text-vipGold uppercase'
-        : 'px-2 py-0.5 rounded bg-emerald-950/90 border border-emeraldNeon/70 font-mono font-extrabold text-[9px] text-emeraldNeon uppercase';
-      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '1MIN').toUpperCase()} · ${mkt.sourceLabel}`;
+        : 'px-2 py-0.5 rounded bg-cyan-950/90 border border-cyberCyan/70 font-mono font-extrabold text-[9px] text-cyberCyan uppercase';
+      document.getElementById('scanModalSub').textContent = `${(cfg.timeframe || '1MIN').toUpperCase()} · 10S SLOW SCAN`;
       document.getElementById('scanProgressModal').classList.remove('hidden');
 
       const steps = [
-        { max: 0.25, label: 'Connecting feed', sub: `Linking ${mkt.symbol} live stream...` },
-        { max: 0.55, label: 'Reading live pressure', sub: 'Measuring buyer & seller wave impulse...' },
-        { max: 0.82, label: 'Timing the entry', sub: 'Calculating optimal candle entry window...' },
-        { max: 1.01, label: 'Signal ready', sub: 'Locking trade direction...' }
+        { max: 0.25, label: 'Connecting feed', sub: `Syncing ${mkt.symbol} slow wave...` },
+        { max: 0.55, label: 'Reading live pressure', sub: 'Scanning 1m candle & Bollinger pressure...' },
+        { max: 0.85, label: 'Timing the entry', sub: 'Aligning entry & expiry window...' },
+        { max: 1.01, label: 'Signal ready', sub: 'Locking trade signal...' }
       ];
 
       let elapsedMs = 0;
-      const tickMs = 90;
+      const tickMs = 120;
       let lastStepIdx = -1;
 
       const updateUi = () => {
         if (appState.scanCancelled) return;
         const ratio = Math.min(1, elapsedMs / totalMs);
-        appState.currentScanRatio = ratio;
-        const pct = Math.min(100, Math.max(8, Math.round(ratio * 100)));
+        const pct = Math.min(100, Math.max(5, Math.round(ratio * 100)));
         const stIdx = Math.min(steps.length - 1, steps.findIndex(s => ratio <= s.max));
         const st = steps[stIdx >= 0 ? stIdx : steps.length - 1];
 
@@ -2303,7 +1868,7 @@
 
         if (stIdx !== lastStepIdx) {
           lastStepIdx = stIdx;
-          playTerminalTone(560 + stIdx * 85, 0.05, 'triangle');
+          playTerminalTone(520 + stIdx * 75, 0.06, 'triangle');
         }
       };
 
@@ -2319,24 +1884,21 @@
         if (elapsedMs >= totalMs) {
           clearInterval(scanTimerInterval);
           document.getElementById('scanProgressModal').classList.add('hidden');
-          finalizeSignalResult(mkt, cfg.timeframe || '5min', cfg.expiry || '1m', cfg.source || 'AI');
+          finalizeSignalResult(mkt, cfg.timeframe || '1min', cfg.expiry || '1m');
         }
       }, tickMs);
     }
 
-    function finalizeSignalResult(mkt, tf, expiry, source) {
-      const map = mkt.marketType === 'OTC' ? appState.otcCandlesBySymbol : appState.candlesBySymbol;
-      const series = aggregateCandles(map[mkt.symbol] || buildInitialSeries(mkt), tf);
-      const ev = evaluateMarketRules(mkt, series, {
-        visionData: source === 'SCREENSHOT' ? appState.visionAnalysis : null
-      });
+    function finalizeSignalResult(mkt, tf, expiry) {
+      const map = mkt.marketType === 'REAL' ? appState.indexCandlesBySymbol : appState.otcCandlesBySymbol;
+      const series = map[mkt.symbol] || buildQuotexSeries(mkt);
+      const ev = evaluateMarketRules(mkt, series);
 
       const entryNum = Number(mkt.spot.toFixed(mkt.decimals));
       const expMins = parseInt(expiry, 10) || 1;
       const nowMs = Date.now();
       const entryDate = new Date(nowMs);
       const expDate = new Date(nowMs + expMins * 60000);
-      const mtgDate = new Date(nowMs + expMins * 2 * 60000);
       const fmtShort = (d) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
       const fmtFull = (d) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
@@ -2349,19 +1911,16 @@
         direction: ev.direction,
         timeframe: tf,
         expiry,
+        payout: mkt.payout || 92,
         confidence: ev.confidence,
-        signalState: ev.signalState,
         entryPrice: entryNum.toFixed(mkt.decimals),
         entryNum,
         expiryPrice: 'Pending...',
         status: 'PENDING',
         winType: null,
-        indicatorTag: ev.activeRules.map(r => r.title).join(' · '),
         timeStr: fmtFull(entryDate),
         shortEntryStr: fmtShort(entryDate),
         shortExpStr: fmtShort(expDate),
-        shortMtgStr: fmtShort(mtgDate),
-        expTimeStr: fmtFull(expDate),
         expiresAt: nowMs + expMins * 60000
       };
 
@@ -2373,7 +1932,7 @@
       const isCall = ev.direction === 'CALL';
       document.getElementById('sigResFlag').innerHTML = renderDualPairEmblem(mkt, 'md');
       document.getElementById('sigResPair').textContent = rec.symbol;
-      document.getElementById('sigResStatePill').textContent = ev.signalState;
+      document.getElementById('sigResStatePill').textContent = `${rec.payout}% PAYOUT`;
 
       const spideyImg = document.getElementById('sigResSpideyFlyImg');
       spideyImg.src = SPIDEY_PHOTO_URL;
@@ -2391,7 +1950,7 @@
       heroDir.textContent = ev.direction;
       heroDir.className = isCall
         ? 'font-display font-black text-5xl tracking-tight text-emeraldNeon drop-shadow-[0_0_24px_rgba(0,255,157,0.8)] mt-0.5'
-        : 'font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,42,85,0.8)] mt-0.5';
+        : 'font-display font-black text-5xl tracking-tight text-crimsonAlert drop-shadow-[0_0_24px_rgba(255,36,84,0.8)] mt-0.5';
 
       const actPill = document.getElementById('sigResActionPill');
       actPill.textContent = isCall ? '↗ TRADE UP' : '↘ TRADE DOWN';
@@ -2402,19 +1961,15 @@
       document.getElementById('sigResDurationBadge').textContent = `${expMins} min`;
       document.getElementById('sigResEntryTime').textContent = rec.shortEntryStr;
       document.getElementById('sigResExpiryTime').textContent = rec.shortExpStr;
-      document.getElementById('sigResMtgTime').textContent = rec.shortMtgStr;
+      document.getElementById('sigResMtgTime').textContent = `${rec.payout}%`;
       document.getElementById('sigResExpiryClock').textContent = rec.shortExpStr;
 
       document.getElementById('sigResConfScore').textContent = `${ev.confidence}%`;
       document.getElementById('sigResConfBar').style.width = `${ev.confidence}%`;
-      document.getElementById('sigResPriceContextTitle').textContent = `${rec.symbol} · OHLC + BB`;
+      document.getElementById('sigResPriceContextTitle').textContent = `${rec.symbol} · M1`;
+      document.getElementById('sigResRsiEma').textContent = `${ev.rsiVal} · ${ev.emaBias}`;
+      document.getElementById('sigResSupRes').textContent = `${ev.support.toFixed(Math.min(4, mkt.decimals))} / ${ev.resistance.toFixed(Math.min(4, mkt.decimals))}`;
       document.getElementById('sigResEntryPrice').textContent = rec.entryPrice;
-      document.getElementById('sigResProvider').textContent = mkt.sourceLabel;
-
-      document.getElementById('sigResRuleCountBadge').textContent = `${ev.activeRules.length} ${ev.activeRules.length === 1 ? 'RULE' : 'RULES'}`;
-      document.getElementById('sigResReasonsList').innerHTML = ev.activeRules.map(r =>
-        `<div class="rounded-lg bg-black/50 px-2.5 py-1.5 flex justify-between gap-2"><span class="font-bold text-white">${r.title}</span><span class="text-rose-200/65 text-right">${r.detail}</span></div>`
-      ).join('');
 
       updateSignalCountdownLabel();
       spawnWinBurst();
@@ -2423,12 +1978,8 @@
     }
 
     function updateSignalCountdownLabel() {
-      const sig = appState.activeSignal;
-      if (!sig) return;
-      const rem = Math.max(0, Math.ceil((sig.expiresAt - Date.now()) / 1000));
-      const mm = String(Math.floor(rem / 60)).padStart(2, '0');
-      const ss = String(rem % 60).padStart(2, '0');
-      document.getElementById('sigResEntryCountdown').textContent = rem > 0 ? `entry in ${mm}:${ss}` : `Status: ${sig.status}`;
+      const remSec = 60 - (Math.floor(Date.now() / 1000) % 60);
+      document.getElementById('sigResEntryCountdown').textContent = `1M CANDLE IN 00:${String(remSec).padStart(2, '0')}s`;
     }
 
     function closeSignalResultModal() {
@@ -2438,7 +1989,7 @@
     function copyCurrentSignal() {
       const s = appState.activeSignal;
       if (!s) return;
-      const txt = `RA DRACO AI PRO | ${s.symbol} | ${s.timeframe} | ${s.direction} | Entry: ${s.entryPrice} | Expiry: ${s.expiry} (${s.shortExpStr}) | Confidence: ${s.confidence}%`;
+      const txt = `RA DRACO AI PRO | ${s.symbol} | ${s.direction} | Entry: ${s.entryPrice} | Expiry: ${s.shortExpStr} | Payout: ${s.payout}% | Confidence: ${s.confidence}%`;
       const ta = document.createElement('textarea');
       ta.value = txt;
       document.body.appendChild(ta);
@@ -2450,13 +2001,9 @@
     }
 
     // =========================================================================
-    // 7. PAIR PICKER, SCREENSHOT VISION, FUTURE BATCH & HISTORY
+    // 7. PAIR PICKER, FUTURE BATCH & HISTORY
     // =========================================================================
-    function openPairPickerModal(mode) {
-      appState.pickerMode = mode;
-      const isOtc = mode === 'OTC';
-      document.getElementById('pickerSubtitle').textContent = isOtc ? 'OTC MARKET · 1 MIN EXPIRY' : 'REAL MARKET · LIVE STREAM';
-      document.getElementById('pickerTitle').textContent = isOtc ? 'CHOOSE OTC PAIR' : 'CHOOSE REAL PAIR';
+    function openPairPickerModal() {
       document.getElementById('pairPickerSearch').value = '';
       renderPairPickerList();
       document.getElementById('pairPickerModal').classList.remove('hidden');
@@ -2468,11 +2015,10 @@
 
     function renderPairPickerList() {
       const q = (document.getElementById('pairPickerSearch').value || '').trim().toLowerCase();
-      const pool = appState.pickerMode === 'OTC' ? OTC_MARKETS : REAL_MARKETS;
-      const list = pool.filter(m => !q || m.symbol.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
+      const list = OTC_MARKETS.filter(m => !q || m.symbol.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
 
       document.getElementById('pairPickerList').innerHTML = list.map(m => {
-        const isSel = appState.pickerMode === 'OTC' ? m.symbol === appState.dashOtcSymbol : m.symbol === appState.selectedSymbol;
+        const isSel = m.symbol === appState.dashOtcSymbol;
         return `
           <button
             type="button"
@@ -2483,7 +2029,7 @@
               ${renderDualPairEmblem(m, 'sm')}
               <div class="truncate">
                 <div class="font-display font-extrabold text-xs text-white truncate">${m.symbol}</div>
-                <div class="text-[9px] font-mono text-rose-200/65 truncate">${m.category} · ${m.sourceLabel}</div>
+                <div class="text-[9px] font-mono text-vipGold truncate">${m.payout}% Payout · OTC</div>
               </div>
             </div>
             <span class="font-mono text-xs font-extrabold text-emeraldNeon ml-2">${m.spot.toFixed(m.decimals)}</span>
@@ -2493,96 +2039,21 @@
     }
 
     function choosePickerPair(sym) {
-      if (appState.pickerMode === 'OTC') appState.dashOtcSymbol = sym;
-      else appState.selectedSymbol = sym;
+      appState.dashOtcSymbol = sym;
       closePairPickerModal();
       playTerminalTone(680, 0.05);
       refreshAllDisplays();
-    }
-
-    function openScreenshotModal() {
-      document.getElementById('ssPairSelect').value = appState.selectedSymbol;
-      document.getElementById('screenshotModal').classList.remove('hidden');
-    }
-
-    function closeScreenshotModal() {
-      document.getElementById('screenshotModal').classList.add('hidden');
-    }
-
-    function onScreenshotPairChange(sym) {
-      appState.selectedSymbol = sym;
-      refreshAllDisplays();
-    }
-
-    function setSsExpiry(exp) {
-      appState.ssExpiry = exp;
-      document.querySelectorAll('.ssexp-btn').forEach(b => {
-        b.className = b.dataset.ssexp === exp
-          ? 'ssexp-btn py-1.5 rounded-lg font-mono font-extrabold text-xs bg-rubyGlow text-white cursor-pointer'
-          : 'ssexp-btn py-1.5 rounded-lg font-mono font-extrabold text-xs btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-    }
-
-    function handleChartImageSelected(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      appState.uploadedChartName = file.name;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = document.getElementById('screenshotPreviewImg');
-        img.onload = () => {
-          const off = document.createElement('canvas');
-          off.width = 64; off.height = 64;
-          const octx = off.getContext('2d');
-          octx.drawImage(img, 0, 0, 64, 64);
-          const px = octx.getImageData(0, 0, 64, 64).data;
-          let gSum = 0, rSum = 0;
-          for (let i = 0; i < px.length; i += 4) {
-            if (px[i + 1] - px[i] > 20 && px[i + 1] > 60) gSum += px[i + 1] - px[i];
-            else if (px[i] - px[i + 1] > 20 && px[i] > 60) rSum += px[i] - px[i + 1];
-          }
-          const tot = Math.max(1, gSum + rSum);
-          const gPct = Math.round((gSum / tot) * 100);
-          const rPct = 100 - gPct;
-          const bias = gPct - rPct >= 10 ? 'BULLISH' : rPct - gPct >= 10 ? 'BEARISH' : 'BALANCED';
-          appState.visionAnalysis = { fileName: file.name, greenPct: gPct, redPct: rPct, bias };
-          document.getElementById('visionColorRatio').textContent = `${gPct}% / ${rPct}%`;
-          document.getElementById('visionOpticalBias').textContent = bias;
-          document.getElementById('visionBiasBadge').textContent = `${bias} SCAN`;
-        };
-        img.src = e.target.result;
-        document.getElementById('screenshotFileLabel').textContent = file.name;
-        document.getElementById('screenshotEmptyState').classList.add('hidden');
-        document.getElementById('screenshotPreviewBox').classList.remove('hidden');
-        document.getElementById('clearScreenshotBtn').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearUploadedScreenshot() {
-      appState.visionAnalysis = null;
-      document.getElementById('chartFileInput').value = '';
-      document.getElementById('screenshotPreviewBox').classList.add('hidden');
-      document.getElementById('screenshotEmptyState').classList.remove('hidden');
-      document.getElementById('clearScreenshotBtn').classList.add('hidden');
-      document.getElementById('visionBiasBadge').textContent = 'NO IMAGE';
-    }
-
-    function runScreenshotScan() {
-      const sym = document.getElementById('ssPairSelect').value || appState.selectedSymbol;
-      closeScreenshotModal();
-      startDeepAiScan({ symbol: sym, marketType: 'REAL', timeframe: '5min', expiry: appState.ssExpiry, source: 'SCREENSHOT' });
     }
 
     function initFutureGeneratorControls() {
       document.getElementById('fgTimeframeGrid').innerHTML = FG_TIMEFRAMES.map(tf => `
         <button type="button" data-fgtf="${tf}" onclick="setFgTimeframe('${tf}')" class="fgtf-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] ${tf === appState.fgTimeframe ? 'bg-rubyGlow text-white' : 'btn-pill-dark text-rose-200/75'} cursor-pointer">${tf}</button>
       `).join('');
-      setFgMarketMode('REAL');
+      setFgMarketMode('OTC');
     }
 
     function updateFgFlagPreview() {
-      const pool = appState.fgMarketMode === 'OTC' ? OTC_MARKETS : REAL_MARKETS;
+      const pool = appState.fgMarketMode === 'REAL' ? INDEX_MARKETS : OTC_MARKETS;
       const mkt = pool.find(m => m.symbol === appState.fgSelectedSymbol) || pool[0];
       document.getElementById('fgSelectedPairFlag').innerHTML = renderDualPairEmblem(mkt, 'sm');
     }
@@ -2596,8 +2067,8 @@
       document.getElementById('fgTabRealBtn').className = !isOtc
         ? 'py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] uppercase bg-rubyGlow text-white cursor-pointer'
         : 'py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] uppercase btn-pill-dark text-rose-200/75 cursor-pointer';
-      document.getElementById('fgSelectedMarketBadge').textContent = isOtc ? 'ALL OTC MARKETS' : 'ALL REAL MARKETS';
-      const pool = isOtc ? OTC_MARKETS : REAL_MARKETS;
+      document.getElementById('fgSelectedMarketBadge').textContent = isOtc ? 'OTC MARKET' : 'INDEX MARKET';
+      const pool = isOtc ? OTC_MARKETS : INDEX_MARKETS;
       const sel = document.getElementById('fgMarketListSelect');
       sel.innerHTML = pool.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
       appState.fgSelectedSymbol = pool[0].symbol;
@@ -2634,10 +2105,10 @@
 
     function generateFutureBatchSignals() {
       const isOtc = appState.fgMarketMode === 'OTC';
-      const pool = isOtc ? OTC_MARKETS : REAL_MARKETS;
+      const pool = isOtc ? OTC_MARKETS : INDEX_MARKETS;
       const mkt = pool.find(m => m.symbol === appState.fgSelectedSymbol) || pool[0];
-      const map = isOtc ? appState.otcCandlesBySymbol : appState.candlesBySymbol;
-      const baseSeries = map[mkt.symbol] || buildInitialSeries(mkt);
+      const map = isOtc ? appState.otcCandlesBySymbol : appState.indexCandlesBySymbol;
+      const baseSeries = map[mkt.symbol] || buildQuotexSeries(mkt);
       const stepMins = getTimeframeIntervalMs(appState.fgTimeframe) / 60000;
       const now = new Date();
       now.setSeconds(0, 0);
@@ -2688,23 +2159,22 @@
     }
 
     // =========================================================================
-    // 8. HISTORY, VERIFICATION & UI SYNC
+    // 8. HISTORY & UI SYNC
     // =========================================================================
     function seedSampleHistory() {
       const todayKey = new Date().toISOString().slice(0, 10);
       const sampleRows = [
-        { symbol: 'USD/MXN (OTC)', marketType: 'OTC', direction: 'PUT', timeStr: '18:57:00', entryPrice: '17.4210', entryNum: 17.421, expiryPrice: '17.4185', status: 'WIN', winType: 'DIRECT', confidence: 86, dateKey: todayKey },
-        { symbol: 'USD/MXN (OTC)', marketType: 'OTC', direction: 'CALL', timeStr: '18:49:00', entryPrice: '17.4120', entryNum: 17.412, expiryPrice: '17.4150', status: 'WIN', winType: 'DIRECT', confidence: 84, dateKey: todayKey },
-        { symbol: 'USD/BRL (OTC)', marketType: 'OTC', direction: 'CALL', timeStr: '18:43:00', entryPrice: '5.7790', entryNum: 5.779, expiryPrice: '5.7822', status: 'WIN', winType: 'DIRECT', confidence: 88, dateKey: todayKey },
-        { symbol: 'USD/BRL (OTC)', marketType: 'OTC', direction: 'PUT', timeStr: '18:41:00', entryPrice: '5.7845', entryNum: 5.7845, expiryPrice: '5.7810', status: 'WIN', winType: 'DIRECT', confidence: 82, dateKey: todayKey },
-        { symbol: 'USD/MXN (OTC)', marketType: 'OTC', direction: 'CALL', timeStr: '18:38:00', entryPrice: '17.4050', entryNum: 17.405, expiryPrice: '17.4090', status: 'WIN', winType: 'DIRECT', confidence: 85, dateKey: todayKey }
+        { symbol: 'AUD/USD (OTC)', marketType: 'OTC', direction: 'PUT', timeStr: '08:28:00', entryPrice: '0.65751', entryNum: 0.65751, expiryPrice: '0.65712', status: 'WIN', winType: 'DIRECT', confidence: 87, dateKey: todayKey },
+        { symbol: 'USD/BDT (OTC)', marketType: 'OTC', direction: 'CALL', timeStr: '08:20:00', entryPrice: '119.62', entryNum: 119.62, expiryPrice: '119.68', status: 'WIN', winType: 'DIRECT', confidence: 85, dateKey: todayKey },
+        { symbol: 'EUR/USD (OTC)', marketType: 'OTC', direction: 'CALL', timeStr: '08:14:00', entryPrice: '1.08400', entryNum: 1.084, expiryPrice: '1.08435', status: 'WIN', winType: 'DIRECT', confidence: 88, dateKey: todayKey },
+        { symbol: 'USD/BRL (OTC)', marketType: 'OTC', direction: 'PUT', timeStr: '08:09:00', entryPrice: '5.7850', entryNum: 5.785, expiryPrice: '5.7815', status: 'WIN', winType: 'DIRECT', confidence: 83, dateKey: todayKey },
+        { symbol: 'GBP/USD (OTC)', marketType: 'OTC', direction: 'CALL', timeStr: '08:04:00', entryPrice: '1.29510', entryNum: 1.2951, expiryPrice: '1.29555', status: 'WIN', winType: 'DIRECT', confidence: 86, dateKey: todayKey }
       ];
       appState.signals = sampleRows.map((r, idx) => ({
         id: `seed-${idx}`,
         createdAtMs: Date.now() - (idx + 1) * 180000,
         timeframe: '1min',
         expiry: '1m',
-        indicatorTag: 'OHLC + BB',
         expiresAt: Date.now() - 60000,
         ...r
       }));
@@ -2715,8 +2185,8 @@
       let changed = false;
       appState.signals.forEach(sig => {
         if (sig.status === 'PENDING' && sig.expiresAt && now >= sig.expiresAt) {
-          const pool = sig.marketType === 'OTC' ? OTC_MARKETS : REAL_MARKETS;
-          const mkt = pool.find(m => m.symbol === sig.symbol) || REAL_MARKETS[0];
+          const pool = sig.marketType === 'REAL' ? INDEX_MARKETS : OTC_MARKETS;
+          const mkt = pool.find(m => m.symbol === sig.symbol) || OTC_MARKETS[0];
           sig.expiryPrice = mkt.spot.toFixed(mkt.decimals);
           if (mkt.spot === sig.entryNum) sig.status = 'DRAW';
           else if (sig.direction === 'CALL') sig.status = mkt.spot > sig.entryNum ? 'WIN' : 'LOSS';
@@ -2765,9 +2235,9 @@
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#090205';
       ctx.fillRect(0, 0, 600, 320);
-      ctx.fillStyle = '#ff2a55';
+      ctx.fillStyle = '#ff1744';
       ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('RA DRACO AI PRO — SIGNAL HISTORY SNAPSHOT', 28, 46);
+      ctx.fillText('RA DRACO AI PRO — SIGNAL HISTORY', 28, 46);
       ctx.fillStyle = '#00ff9d';
       ctx.font = 'bold 16px monospace';
       ctx.fillText(`Total Signals: ${appState.signals.length} | Win Rate: ${document.getElementById('strikeBigWinRate').textContent}`, 28, 86);
@@ -2777,7 +2247,7 @@
         ctx.fillText(`${s.timeStr}  ${s.symbol}  ${s.direction}  Entry:${s.entryPrice}  [${s.status}]`, 28, 124 + i * 24);
       });
       const link = document.createElement('a');
-      link.download = 'draco-signal-history-all.png';
+      link.download = 'draco-signal-history.png';
       link.href = c.toDataURL('image/png');
       link.click();
       showToast('History PNG Exported');
@@ -2868,17 +2338,16 @@
 
     function renderLiveMarketsList() {
       const q = (document.getElementById('liveSearchInput').value || '').trim().toLowerCase();
-      const cat = appState.liveCategory;
-      const list = REAL_MARKETS.filter(m => (cat === 'ALL' || m.category === cat) && (!q || m.symbol.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)));
+      const list = OTC_MARKETS.filter(m => !q || m.symbol.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
       document.getElementById('liveMarketsContainer').innerHTML = list.map(m => {
         const pos = m.changePct >= 0;
         return `
-          <div onclick="appState.selectedSymbol='${m.symbol}'; switchMainTab('chart');" class="ra-glass-card rounded-2xl p-3.5 flex items-center justify-between hover:border-cyberCyan/60 transition cursor-pointer">
+          <div onclick="appState.dashOtcSymbol='${m.symbol}'; switchMainTab('dashboard'); showToast('${m.symbol} Selected');" class="ra-glass-card rounded-2xl p-3.5 flex items-center justify-between hover:border-cyberCyan/60 transition cursor-pointer">
             <div class="flex items-center gap-3 min-w-0">
               ${renderDualPairEmblem(m, 'md')}
               <div class="min-w-0">
                 <div class="font-display font-extrabold text-sm text-white truncate">${m.symbol}</div>
-                <div class="text-[10px] font-mono text-rose-200/65 truncate">${m.category} · ${m.sourceLabel}</div>
+                <div class="text-[10px] font-mono text-vipGold truncate">${m.payout}% Payout · OTC</div>
               </div>
             </div>
             <div class="text-right font-mono shrink-0 ml-2">
@@ -2890,20 +2359,12 @@
       }).join('');
     }
 
-    function setLiveCategory(cat) {
-      appState.liveCategory = cat;
-      document.querySelectorAll('.lcat-btn').forEach(b => {
-        b.className = b.dataset.cat === cat ? 'lcat-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] bg-rubyGlow text-white cursor-pointer' : 'lcat-btn py-1.5 rounded-lg font-mono font-extrabold text-[10px] btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      renderLiveMarketsList();
-    }
-
     function renderToolsWatchlist() {
       document.getElementById('watchlistChipsGrid').innerHTML = appState.watchlist.map(sym => {
-        const m = REAL_MARKETS.find(x => x.symbol === sym) || REAL_MARKETS[0];
+        const m = OTC_MARKETS.find(x => x.symbol === sym) || OTC_MARKETS[0];
         return `
           <div class="ra-subbox rounded-xl px-3 py-2 flex items-center justify-between text-xs font-mono">
-            <button type="button" onclick="appState.selectedSymbol='${sym}'; switchMainTab('chart');" class="font-extrabold text-white truncate text-left cursor-pointer">${m.baseFlag} ${m.symbol}</button>
+            <button type="button" onclick="appState.dashOtcSymbol='${sym}'; switchMainTab('dashboard');" class="font-extrabold text-white truncate text-left cursor-pointer">${m.baseFlag} ${m.symbol}</button>
             <button type="button" onclick="appState.watchlist=appState.watchlist.filter(x=>x!=='${sym}'); renderToolsWatchlist();" class="text-rose-200/50 hover:text-crimsonAlert ml-1 cursor-pointer">&#10005;</button>
           </div>
         `;
@@ -2918,33 +2379,6 @@
       document.getElementById('addWatchlistRow').classList.add('hidden');
       showToast(`${sym} Added`);
     }
-
-    function setDefaultTimeframe(tf) {
-      appState.defaultTimeframe = tf;
-      appState.chartTf = tf;
-      document.querySelectorAll('.dtf-btn').forEach(b => {
-        b.className = b.dataset.dtf === tf ? 'dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] bg-rubyGlow text-white cursor-pointer' : 'dtf-btn py-2 rounded-xl font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      refreshAllDisplays();
-    }
-
-    function setChartTimeframe(tf) {
-      appState.chartTf = tf;
-      document.querySelectorAll('.ctf-btn').forEach(b => {
-        b.className = b.dataset.ctf === tf ? 'ctf-btn py-1.5 rounded-lg font-mono font-extrabold text-[11px] bg-rubyGlow text-white cursor-pointer' : 'ctf-btn py-1.5 rounded-lg font-mono font-extrabold text-[11px] btn-pill-dark text-rose-200/75 cursor-pointer';
-      });
-      refreshAllDisplays();
-    }
-
-    function setChartExpiry(exp) {
-      appState.chartExpiry = exp;
-      document.querySelectorAll('.cexp-btn').forEach(b => {
-        b.className = b.dataset.cexp === exp ? 'cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] bg-white/15 border border-white/30 text-white shrink-0 cursor-pointer' : 'cexp-btn px-2.5 py-1 rounded-md font-mono font-bold text-[10px] btn-pill-dark text-rose-200/70 shrink-0 cursor-pointer';
-      });
-    }
-
-    function adjustChartZoom(d) { appState.chartZoom = Math.max(16, Math.min(50, appState.chartZoom + d)); }
-    function resetChartZoom() { appState.chartZoom = 28; }
 
     function toggleSoundMute() {
       appState.soundEnabled = !appState.soundEnabled;
@@ -2971,24 +2405,24 @@
       }
       document.getElementById('lockErrorMsg').classList.add('hidden');
       document.getElementById('verifySpinner').classList.remove('hidden');
-      document.getElementById('activateBtnLabel').textContent = 'VERIFYING...';
+      document.getElementById('activateBtnLabel').textContent = 'ACTIVATING...';
       setTimeout(() => {
         document.getElementById('lockScreen').classList.add('hidden');
         document.getElementById('verifySpinner').classList.add('hidden');
-        document.getElementById('activateBtnLabel').textContent = 'ACTIVATE / VERIFY';
+        document.getElementById('activateBtnLabel').textContent = 'ACTIVE';
         playTerminalTone(880, 0.1, 'triangle');
-        showToast('RA Draco AI Pro Unlocked');
+        showToast('RA Draco AI Pro Active');
       }, 420);
     }
     function lockTerminalScreen() { document.getElementById('lockScreen').classList.remove('hidden'); }
 
     function switchMainTab(tab) {
       appState.activeTab = tab;
-      ['dashboard', 'chart', 'live', 'strike', 'tools'].forEach(v => {
+      ['dashboard', 'live', 'strike', 'tools'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
       });
       document.querySelectorAll('.nav-tab-btn').forEach(b => {
-        const active = b.dataset.nav === tab || (tab === 'chart' && b.dataset.nav === 'dashboard');
+        const active = b.dataset.nav === tab;
         b.classList.toggle('text-white', active);
         b.classList.toggle('font-bold', active);
         b.classList.toggle('text-rose-200/60', !active);
@@ -2999,57 +2433,21 @@
       refreshAllDisplays();
     }
 
-    function openChartAnalyzer() { switchMainTab('chart'); }
     function openToolsMenuModal() { document.getElementById('toolsMenuModal').classList.remove('hidden'); }
     function closeToolsMenuModal() { document.getElementById('toolsMenuModal').classList.add('hidden'); }
     function openFutureGeneratorModal() { document.getElementById('futureGeneratorModal').classList.remove('hidden'); }
     function closeFutureGeneratorModal() { document.getElementById('futureGeneratorModal').classList.add('hidden'); }
 
     function refreshAllDisplays() {
-      const mkt = REAL_MARKETS.find(m => m.symbol === appState.selectedSymbol) || REAL_MARKETS[0];
       const otc = OTC_MARKETS.find(o => o.symbol === appState.dashOtcSymbol) || OTC_MARKETS[0];
-      const series = aggregateCandles(appState.candlesBySymbol[mkt.symbol] || [], appState.chartTf);
-      const last = series[series.length - 1] || { open: mkt.spot, high: mkt.spot, low: mkt.spot, close: mkt.spot, time: Date.now() };
-      const ev = evaluateMarketRules(mkt, series);
-
-      document.getElementById('dashRealFlag').innerHTML = renderDualPairEmblem(mkt, 'sm');
-      document.getElementById('dashRealPairLabel').textContent = `${mkt.symbol} · ${mkt.category}`;
-      document.getElementById('dashRealSpotPrice').textContent = mkt.spot.toFixed(mkt.decimals);
-
       document.getElementById('dashOtcFlag').innerHTML = renderDualPairEmblem(otc, 'sm');
       document.getElementById('dashOtcPairLabel').textContent = otc.symbol;
       document.getElementById('dashOtcPrice').textContent = otc.spot.toFixed(otc.decimals);
-
-      document.getElementById('chartPairFlag').innerHTML = renderDualPairEmblem(mkt, 'sm');
-      document.getElementById('chartPairTitle').textContent = mkt.symbol;
-      document.getElementById('chartLiveSpot').textContent = mkt.spot.toFixed(mkt.decimals);
-      document.getElementById('chartFeedBadge').textContent = `${mkt.changePct >= 0 ? '+' : ''}${mkt.changePct.toFixed(2)}% ${mkt.sourceLabel}`;
-
-      document.getElementById('ohlcTime').textContent = new Date(last.time || Date.now()).toLocaleTimeString('en-US', { hour12: false });
-      document.getElementById('ohlcO').textContent = last.open.toFixed(mkt.decimals);
-      document.getElementById('ohlcH').textContent = last.high.toFixed(mkt.decimals);
-      document.getElementById('ohlcL').textContent = last.low.toFixed(mkt.decimals);
-      const ohlcC = document.getElementById('ohlcC');
-      ohlcC.textContent = last.close.toFixed(mkt.decimals);
-      ohlcC.className = last.close >= last.open ? 'text-emeraldNeon' : 'text-crimsonAlert';
-
-      document.getElementById('nextCandleTimerPill').textContent = `CANDLE IN ${60 - (Math.floor(Date.now() / 1000) % 60)}s`;
-      document.getElementById('metricStructure').textContent = ev.structureLabel;
-      document.getElementById('metricHtf').textContent = `HTF: ${ev.direction === 'CALL' ? 'BULLISH' : 'BEARISH'}`;
-      document.getElementById('metricRsiStoch').textContent = `${ev.rsiVal.toFixed(1)} · ${ev.bbZone}`;
-      document.getElementById('metricMacdLine').textContent = `MACD: ${ev.macd.toFixed(mkt.decimals)}`;
-      document.getElementById('metricEmaBias').textContent = ev.direction === 'CALL' ? 'BULLISH' : 'BEARISH';
-      document.getElementById('metricEmaBias').className = `font-display font-extrabold text-xs mt-1 uppercase ${ev.direction === 'CALL' ? 'text-emeraldNeon' : 'text-crimsonAlert'}`;
-      document.getElementById('metricEmaVals').textContent = `9:${ev.ema9.toFixed(mkt.decimals)} · 21:${ev.ema21.toFixed(mkt.decimals)}`;
-      document.getElementById('metricPattern').textContent = `${ev.direction} · ${ev.confidence}%`;
-      document.getElementById('metricFeedOrigin').textContent = mkt.sourceLabel;
-      document.getElementById('metricSupport').textContent = ev.support.toFixed(mkt.decimals);
-      document.getElementById('metricResistance').textContent = ev.resistance.toFixed(mkt.decimals);
-      document.getElementById('ssLivePairQuote').textContent = `${mkt.symbol} · ${mkt.spot.toFixed(mkt.decimals)}`;
+      updateSignalCountdownLabel();
     }
 
     function spawnWinBurst() {
-      const cols = ['#00ff9d', '#ffd500', '#00f0ff', '#ff2a55', '#b55cff'];
+      const cols = ['#00ff9d', '#ffd600', '#00f5ff', '#ff1744', '#c04cff'];
       for (let i = 0; i < 24; i++) {
         const d = document.createElement('span');
         d.className = 'burst-dot';
@@ -3078,17 +2476,13 @@
       bindClickOnlyAnimation();
       initAllSeries();
       seedSampleHistory();
-      document.getElementById('ssPairSelect').innerHTML = REAL_MARKETS.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
-      document.getElementById('addWatchlistSelect').innerHTML = REAL_MARKETS.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
+      document.getElementById('addWatchlistSelect').innerHTML = OTC_MARKETS.map(m => `<option value="${m.symbol}">${m.baseFlag} ${m.quoteFlag} · ${m.symbol}</option>`).join('');
       initFutureGeneratorControls();
       renderDashboardRecent();
       renderStrikeHistory();
       refreshAllDisplays();
       startCanvasLoop();
-      fetchLiveFeeds();
-      connectBinanceWebSocket();
-      setInterval(stepLiveTicks, 1000);
-      setInterval(fetchLiveFeeds, 15000);
+      setInterval(stepMinuteAndTicks, 1000);
     });
   </script>
 </body>
